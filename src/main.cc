@@ -19,6 +19,7 @@
 #include <signal.h>
 #include <unistd.h>
 #include <fcntl.h>
+#include <cups/cups.h>
 #include <cups/raster.h>
 #include <algorithm>
 #include <functional>
@@ -54,6 +55,19 @@ bool next_line(std::vector<uint8_t> &buf) {
   return cupsRasterReadPixels(ras, buf.data(), buf.size()) == buf.size();
 }
 
+bool parse_blue_noise_gamma(const char *text, unsigned &gamma) {
+  if (!*text) return false;
+  unsigned value = 0;
+  for (const char *p = text; *p; ++p) {
+    if (*p < '0' || *p > '9') return false;
+    value = value * 10 + (*p - '0');
+    if (value > 1000) return false;
+  }
+  if (value == 0) return false;
+  gamma = value;
+  return true;
+}
+
 
 bool plain_ascii_string(const char *str) {
   bool result = true;
@@ -61,29 +75,6 @@ bool plain_ascii_string(const char *str) {
     result = *str >= 32 && *str <= 126;
   }
   return result;
-}
-
-// Extract the value of "key" from a CUPS options string (e.g.
-// "-MediaPosition=0 -brlaserDither=threshold"), or "" if absent. CUPS writes
-// options as space-separated -key=value tokens.
-std::string option_value(const char *options, const std::string &key) {
-  if (!options) {
-    return "";
-  }
-  const std::string opts(options);
-  const std::string needle = "-" + key + "=";
-  while (true) {
-    size_t pos = opts.find(needle);
-    if (pos == std::string::npos) {
-      return "";
-    }
-    size_t start = pos + needle.size();
-    size_t end = opts.find(' ', start);
-    if (end == std::string::npos) {
-      end = opts.size();
-    }
-    return opts.substr(start, end - start);
-  }
 }
 
 std::string ascii_job_name(const char *job_id, const char *job_user, const char *job_name) {
@@ -203,43 +194,109 @@ int main(int argc, char *argv[]) {
     job job(stdout, ascii_job_name(job_id, job_user, job_name));
     cups_page_header2_t header;
 
-    // `dither` lives across pages, so it is constructed lazily on the first
-    // page once the header has actually been read.
+    // The ditherer lives across pages; start_page() resets its state.
     std::unique_ptr<ditherer> dither;
+    std::string active_strategy;
+    unsigned active_gamma = 0;
+    ditherer::blue_noise_profile active_profile = ditherer::blue_noise_profile::gamma;
+
+    // The strategy can be selected through the brlaserDither job option.
+    cups_option_t *options = nullptr;
+    const int num_options = cupsParseOptions(job_options, 0, &options);
+    const char *strategy_opt = cupsGetOption("brlaserDither", num_options, options);
+    const char *gamma_opt = cupsGetOption("brlaserBlueNoiseGamma", num_options, options);
+    const char *profile_opt = cupsGetOption("brlaserBlueNoiseProfile", num_options, options);
 
     while (!interrupted && cupsRasterReadHeader2(ras, &header)) {
-      // 8-bit grayscale input is opt-in. When CUPS (driven by the PPD)
-      // advertises cupsBitsPerColor 8 for a single component, dither each
-      // line to the bit-packed 1-bit form the Brother encoder already
-      // consumes; the 1-bit path below is left byte-for-byte unchanged.
+      // Dither 8-bit grayscale to the packed 1-bit form used by the encoder;
+      // retain the existing 1-bit input path.
       const bool is_8bit = (header.cupsBitsPerPixel == 8
                             && header.cupsBitsPerColor == 8
-                            && header.cupsNumColors == 1);
+                            && header.cupsNumColors == 1
+                            && (header.cupsColorSpace == CUPS_CSPACE_W
+                                || header.cupsColorSpace == CUPS_CSPACE_K));
 
-      if (is_8bit && !dither) {
-        // Strategy/threshold come from the (optional) PPD options string, e.g.
-        // "-brlaserDither=threshold". An absent strategy
-        // defaults to the hard-threshold ditherer at 50%; an unknown one is
-        // rejected below.
-        std::string strategy = option_value(job_options, "brlaserDither");
-        if (strategy.empty()) {
+      if (is_8bit) {
+        // The PPD stores the choice in the raster header so a queue's
+        // configured default also works when omitted from job options.
+        std::string strategy;
+        if (strategy_opt) {
+          strategy = strategy_opt;
+        } else if (header.cupsInteger[13] == 0) {
+          strategy = "blue-noise";
+        } else if (header.cupsInteger[13] == 1) {
           strategy = "threshold";
-        }
-        dither = ditherer::make(strategy);
-        if (!dither) {
-          fprintf(stderr, "ERROR: " PACKAGE ": Page %d: 8-bit input is not "
-                          "supported (unknown dithering strategy).\n",
-                  job.pages() + 1);
+        } else {
+          fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Invalid dithering "
+                          "selection in raster header: %u.\n",
+                  job.pages() + 1, header.cupsInteger[13]);
           dump_page_header(header);
           return 1;
         }
+        unsigned gamma = ditherer::default_blue_noise_gamma;
+        ditherer::blue_noise_profile profile = ditherer::blue_noise_profile::gamma;
+        if (strategy == "blue-noise") {
+          if (profile_opt) {
+            const std::string selection(profile_opt);
+            if (selection == "dcp7055w") {
+              profile = ditherer::blue_noise_profile::dcp7055w;
+            } else if (selection != "gamma") {
+              fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Invalid blue-noise "
+                              "profile: %s.\n", job.pages() + 1, profile_opt);
+              return 1;
+            }
+          } else if (header.cupsInteger[15] == 1) {
+            profile = ditherer::blue_noise_profile::dcp7055w;
+          } else if (header.cupsInteger[15] != 0) {
+            fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Invalid blue-noise "
+                            "profile in raster header: %u.\n",
+                    job.pages() + 1, header.cupsInteger[15]);
+            return 1;
+          }
+        }
+        if (strategy == "blue-noise" && profile == ditherer::blue_noise_profile::gamma) {
+          if (gamma_opt) {
+            if (!parse_blue_noise_gamma(gamma_opt, gamma)) {
+              fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Invalid blue-noise "
+                              "tone correction: %s.\n", job.pages() + 1, gamma_opt);
+              return 1;
+            }
+          } else if (header.cupsInteger[14] != 0) {
+            gamma = header.cupsInteger[14];
+            if (gamma > 1000) {
+              fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Invalid blue-noise "
+                              "tone correction in raster header: %u.\n",
+                      job.pages() + 1, gamma);
+              return 1;
+            }
+          }
+        }
+        if (!dither || strategy != active_strategy || gamma != active_gamma ||
+            profile != active_profile) {
+          dither = ditherer::make(strategy, gamma, profile);
+          if (!dither) {
+            fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Invalid dithering "
+                            "option (brlaserDither=%s).\n",
+                    job.pages() + 1, strategy.c_str());
+            dump_page_header(header);
+            return 1;
+          }
+          active_strategy = strategy;
+          active_gamma = gamma;
+          active_profile = profile;
+        }
       }
 
-      if (!is_8bit
-          && (header.cupsBitsPerPixel != 1
-              || header.cupsBitsPerColor != 1
-              || header.cupsNumColors != 1
-              || header.cupsBytesPerLine > 10000)) {
+      // The 1-bit limit of 10000 bytes per line equals 80000 pixels.
+      const bool bogus = is_8bit
+          ? (header.cupsWidth == 0
+             || header.cupsBytesPerLine < header.cupsWidth
+             || header.cupsBytesPerLine > 80000)
+          : (header.cupsBitsPerPixel != 1
+             || header.cupsBitsPerColor != 1
+             || header.cupsNumColors != 1
+             || header.cupsBytesPerLine > 10000);
+      if (bogus) {
         fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Bogus raster data.\n", job.pages() + 1);
         dump_page_header(header);
         return 1;
@@ -249,28 +306,32 @@ int main(int argc, char *argv[]) {
         dump_page_header(header);
       }
 
-      // For 8-bit input, `linesize` is the packed 1-bit width (ceil(width/8));
-      // the reader below dithers each 8-bit line into that packed form before
-      // handing it to the unchanged encode_line() path.
-      int lines = header.cupsHeight;
       int linesize;
       job::nextline_fn nextline;
       if (is_8bit) {
-        const int width = header.cupsBytesPerLine;  // one gray byte per pixel
+        // The reader dithers each 8-bit line into the packed 1-bit form
+        // before it reaches the encoder. Any padding bytes after cupsWidth
+        // are read but ignored.
+        const int width = header.cupsWidth;
+        const int bytes_per_line = header.cupsBytesPerLine;
+        const bool invert = (header.cupsColorSpace == CUPS_CSPACE_W);
         linesize = (width + 7) / 8;
+        dither->start_page(width);
 
-        std::vector<uint8_t> gray;
-        std::vector<uint8_t> packed;
-        nextline = [&](std::vector<uint8_t> &buf) -> bool {
-          if (interrupted) {
+        std::vector<uint8_t> raw(bytes_per_line);
+        std::vector<uint8_t> gray(width);
+        nextline = [&dither, raw, gray, width, invert](
+            std::vector<uint8_t> &buf) mutable -> bool {
+          if (interrupted
+              || cupsRasterReadPixels(ras, raw.data(), raw.size()) != raw.size()) {
             return false;
           }
-          gray.resize(width);
-          if (cupsRasterReadPixels(ras, gray.data(), width) != width) {
-            return false;
+          // The ditherer expects ink density, 255 = black. CUPS_CSPACE_W is
+          // luminance, so invert it; CUPS_CSPACE_K already matches.
+          for (int x = 0; x < width; ++x) {
+            gray[x] = invert ? 255 - raw[x] : raw[x];
           }
-          dither->dither_line(gray, packed);
-          buf.assign(packed.begin(), packed.end());
+          dither->dither_line(gray, buf);
           return true;
         };
       } else {
@@ -278,9 +339,10 @@ int main(int argc, char *argv[]) {
         nextline = next_line;
       }
 
-      job.encode_page(build_page_params(header), lines, linesize, nextline);
+      job.encode_page(build_page_params(header), header.cupsHeight, linesize, nextline);
       fprintf(stderr, "PAGE: %d %d\n", job.pages(), header.NumCopies);
     }
+    cupsFreeOptions(num_options, options);
 
     if (job.pages() == 0) {
       fprintf(stderr, "ERROR: " PACKAGE ": No pages were found.\n");

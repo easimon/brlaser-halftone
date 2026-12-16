@@ -131,6 +131,40 @@ You'll also need ``Ghostscript``, in case that's not installed automatically.
 Once brlaser is installed, you can add your printer using the usual CUPS interface.
 
 
+Grayscale dithering
+------------------
+
+The driver requests 8-bit grayscale raster input and defaults to blue-noise
+dithering with a pre-generated 256x256-pixel mask. Select the proof-of-concept
+fixed threshold strategy in the printer's **Dithering** setting, or with the
+CUPS job option
+``brlaserDither=threshold``; ``brlaserDither=blue-noise`` selects blue noise
+explicitly. Existing 1-bit input is not dithered again.
+Existing printer queues need their PPD updated to use the new setting and
+8-bit raster input.
+
+**Blue-noise tone correction** adjusts the toner coverage before dithering.
+The experimental default is 1.8; higher values produce lighter midtones,
+while 1.0 disables the correction. It does not affect the threshold strategy.
+Choose a setting using a printed gray-scale test page for your printer and
+paper.
+
+For the blue-noise strategy, **Blue-noise profile** also offers an opt-in
+**DCP-7055W experimental** curve (job option
+``brlaserBlueNoiseProfile=dcp7055w``). It was estimated from one DCP-7055W
+600-dpi print and scan, preserving the 50% PDF gray from tone correction 2.0
+while spreading the lighter and darker tones. It ignores the tone-correction
+setting and does not affect threshold dithering or 1-bit input. Use the same
+resolution, paper, toner density and scan settings to compare it with the
+standard profile (``brlaserBlueNoiseProfile=gamma``). Results are
+experimental and depend on the printer, scanner, paper and print pipeline.
+
+To regenerate the mask, build the ``generate_blue_noise_mask`` CMake target,
+then run ``build/generate_blue_noise_mask > build/blue_noise_mask.h`` and
+replace ``src/blue_noise_mask.h`` with the generated file. Floating-point
+differences between platforms may change the generated mask.
+
+
 Testing Other Printers
 ----------------------
 

@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.10)
 project(Owl-Maintain/brlaser CXX)
-set(BRLASER_VERSION "6.2.8-mac.1")
+set(BRLASER_VERSION "6.9.9")
 
 if (NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   message(STATUS "No build type selected, default to RelWithDebInfo")
@@ -114,6 +114,7 @@ target_link_libraries(rastertobrlaser ${CUPS_LIBS})
 target_link_libraries(rastertobrlaser ${CUPS_LDFLAGS})
 
 add_executable(brdecode EXCLUDE_FROM_ALL src/brdecode.cc)
+add_executable(generate_blue_noise_mask EXCLUDE_FROM_ALL src/generate_blue_noise_mask.cc)
 add_executable(test_lest test/test_lest.cc)
 add_executable(test_line test/test_line.cc src/line.cc)
 add_executable(test_block test/test_block.cc)
@@ -127,9 +128,19 @@ add_test(test_block test_block)
 add_test(test_job test_job)
 add_test(test_dither test_dither)
 
+if(APPLE AND EXISTS "/usr/libexec/cups/filter/cgpdftoraster")
+  find_program(PPDC_EXECUTABLE ppdc)
+  if(PPDC_EXECUTABLE)
+    add_test(NAME test_dither_ppd COMMAND sh
+      "${PROJECT_SOURCE_DIR}/test/test_dither_ppd.sh"
+      "${PROJECT_BINARY_DIR}/brlaser.drv" "${PPDC_EXECUTABLE}"
+      "$<TARGET_FILE:rastertobrlaser>")
+  endif()
+endif()
+
 # Autotools-style "make check" command
 add_custom_target(check COMMAND ${CMAKE_CTEST_COMMAND})
-add_dependencies(check test_lest test_line test_block test_job)
+add_dependencies(check test_lest test_line test_block test_job test_dither rastertobrlaser)
 
 
 # Installation

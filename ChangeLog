@@ -1,3 +1,10 @@
+brlaser v6.9.9
+    Code Changes:
+        Add blue-noise dithering for 8-bit grayscale raster input
+        Request 8-bit raster input and expose dithering in printer settings
+        Add adjustable blue-noise tone correction for printer dot gain
+        Add an opt-in experimental DCP-7055W blue-noise calibration profile
+
 brlaser v6.2.8
     New printer entries:
         Brother HL-1210W series
@@ -20,7 +27,6 @@ brlaser v6.2.8
     Code Changes:
         Implemented support for all 1200dpi modes
         Add toner density adjustment option
-
     Issues Resolved:
         Cannot build with CMake 4.0 (CMake < v3.5 support removed)
 
