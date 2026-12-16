@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.10)
 project(Owl-Maintain/brlaser CXX)
-set(BRLASER_VERSION "6.2.8")
+set(BRLASER_VERSION "6.2.8-mac.1")
 
 if (NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
   message(STATUS "No build type selected, default to RelWithDebInfo")
@@ -108,7 +108,7 @@ configure_file(
 
 include_directories("${PROJECT_BINARY_DIR}")
 
-add_executable(rastertobrlaser src/main.cc src/job.cc src/line.cc src/debug.cc)
+add_executable(rastertobrlaser src/main.cc src/job.cc src/line.cc src/debug.cc src/dither.cc)
 target_compile_options(rastertobrlaser PRIVATE ${CUPS_CFLAGS})
 target_link_libraries(rastertobrlaser ${CUPS_LIBS})
 target_link_libraries(rastertobrlaser ${CUPS_LDFLAGS})
@@ -118,12 +118,14 @@ add_executable(test_lest test/test_lest.cc)
 add_executable(test_line test/test_line.cc src/line.cc)
 add_executable(test_block test/test_block.cc)
 add_executable(test_job test/test_job.cc src/job.cc src/line.cc)
+add_executable(test_dither test/test_dither.cc src/dither.cc)
 
 enable_testing()
 add_test(test_lest test_lest)
 add_test(test_line test_line)
 add_test(test_block test_block)
 add_test(test_job test_job)
+add_test(test_dither test_dither)
 
 # Autotools-style "make check" command
 add_custom_target(check COMMAND ${CMAKE_CTEST_COMMAND})

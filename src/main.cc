@@ -22,11 +22,13 @@
 #include <cups/raster.h>
 #include <algorithm>
 #include <functional>
+#include <memory>
 #include <string>
 #include <array>
 #include <map>
 #include "config.h"
 #include "job.h"
+#include "dither.h"
 #include "debug.h"
 
 #ifndef O_BINARY
@@ -59,6 +61,29 @@ bool plain_ascii_string(const char *str) {
     result = *str >= 32 && *str <= 126;
   }
   return result;
+}
+
+// Extract the value of "key" from a CUPS options string (e.g.
+// "-MediaPosition=0 -brlaserDither=threshold"), or "" if absent. CUPS writes
+// options as space-separated -key=value tokens.
+std::string option_value(const char *options, const std::string &key) {
+  if (!options) {
+    return "";
+  }
+  const std::string opts(options);
+  const std::string needle = "-" + key + "=";
+  while (true) {
+    size_t pos = opts.find(needle);
+    if (pos == std::string::npos) {
+      return "";
+    }
+    size_t start = pos + needle.size();
+    size_t end = opts.find(' ', start);
+    if (end == std::string::npos) {
+      end = opts.size();
+    }
+    return opts.substr(start, end - start);
+  }
 }
 
 std::string ascii_job_name(const char *job_id, const char *job_user, const char *job_name) {
@@ -145,7 +170,7 @@ int main(int argc, char *argv[]) {
   const char *job_user = argv[2];
   const char *job_name = argv[3];
   // const int job_copies = atoi(argv[4]);
-  // const char *job_options = argv[5];
+  const char *job_options = argv[5];
   const char *job_filename = argv[6];
   // const char *job_charset = getenv("CHARSET");
 
@@ -177,11 +202,44 @@ int main(int argc, char *argv[]) {
   {
     job job(stdout, ascii_job_name(job_id, job_user, job_name));
     cups_page_header2_t header;
+
+    // `dither` lives across pages, so it is constructed lazily on the first
+    // page once the header has actually been read.
+    std::unique_ptr<ditherer> dither;
+
     while (!interrupted && cupsRasterReadHeader2(ras, &header)) {
-      if (header.cupsBitsPerPixel != 1
-          || header.cupsBitsPerColor != 1
-          || header.cupsNumColors != 1
-          || header.cupsBytesPerLine > 10000) {
+      // 8-bit grayscale input is opt-in. When CUPS (driven by the PPD)
+      // advertises cupsBitsPerColor 8 for a single component, dither each
+      // line to the bit-packed 1-bit form the Brother encoder already
+      // consumes; the 1-bit path below is left byte-for-byte unchanged.
+      const bool is_8bit = (header.cupsBitsPerPixel == 8
+                            && header.cupsBitsPerColor == 8
+                            && header.cupsNumColors == 1);
+
+      if (is_8bit && !dither) {
+        // Strategy/threshold come from the (optional) PPD options string, e.g.
+        // "-brlaserDither=threshold". An absent strategy
+        // defaults to the hard-threshold ditherer at 50%; an unknown one is
+        // rejected below.
+        std::string strategy = option_value(job_options, "brlaserDither");
+        if (strategy.empty()) {
+          strategy = "threshold";
+        }
+        dither = ditherer::make(strategy);
+        if (!dither) {
+          fprintf(stderr, "ERROR: " PACKAGE ": Page %d: 8-bit input is not "
+                          "supported (unknown dithering strategy).\n",
+                  job.pages() + 1);
+          dump_page_header(header);
+          return 1;
+        }
+      }
+
+      if (!is_8bit
+          && (header.cupsBitsPerPixel != 1
+              || header.cupsBitsPerColor != 1
+              || header.cupsNumColors != 1
+              || header.cupsBytesPerLine > 10000)) {
         fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Bogus raster data.\n", job.pages() + 1);
         dump_page_header(header);
         return 1;
@@ -190,10 +248,37 @@ int main(int argc, char *argv[]) {
         fprintf(stderr, "DEBUG: " PACKAGE ": Page header of first page\n");
         dump_page_header(header);
       }
-      job.encode_page(build_page_params(header),
-                      header.cupsHeight,
-                      header.cupsBytesPerLine,
-                      next_line);
+
+      // For 8-bit input, `linesize` is the packed 1-bit width (ceil(width/8));
+      // the reader below dithers each 8-bit line into that packed form before
+      // handing it to the unchanged encode_line() path.
+      int lines = header.cupsHeight;
+      int linesize;
+      job::nextline_fn nextline;
+      if (is_8bit) {
+        const int width = header.cupsBytesPerLine;  // one gray byte per pixel
+        linesize = (width + 7) / 8;
+
+        std::vector<uint8_t> gray;
+        std::vector<uint8_t> packed;
+        nextline = [&](std::vector<uint8_t> &buf) -> bool {
+          if (interrupted) {
+            return false;
+          }
+          gray.resize(width);
+          if (cupsRasterReadPixels(ras, gray.data(), width) != width) {
+            return false;
+          }
+          dither->dither_line(gray, packed);
+          buf.assign(packed.begin(), packed.end());
+          return true;
+        };
+      } else {
+        linesize = header.cupsBytesPerLine;
+        nextline = next_line;
+      }
+
+      job.encode_page(build_page_params(header), lines, linesize, nextline);
       fprintf(stderr, "PAGE: %d %d\n", job.pages(), header.NumCopies);
     }
 

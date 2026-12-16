@@ -21,6 +21,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <string>
+#include <functional>
 #include <vector>
 
 struct page_params {
@@ -53,7 +54,11 @@ struct page_params {
 
 class job {
  public:
-  typedef bool (*nextline_fn)(std::vector<uint8_t> &buf);
+  // A callable that fills one packed 1-bit line into `buf` and returns false
+  // if the job was interrupted. A plain function pointer (see next_line in
+  // main.cc, the 1-bit path) converts implicitly; an 8-bit job passes a
+  // stateful lambda that dithers each line first.
+  typedef std::function<bool(std::vector<uint8_t> &buf)> nextline_fn;
 
   explicit job(FILE *out, const std::string &job_name);
   ~job();
