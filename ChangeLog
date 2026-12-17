@@ -1,9 +1,10 @@
 brlaser v6.9.9
     Code Changes:
-        Add blue-noise dithering for 8-bit grayscale raster input
-        Request 8-bit raster input and expose dithering in printer settings
-        Add adjustable blue-noise tone correction for printer dot gain
-        Add an opt-in experimental DCP-7055W blue-noise calibration profile
+        Add LUT-based Graphics and Text halftoning for 8-bit grayscale input
+        Specify Graphics and Text LUT filenames in PPD raster settings
+        Add a dimension-aware LUT-to-PNG visualization tool
+        Request 8-bit raster input for models with external LUT mappings
+        Retain 1-bit input for models without an external LUT mapping
 
 brlaser v6.2.8
     New printer entries:

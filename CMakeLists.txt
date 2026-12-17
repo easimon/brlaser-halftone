@@ -68,6 +68,12 @@ if(NOT CUPS_SERVER_BIN)
     OUTPUT_VARIABLE CUPS_SERVER_BIN
     OUTPUT_STRIP_TRAILING_WHITESPACE)
 endif()
+if(APPLE)
+  set(_BRLASER_DEFAULT_LUT_DIR "/Library/Printers/Gutenprint/share/brlaser/lut")
+else()
+  set(_BRLASER_DEFAULT_LUT_DIR "${CUPS_DATA_DIR}/brlaser/lut")
+endif()
+set(BRLASER_LUT_DIR "${_BRLASER_DEFAULT_LUT_DIR}" CACHE PATH "Directory containing Brother halftone LUT files")
 if(NOT CUPS_CFLAGS)
   execute_process(
     COMMAND "${CUPS_CONFIG}" --cflags
@@ -114,7 +120,6 @@ target_link_libraries(rastertobrlaser ${CUPS_LIBS})
 target_link_libraries(rastertobrlaser ${CUPS_LDFLAGS})
 
 add_executable(brdecode EXCLUDE_FROM_ALL src/brdecode.cc)
-add_executable(generate_blue_noise_mask EXCLUDE_FROM_ALL src/generate_blue_noise_mask.cc)
 add_executable(test_lest test/test_lest.cc)
 add_executable(test_line test/test_line.cc src/line.cc)
 add_executable(test_block test/test_block.cc)
@@ -128,19 +133,37 @@ add_test(test_block test_block)
 add_test(test_job test_job)
 add_test(test_dither test_dither)
 
+find_program(PYTHON3_EXECUTABLE NAMES python3)
+if(PYTHON3_EXECUTABLE)
+  add_test(NAME test_lut_to_png COMMAND "${PYTHON3_EXECUTABLE}"
+    "${PROJECT_SOURCE_DIR}/test/test_lut_to_png.py")
+endif()
+
 if(APPLE AND EXISTS "/usr/libexec/cups/filter/cgpdftoraster")
   find_program(PPDC_EXECUTABLE ppdc)
   if(PPDC_EXECUTABLE)
+    add_executable(rastertobrlaser_test src/main.cc src/job.cc src/line.cc src/debug.cc src/dither.cc)
+    target_compile_options(rastertobrlaser_test PRIVATE ${CUPS_CFLAGS})
+    target_compile_definitions(rastertobrlaser_test PRIVATE "BRLASER_LUT_DIR=\"${PROJECT_BINARY_DIR}/test-luts\"")
+    target_link_libraries(rastertobrlaser_test ${CUPS_LIBS} ${CUPS_LDFLAGS})
+    add_executable(test_raster_fixture test/raster_fixture.cc)
+    target_compile_options(test_raster_fixture PRIVATE ${CUPS_CFLAGS})
+    target_link_libraries(test_raster_fixture ${CUPS_LIBS} ${CUPS_LDFLAGS})
+    add_dependencies(rastertobrlaser_test brdecode test_raster_fixture)
     add_test(NAME test_dither_ppd COMMAND sh
       "${PROJECT_SOURCE_DIR}/test/test_dither_ppd.sh"
       "${PROJECT_BINARY_DIR}/brlaser.drv" "${PPDC_EXECUTABLE}"
-      "$<TARGET_FILE:rastertobrlaser>")
+      "$<TARGET_FILE:rastertobrlaser_test>" "${PROJECT_BINARY_DIR}/test-luts"
+      "$<TARGET_FILE:test_raster_fixture>" "$<TARGET_FILE:brdecode>")
   endif()
 endif()
 
 # Autotools-style "make check" command
 add_custom_target(check COMMAND ${CMAKE_CTEST_COMMAND})
 add_dependencies(check test_lest test_line test_block test_job test_dither rastertobrlaser)
+if(TARGET rastertobrlaser_test)
+  add_dependencies(check rastertobrlaser_test)
+endif()
 
 
 # Installation

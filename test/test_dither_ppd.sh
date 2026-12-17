@@ -15,54 +15,72 @@
 # along with brlaser.  If not, see <http://www.gnu.org/licenses/>.
 
 set -eu
+LC_ALL=C
+export LC_ALL
 DRV=$1
 PPDC=$2
 FILTER=$3
-T=$(mktemp -d "${TMPDIR:-/tmp}/brlaser-dither-ppd.XXXXXX")
+LUTDIR=$4
+FIXTURE=$5
+DECODER=$6
+T=$(mktemp -d "${TMPDIR:-/tmp}/brlaser-lut-ppd.XXXXXX")
+created_luts=0
 cleanup() {
   result=$?
   if [ "$result" -ne 0 ]; then
-    for log in "$T/blue-raster.log" "$T/threshold-raster.log" "$T/neutral-raster.log" "$T/profile-raster.log" \
-               "$T/blue-filter.log" "$T/threshold-filter.log" "$T/neutral-filter.log" "$T/profile-filter.log" \
-               "$T/override.log" "$T/invalid.log"; do
-      if [ -f "$log" ]; then cat "$log"; fi
+    for log in "$T"/*.log; do
+      [ ! -f "$log" ] || cat "$log"
     done
   fi
-  rm -f "$T/test.drv" "$T/br7055w.ppd" "$T/threshold.ppd" "$T/neutral.ppd" "$T/profile.ppd" "$T/gray.pdf" \
-    "$T/blue.ras" "$T/threshold.ras" "$T/neutral.ras" "$T/profile.ras" \
-    "$T/blue.prn" "$T/threshold.prn" "$T/neutral.prn" "$T/profile.prn" "$T/override.prn" "$T/invalid.prn" \
-    "$T/blue-raster.log" "$T/threshold-raster.log" "$T/neutral-raster.log" "$T/profile-raster.log" \
-    "$T/blue-filter.log" "$T/threshold-filter.log" "$T/neutral-filter.log" "$T/profile-filter.log" \
-    "$T/override.log" "$T/invalid.log"
+  if [ "$created_luts" -eq 1 ]; then
+    rm -f "$LUTDIR/0600-G09.bin" "$LUTDIR/0600-T09.bin" \
+      "$LUTDIR/custom-graphics.bin" "$LUTDIR/custom-text.bin"
+    rmdir "$LUTDIR"
+  fi
+  find "$T" -type f -delete
+  [ ! -d "$T/ppds" ] || rmdir "$T/ppds"
   rmdir "$T"
   exit "$result"
 }
 trap cleanup EXIT
+mkdir "$LUTDIR"
+created_luts=1
+{ printf BRML00320032
+  dd if=/dev/zero bs=32 count=1 2>/dev/null | tr '\000' '\100'
+  dd if=/dev/zero bs=992 count=1 2>/dev/null | tr '\000' '\300'
+} > "$LUTDIR/0600-G09.bin"
+{ printf BRML00320032; dd if=/dev/zero bs=1024 count=1 2>/dev/null | tr '\000' '\300'; } > "$LUTDIR/0600-T09.bin"
 
-# Compile just one actual model, including its 300-dpi resolution.
-sed '/^{/,$d' "$DRV" > "$T/test.drv"
-awk '
-  /^{/ { block = ""; inside = 1 }
-  inside { block = block $0 "\n" }
-  inside && /^}/ {
-    if (block ~ /ModelName "DCP-7055W"/) printf "%s", block
-    inside = 0
-  }
-' "$DRV" >> "$T/test.drv"
-"$PPDC" -d "$T" "$T/test.drv"
-grep -q '^\*DefaultbrlaserDither: blue-noise$' "$T/br7055w.ppd"
-grep -q '^\*brlaserDither threshold/.*cupsInteger13 1' "$T/br7055w.ppd"
-grep -q '^\*DefaultbrlaserBlueNoiseGamma: 180$' "$T/br7055w.ppd"
-grep -q '^\*DefaultbrlaserBlueNoiseProfile: gamma$' "$T/br7055w.ppd"
-grep -q '^\*brlaserBlueNoiseProfile dcp7055w/.*cupsInteger15 1' "$T/br7055w.ppd"
-sed 's/^\*DefaultbrlaserDither: blue-noise/*DefaultbrlaserDither: threshold/' \
-  "$T/br7055w.ppd" > "$T/threshold.ppd"
-sed 's/^\*DefaultbrlaserBlueNoiseGamma: 180/*DefaultbrlaserBlueNoiseGamma: 100/' \
-  "$T/br7055w.ppd" > "$T/neutral.ppd"
-sed 's/^\*DefaultbrlaserBlueNoiseProfile: gamma/*DefaultbrlaserBlueNoiseProfile: dcp7055w/' \
-  "$T/br7055w.ppd" > "$T/profile.ppd"
+"$PPDC" -d "$T/ppds" "$DRV"
+for ppd in "$T"/ppds/*.ppd; do
+  cupstestppd -q -I filters "$ppd"
+  if grep -q '^\*OpenUI \*brlaserDither/' "$ppd"; then
+    grep -q '^\*DefaultbrlaserDither: graphics$' "$ppd"
+    grep -q '^\*brlaserDither text/.*cupsInteger13 1' "$ppd"
+    grep '^\*Resolution 600dpi/.*cupsBitsPerColor 8' "$ppd" |
+      grep -Eq 'cupsString0 \(0600-G([0-9][0-9])\.bin\)/cupsString1 \(0600-T\1\.bin\)'
+    grep '^\*Resolution 1200x600dpi/.*cupsBitsPerColor 8' "$ppd" |
+      grep -Eq 'cupsString0 \(HQ1200-G([0-9][0-9])\.bin\)/cupsString1 \(HQ1200-T\1\.bin\)'
+    if grep -q '^\*Resolution 300dpi/' "$ppd"; then
+      grep '^\*Resolution 300dpi/.*cupsBitsPerColor 8' "$ppd" |
+        grep -Eq 'cupsString0 \(0300-G([0-9][0-9])\.bin\)/cupsString1 \(0300-T\1\.bin\)'
+    fi
+  else
+    grep -q '^\*Resolution 600dpi/.*cupsBitsPerColor 1' "$ppd"
+    grep -q '^\*Resolution 1200x600dpi/.*cupsBitsPerColor 1' "$ppd"
+  fi
+  if grep -q 'brlaserBlueNoise\|blue-noise\|threshold' "$ppd"; then
+    echo "Obsolete dithering option in $ppd" >&2
+    exit 1
+  fi
+done
+grep -q '^\*Resolution 600dpi/.*cupsString0 (0600-G09.bin)/cupsString1 (0600-T09.bin)' "$T/ppds/br7055w.ppd"
+grep -q '^\*Resolution 300dpi/.*cupsString0 (0300-G09.bin)/cupsString1 (0300-T09.bin)' "$T/ppds/br7055w.ppd"
+grep -q '^\*Resolution 600dpi/.*cupsString0 (0600-G12.bin)/cupsString1 (0600-T12.bin)' "$T/ppds/br1210.ppd"
+grep -q '^\*Resolution 600dpi/.*cupsBitsPerColor 1' "$T/ppds/br2140.ppd"
 
-# A minimal PDF with a mid-gray rectangle, so the two strategies differ.
+sed 's/^\*DefaultbrlaserDither: graphics/*DefaultbrlaserDither: text/' \
+  "$T/ppds/br7055w.ppd" > "$T/text.ppd"
 awk 'BEGIN {
   object[1] = "<< /Type /Catalog /Pages 2 0 R >>"
   object[2] = "<< /Type /Pages /Kids [3 0 R] /Count 1 >>"
@@ -81,62 +99,91 @@ awk 'BEGIN {
   printf "%strailer\n<< /Size 5 /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n", pdf, xref
 }' > "$T/gray.pdf"
 
-for choice in blue threshold neutral profile; do
-  case "$choice" in
-    blue) ppd="$T/br7055w.ppd" ;;
-    threshold) ppd="$T/threshold.ppd" ;;
-    neutral) ppd="$T/neutral.ppd" ;;
-    profile) ppd="$T/profile.ppd" ;;
+for mode in graphics text mono; do
+  case "$mode" in
+    graphics) ppd="$T/ppds/br7055w.ppd"; bits=8 ;;
+    text) ppd="$T/text.ppd"; bits=8 ;;
+    mono) ppd="$T/ppds/br2140.ppd"; bits=1 ;;
   esac
   PPD="$ppd" /usr/libexec/cups/filter/cgpdftoraster 1 user test 1 \
-    'Resolution=300dpi PageSize=A4' "$T/gray.pdf" \
-    > "$T/$choice.ras" 2> "$T/$choice-raster.log"
-  "$FILTER" 1 user test 1 '' "$T/$choice.ras" \
-    > "$T/$choice.prn" 2> "$T/$choice-filter.log"
-  grep -q 'page header: cupsBitsPerColor = 8$' "$T/$choice-filter.log"
-  grep -q 'page header: cupsBitsPerPixel = 8$' "$T/$choice-filter.log"
-  grep -q 'page header: cupsColorSpace = 3$' "$T/$choice-filter.log"
-  grep -q 'page header: cupsNumColors = 1$' "$T/$choice-filter.log"
-  grep -aq '@PJL EOJ' "$T/$choice.prn"
+    'Resolution=600dpi PageSize=A4' "$T/gray.pdf" \
+    > "$T/$mode.ras" 2> "$T/$mode-raster.log"
+  "$FILTER" 1 user test 1 '' "$T/$mode.ras" \
+    > "$T/$mode.prn" 2> "$T/$mode-filter.log"
+  grep -q "page header: cupsBitsPerColor = $bits$" "$T/$mode-filter.log"
+  grep -aq '@PJL EOJ' "$T/$mode.prn"
 done
-if cmp -s "$T/blue.prn" "$T/threshold.prn"; then
-  echo "Printer defaults did not change the dithered output" >&2
+if cmp -s "$T/graphics.prn" "$T/text.prn"; then
+  echo "LUT mode did not change the output" >&2
   exit 1
 fi
-
-"$FILTER" 1 user test 1 'brlaserDither=blue-noise' "$T/threshold.ras" \
+"$FILTER" 1 user test 1 'brlaserDither=graphics' "$T/text.ras" \
   > "$T/override.prn" 2> "$T/override.log"
-cmp "$T/blue.prn" "$T/override.prn"
+cmp "$T/graphics.prn" "$T/override.prn"
+for space in K W; do
+  "$FIXTURE" "$space" > "$T/$space.ras"
+  "$FILTER" 1 user test 1 '' "$T/$space.ras" > "$T/$space.prn" 2> "$T/$space.log"
+done
+cmp "$T/K.prn" "$T/W.prn"
+cp "$LUTDIR/0600-G09.bin" "$LUTDIR/custom-graphics.bin"
+cp "$LUTDIR/0600-T09.bin" "$LUTDIR/custom-text.bin"
+"$FIXTURE" K custom-graphics.bin custom-text.bin > "$T/custom.ras"
+"$FILTER" 1 user test 1 '' "$T/custom.ras" > "$T/custom.prn" 2> "$T/custom.log"
+cmp "$T/K.prn" "$T/custom.prn"
+"$FILTER" 1 user test 1 'brlaserDither=text' "$T/custom.ras" > "$T/custom-text.prn" 2> "$T/custom-text.log"
+"$FILTER" 1 user test 1 'brlaserDither=text' "$T/K.ras" > "$T/expected-text.prn" 2> "$T/expected-text.log"
+cmp "$T/custom-text.prn" "$T/expected-text.prn"
+"$FIXTURE" K custom-graphics.bin custom-text.bin custom-text.bin > "$T/switch.ras"
+"$FILTER" 1 user test 1 '' "$T/switch.ras" > "$T/switch.prn" 2> "$T/switch.log"
+"$DECODER" "$T/switch.prn" "$T/switch" 2> "$T/switch-decode.log"
+printf 'P4 16 2\n\076\200\006\000' > "$T/expected-graphics.pbm"
+printf 'P4 16 2\n\006\000\006\000' > "$T/expected-text.pbm"
+cmp "$T/expected-graphics.pbm" "$T/switch-1.pbm"
+cmp "$T/expected-text.pbm" "$T/switch-2.pbm"
 
-if cmp -s "$T/blue.prn" "$T/neutral.prn"; then
-  echo "Printer tone correction default did not change the dithered output" >&2
+"$FIXTURE" K "" 0600-T09.bin > "$T/missing-name.ras"
+if "$FILTER" 1 user test 1 '' "$T/missing-name.ras" > "$T/missing-name.prn" 2> "$T/missing-name.log"; then
+  echo "Missing LUT filename was accepted" >&2
   exit 1
 fi
-"$FILTER" 1 user test 1 'brlaserBlueNoiseGamma=100' "$T/blue.ras" \
-  > "$T/override.prn" 2> "$T/override.log"
-cmp "$T/neutral.prn" "$T/override.prn"
-
-if "$FILTER" 1 user test 1 'brlaserBlueNoiseGamma=invalid' "$T/blue.ras" \
+grep -q 'Invalid or missing Graphics LUT filename' "$T/missing-name.log"
+"$FILTER" 1 user test 1 'brlaserDither=text' "$T/missing-name.ras" > "$T/selected-text.prn" 2> "$T/selected-text.log"
+cmp "$T/selected-text.prn" "$T/expected-text.prn"
+"$FIXTURE" K 0600-G09.bin "" > "$T/missing-text-name.ras"
+if "$FILTER" 1 user test 1 'brlaserDither=text' "$T/missing-text-name.ras" \
+    > "$T/missing-text-name.prn" 2> "$T/missing-text-name.log"; then
+  echo "Missing Text LUT filename was accepted" >&2
+  exit 1
+fi
+grep -q 'Invalid or missing Text LUT filename' "$T/missing-text-name.log"
+for name in ../0600-G09.bin /tmp/0600-G09.bin .. 'dir\0600-G09.bin'; do
+  "$FIXTURE" K "$name" 0600-T09.bin > "$T/unsafe-name.ras"
+  if "$FILTER" 1 user test 1 '' "$T/unsafe-name.ras" > "$T/unsafe-name.prn" 2> "$T/unsafe-name.log"; then
+    echo "Unsafe LUT filename was accepted" >&2
+    exit 1
+  fi
+  grep -q 'Invalid or missing Graphics LUT filename' "$T/unsafe-name.log"
+done
+"$DECODER" "$T/K.prn" "$T/decoded" 2> "$T/decode.log"
+printf 'P4 16 2\n\076\200\006\000' > "$T/expected.pbm"
+cmp "$T/expected.pbm" "$T/decoded-1.pbm"
+cmp "$T/expected.pbm" "$T/decoded-2.pbm"
+if "$FILTER" 1 user test 1 'brlaserDither=invalid' "$T/graphics.ras" \
     > "$T/invalid.prn" 2> "$T/invalid.log"; then
-  echo "Invalid tone correction was accepted" >&2
+  echo "Invalid dithering mode was accepted" >&2
   exit 1
 fi
-grep -q 'Invalid blue-noise tone correction' "$T/invalid.log"
+grep -q 'Invalid dithering mode' "$T/invalid.log"
 
-if cmp -s "$T/blue.prn" "$T/profile.prn"; then
-  echo "Printer profile default did not change the dithered output" >&2
+rm "$LUTDIR/0600-G09.bin"
+if "$FILTER" 1 user test 1 '' "$T/graphics.ras" > "$T/missing.prn" 2> "$T/missing.log"; then
+  echo "Missing LUT was accepted" >&2
   exit 1
 fi
-"$FILTER" 1 user test 1 'brlaserBlueNoiseProfile=dcp7055w brlaserBlueNoiseGamma=260' "$T/blue.ras" \
-  > "$T/override.prn" 2> "$T/override.log"
-cmp "$T/profile.prn" "$T/override.prn"
-"$FILTER" 1 user test 1 'brlaserBlueNoiseProfile=gamma' "$T/profile.ras" \
-  > "$T/override.prn" 2> "$T/override.log"
-cmp "$T/blue.prn" "$T/override.prn"
-
-if "$FILTER" 1 user test 1 'brlaserBlueNoiseProfile=invalid' "$T/blue.ras" \
-    > "$T/invalid.prn" 2> "$T/invalid.log"; then
-  echo "Invalid profile was accepted" >&2
+grep -q 'Cannot load LUT: .*0600-G09.bin' "$T/missing.log"
+printf 'invalid' > "$LUTDIR/0600-T09.bin"
+if "$FILTER" 1 user test 1 '' "$T/text.ras" > "$T/malformed.prn" 2> "$T/malformed.log"; then
+  echo "Malformed LUT was accepted" >&2
   exit 1
 fi
-grep -q 'Invalid blue-noise profile' "$T/invalid.log"
+grep -q 'invalid or unreadable 32x32 LUT' "$T/malformed.log"

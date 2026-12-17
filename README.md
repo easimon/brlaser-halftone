@@ -134,35 +134,40 @@ Once brlaser is installed, you can add your printer using the usual CUPS interfa
 Grayscale dithering
 ------------------
 
-The driver requests 8-bit grayscale raster input and defaults to blue-noise
-dithering with a pre-generated 256x256-pixel mask. Select the proof-of-concept
-fixed threshold strategy in the printer's **Dithering** setting, or with the
-CUPS job option
-``brlaserDither=threshold``; ``brlaserDither=blue-noise`` selects blue noise
-explicitly. Existing 1-bit input is not dithered again.
-Existing printer queues need their PPD updated to use the new setting and
-8-bit raster input.
+Models with a known external LUT family request 8-bit grayscale and offer
+**Halftoning: Graphics** (default) and **Text**. The CUPS job options are
+``brlaserDither=graphics`` and ``brlaserDither=text``. Models without an
+external LUT mapping request 1-bit raster input and retain the original CUPS
+halftoning. Existing 1-bit input is passed through unchanged.
 
-**Blue-noise tone correction** adjusts the toner coverage before dithering.
-The experimental default is 1.8; higher values produce lighter midtones,
-while 1.0 disables the correction. It does not affect the threshold strategy.
-Choose a setting using a printed gray-scale test page for your printer and
-paper.
+LUT files are not included by default. Supply the original files separately in
+``/Library/Printers/Gutenprint/share/brlaser/lut`` on macOS, or
+``<CUPS data directory>/brlaser/lut`` on other systems. Files must be readable
+by the CUPS filter. The directory can be changed when building with
+``-DBRLASER_LUT_DIR=/absolute/path``.
+The macOS packaging script can optionally include separately supplied LUTs
+using ``make-pkg.sh --lut-dir /path/to/luts``.
 
-For the blue-noise strategy, **Blue-noise profile** also offers an opt-in
-**DCP-7055W experimental** curve (job option
-``brlaserBlueNoiseProfile=dcp7055w``). It was estimated from one DCP-7055W
-600-dpi print and scan, preserving the 50% PDF gray from tone correction 2.0
-while spreading the lighter and darker tones. It ignores the tone-correction
-setting and does not affect threshold dithering or 1-bit input. Use the same
-resolution, paper, toner density and scan settings to compare it with the
-standard profile (``brlaserBlueNoiseProfile=gamma``). Results are
-experimental and depend on the printer, scanner, paper and print pipeline.
+Each LUT-enabled PPD resolution specifies the Graphics and Text filenames in
+``cupsString0`` and ``cupsString1`` respectively. For example, the DCP-7055W
+uses ``0600-G09.bin`` and ``0600-T09.bin`` at 600 dpi. Filenames must be
+basenames without path separators. A missing or invalid filename causes a
+print error; a missing or malformed LUT causes an error naming the file.
+The filter cannot fall back to 1-bit input after CUPS has produced an 8-bit raster.
+Install both G and T files for the model's family and all desired resolutions.
 
-To regenerate the mask, build the ``generate_blue_noise_mask`` CMake target,
-then run ``build/generate_blue_noise_mask > build/blue_noise_mask.h`` and
-replace ``src/blue_noise_mask.h`` with the generated file. Floating-point
-differences between platforms may change the generated mask.
+To visualize a LUT's thresholds, run
+``python3 tools/lut-to-png.py /path/to/lut.bin thresholds.png``. The PNG has
+one grayscale pixel per threshold (dark means a low threshold) and uses the
+dimensions stored in the LUT. The output file must not already exist. The
+supplied LUTs are all square, so the interpretation of non-square dimensions
+as width followed by height has not been verified against an original LUT.
+
+Only the DCP-7055W's 600-dpi modes have been compared against the original
+filter. Other model families and resolution selections are inferred from
+original filter references and may not reproduce the original output.
+Update existing printer queues to the new PPD, including queues using an
+earlier LUT-enabled PPD, and remove old blue-noise settings when upgrading.
 
 
 Testing Other Printers

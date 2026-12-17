@@ -55,20 +55,6 @@ bool next_line(std::vector<uint8_t> &buf) {
   return cupsRasterReadPixels(ras, buf.data(), buf.size()) == buf.size();
 }
 
-bool parse_blue_noise_gamma(const char *text, unsigned &gamma) {
-  if (!*text) return false;
-  unsigned value = 0;
-  for (const char *p = text; *p; ++p) {
-    if (*p < '0' || *p > '9') return false;
-    value = value * 10 + (*p - '0');
-    if (value > 1000) return false;
-  }
-  if (value == 0) return false;
-  gamma = value;
-  return true;
-}
-
-
 bool plain_ascii_string(const char *str) {
   bool result = true;
   for (; result && *str; str++) {
@@ -194,18 +180,12 @@ int main(int argc, char *argv[]) {
     job job(stdout, ascii_job_name(job_id, job_user, job_name));
     cups_page_header2_t header;
 
-    // The ditherer lives across pages; start_page() resets its state.
     std::unique_ptr<ditherer> dither;
-    std::string active_strategy;
-    unsigned active_gamma = 0;
-    ditherer::blue_noise_profile active_profile = ditherer::blue_noise_profile::gamma;
+    std::string active_lut;
 
-    // The strategy can be selected through the brlaserDither job option.
     cups_option_t *options = nullptr;
     const int num_options = cupsParseOptions(job_options, 0, &options);
-    const char *strategy_opt = cupsGetOption("brlaserDither", num_options, options);
-    const char *gamma_opt = cupsGetOption("brlaserBlueNoiseGamma", num_options, options);
-    const char *profile_opt = cupsGetOption("brlaserBlueNoiseProfile", num_options, options);
+    const char *mode_opt = cupsGetOption("brlaserDither", num_options, options);
 
     while (!interrupted && cupsRasterReadHeader2(ras, &header)) {
       // Dither 8-bit grayscale to the packed 1-bit form used by the encoder;
@@ -215,77 +195,6 @@ int main(int argc, char *argv[]) {
                             && header.cupsNumColors == 1
                             && (header.cupsColorSpace == CUPS_CSPACE_W
                                 || header.cupsColorSpace == CUPS_CSPACE_K));
-
-      if (is_8bit) {
-        // The PPD stores the choice in the raster header so a queue's
-        // configured default also works when omitted from job options.
-        std::string strategy;
-        if (strategy_opt) {
-          strategy = strategy_opt;
-        } else if (header.cupsInteger[13] == 0) {
-          strategy = "blue-noise";
-        } else if (header.cupsInteger[13] == 1) {
-          strategy = "threshold";
-        } else {
-          fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Invalid dithering "
-                          "selection in raster header: %u.\n",
-                  job.pages() + 1, header.cupsInteger[13]);
-          dump_page_header(header);
-          return 1;
-        }
-        unsigned gamma = ditherer::default_blue_noise_gamma;
-        ditherer::blue_noise_profile profile = ditherer::blue_noise_profile::gamma;
-        if (strategy == "blue-noise") {
-          if (profile_opt) {
-            const std::string selection(profile_opt);
-            if (selection == "dcp7055w") {
-              profile = ditherer::blue_noise_profile::dcp7055w;
-            } else if (selection != "gamma") {
-              fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Invalid blue-noise "
-                              "profile: %s.\n", job.pages() + 1, profile_opt);
-              return 1;
-            }
-          } else if (header.cupsInteger[15] == 1) {
-            profile = ditherer::blue_noise_profile::dcp7055w;
-          } else if (header.cupsInteger[15] != 0) {
-            fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Invalid blue-noise "
-                            "profile in raster header: %u.\n",
-                    job.pages() + 1, header.cupsInteger[15]);
-            return 1;
-          }
-        }
-        if (strategy == "blue-noise" && profile == ditherer::blue_noise_profile::gamma) {
-          if (gamma_opt) {
-            if (!parse_blue_noise_gamma(gamma_opt, gamma)) {
-              fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Invalid blue-noise "
-                              "tone correction: %s.\n", job.pages() + 1, gamma_opt);
-              return 1;
-            }
-          } else if (header.cupsInteger[14] != 0) {
-            gamma = header.cupsInteger[14];
-            if (gamma > 1000) {
-              fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Invalid blue-noise "
-                              "tone correction in raster header: %u.\n",
-                      job.pages() + 1, gamma);
-              return 1;
-            }
-          }
-        }
-        if (!dither || strategy != active_strategy || gamma != active_gamma ||
-            profile != active_profile) {
-          dither = ditherer::make(strategy, gamma, profile);
-          if (!dither) {
-            fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Invalid dithering "
-                            "option (brlaserDither=%s).\n",
-                    job.pages() + 1, strategy.c_str());
-            dump_page_header(header);
-            return 1;
-          }
-          active_strategy = strategy;
-          active_gamma = gamma;
-          active_profile = profile;
-        }
-      }
 
       // The 1-bit limit of 10000 bytes per line equals 80000 pixels.
       const bool bogus = is_8bit
@@ -300,6 +209,49 @@ int main(int argc, char *argv[]) {
         fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Bogus raster data.\n", job.pages() + 1);
         dump_page_header(header);
         return 1;
+      }
+      if (is_8bit) {
+        unsigned mode = header.cupsInteger[13];
+        if (mode_opt) {
+          if (std::string(mode_opt) == "graphics") mode = 0;
+          else if (std::string(mode_opt) == "text") mode = 1;
+          else {
+            fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Invalid dithering mode: %s.\n",
+                    job.pages() + 1, mode_opt);
+            return 1;
+          }
+        }
+        if (mode > 1) {
+          fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Invalid dithering "
+                          "mode in raster header: %u.\n", job.pages() + 1, mode);
+          dump_page_header(header);
+          return 1;
+        }
+        const char *name = header.cupsString[mode];
+        const char *limit = name + sizeof(header.cupsString[mode]);
+        const char *end = std::find(name, limit, '\0');
+        const std::string filename(name, end);
+        if (end == name || end == limit || filename == "." || filename == ".."
+            || filename.find_first_of("/\\") != std::string::npos
+            || std::any_of(name, end, [](unsigned char ch) {
+                 return ch < 32 || ch == 127;
+               })) {
+          fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Invalid or missing %s "
+                          "LUT filename in raster header.\n",
+                  job.pages() + 1, mode == 0 ? "Graphics" : "Text");
+          return 1;
+        }
+        const std::string path = std::string(BRLASER_LUT_DIR) + "/" + filename;
+        if (!dither || path != active_lut) {
+          std::string error;
+          dither = ditherer::load(path, error);
+          if (!dither) {
+            fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Cannot load LUT: %s.\n",
+                    job.pages() + 1, error.c_str());
+            return 1;
+          }
+          active_lut = path;
+        }
       }
       if (job.pages() == 0) {
         fprintf(stderr, "DEBUG: " PACKAGE ": Page header of first page\n");
@@ -316,7 +268,7 @@ int main(int argc, char *argv[]) {
         const int bytes_per_line = header.cupsBytesPerLine;
         const bool invert = (header.cupsColorSpace == CUPS_CSPACE_W);
         linesize = (width + 7) / 8;
-        dither->start_page(width);
+        dither->start_page();
 
         std::vector<uint8_t> raw(bytes_per_line);
         std::vector<uint8_t> gray(width);
