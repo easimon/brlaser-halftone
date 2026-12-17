@@ -1,245 +1,68 @@
-brlaser: Brother laser printer driver
-=====================================
+# brlaser-lut
 
-brlaser is an open-source CUPS driver designed specifically for Brother monochrome laser printers and multi-function devices.
+This is a local fork of the open-source brlaser CUPS driver, focused on the
+Brother DCP-7055W monochrome laser printer. It currently generates a PPD only
+for that model. The ppdc driver template and shared filter architecture remain
+in place so other models can be added later. See
+[modelfamilies.md](modelfamilies.md) for the original brlaser model and LUT
+mappings.
 
-While most Brother printers can use standard printer languages like PCL or PostScript, some models do not. If you have a monochrome Brother laser printer (or multi-function device) and the other open-source drivers are not working, brlaser might be able to help. Additionally, there have been reports of some non-Brother printers working with this driver.
+The internal filter name, driver template name and default LUT directory remain
+those of brlaser. Installing this fork can therefore replace an existing brlaser
+installation; review your installation and printer queue before installing.
 
-The software is released under the GNU General Public License, which grants the right to freely use, distribute, and modify the program without requiring any permission from the software's author or any fees.
+## Grayscale halftoning
 
+The DCP-7055W PPD requests 8-bit grayscale and offers **Halftoning: Graphics**
+(default) and **Text**, corresponding to CUPS job options
+`brlaserDither=graphics` and `brlaserDither=text`. The filter also accepts
+existing 1-bit raster input.
 
-Supported Printers
-------------------
-This driver only supports Monochrome Laser Printers, any other printer types (e.g. Color Laser or InkJet) will not work with this driver.
+The original LUT files are not included. Supply these files separately:
 
-The following printers have been reported to work with this driver:
+| Resolution | Graphics | Text |
+|---|---|---|
+| 300 dpi | `0300-G09.bin` | `0300-T09.bin` |
+| 600 dpi | `0600-G09.bin` | `0600-T09.bin` |
+| HQ1200 | `HQ1200-G09.bin` | `HQ1200-T09.bin` |
 
-* Brother DCP-1510 series
-* Brother DCP-1600 series
-* Brother DCP-1610W series
-* Brother DCP-7010
-* Brother DCP-7020
-* Brother DCP-7030
-* Brother DCP-7040
-* Brother DCP-7055
-* Brother DCP-7055W
-* Brother DCP-7060D
-* Brother DCP-7065DN
-* Brother DCP-7070DW
-* Brother DCP-7080
-* Brother DCP-7080D
-* Brother DCP-8065DN
-* Brother DCP-B7500D series
-* Brother DCP-L2500D series
-* Brother DCP-L2510D series
-* Brother DCP-L2520D series
-* Brother DCP-L2520DW series
-* Brother DCP-L2537DW
-* Brother DCP-L2540DW series
-* Brother DCP-L2550DW series
-* Brother DCP-L2560DW series
-* Brother FAX-2820
-* Brother FAX-2840
-* Brother HL-1110 series
-* Brother HL-1200 series
-* Brother HL-1210W series
-* Brother HL-1430 series
-* Brother HL-2030 series
-* Brother HL-2130 series
-* Brother HL-2140 series
-* Brother HL-2150N
-* Brother HL-2220 series
-* Brother HL-2230 series
-* Brother HL-2240 series
-* Brother HL-2240D series
-* Brother HL-2250DN series
-* Brother HL-2260
-* Brother HL-2260D
-* Brother HL-2270DW series
-* Brother HL-2280DW
-* Brother HL-5030 series
-* Brother HL-5040 series
-* Brother HL-5140 series
-* Brother HL-5250DN series
-* Brother HL-5350DN series
-* Brother HL-5370DW series
-* Brother HL-5450DN series
-* Brother HL-L1232W
-* Brother HL-L2300D series
-* Brother HL-L2305 series
-* Brother HL-L2310D series
-* Brother HL-L2320D series
-* Brother HL-L2325DW
-* Brother HL-L2335D series
-* Brother HL-L2340D series
-* Brother HL-L2350DW series
-* Brother HL-L2360D series
-* Brother HL-L2370DN series
-* Brother HL-L2375DW series
-* Brother HL-L2380DW series
-* Brother HL-L2390DW
-* Brother HL-L2400D
-* Brother HL-L2400DW
-* Brother HL-L2400DWE
-* Brother HL-L2402D
-* Brother HL-L2405W
-* Brother HL-L2440DW
-* Brother HL-L2460DW
-* Brother HL-L2480DW
-* Brother HL-L5000D series
-* Brother MFC-1810 series
-* Brother MFC-1910W series
-* Brother MFC-7240
-* Brother MFC-7320
-* Brother MFC-7340
-* Brother MFC-7360N
-* Brother MFC-7365DN
-* Brother MFC-7420
-* Brother MFC-7440N
-* Brother MFC-7460DN
-* Brother MFC-7860DW
-* Brother MFC-8440
-* Brother MFC-8710DW
-* Brother MFC-8860DN
-* Brother MFC-9160
-* Brother MFC-L2685DW
-* Brother MFC-L2690DW
-* Brother MFC-L2700DN series
-* Brother MFC-L2700DW series
-* Brother MFC-L2710DN series
-* Brother MFC-L2710DW series
-* Brother MFC-L2740DW series
-* Brother MFC-L2750DW series
-* Brother MFC-L2800DW
-* Brother MFC-L5800DW series
-* Fuji Xerox DocuPrint P265 dw
-* Lenovo LJ2650DN
+Place the files in `/Library/Printers/Gutenprint/share/brlaser/lut` on macOS, or
+`<CUPS data directory>/brlaser/lut` on other systems. The directory can be
+changed at build time with `-DBRLASER_LUT_DIR=/absolute/path`. Files must be
+readable by the CUPS filter. Missing or malformed files cause a print error;
+the filter cannot fall back to 1-bit input after CUPS has produced an 8-bit
+raster.
 
-**Note**:
-Some operating systems may not immediately update the driver they provide. This can cause supported printers to be missing from your system, or fixed bugs/issues to still be present on your installation.
+The PPD passes the Graphics and Text LUT basenames in `cupsString0` and
+`cupsString1`, respectively. To visualize a LUT, run
+`python3 tools/lut-to-png.py /path/to/lut.bin thresholds.png`. The PNG contains
+one grayscale pixel per threshold, with dimensions read from the LUT. The
+output file must not already exist. Interpretation of non-square LUT dimensions
+has not been verified against an original LUT.
 
+The DCP-7055W 600-dpi modes have been compared against the original filter for
+all gray levels; its HQ Graphics mode has been compared on one test page.
+Update existing printer queues to the new PPD when upgrading from an earlier
+LUT-enabled PPD, and remove old blue-noise settings.
 
-Installation
-------------
+## Building and testing
 
-Most Linux and BSD operating systems already ship this driver. This is the case for at least Debian, Ubuntu, Raspbian, Fedora, openSUSE, Arch Linux, Gentoo, NixOS and Guix.
+Install CMake, a C++11 compiler and the CUPS development headers. On macOS,
+Xcode Command Line Tools provide the compiler and CUPS tools.
 
-Look for a package named ``printer-driver-brlaser`` or ``brother-brlaser``.
+```sh
+cmake -S . -B build
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+```
 
-You'll also need ``Ghostscript``, in case that's not installed automatically.
+Install with `cmake --install build` using appropriate privileges. You may need
+to restart CUPS and refresh the printer queue afterward.
 
-Once brlaser is installed, you can add your printer using the usual CUPS interface.
+## Copyright and license
 
+Copyright 2013 Peter De Wachter.
 
-Grayscale dithering
-------------------
-
-Models with a known external LUT family request 8-bit grayscale and offer
-**Halftoning: Graphics** (default) and **Text**. The CUPS job options are
-``brlaserDither=graphics`` and ``brlaserDither=text``. Models without an
-external LUT mapping request 1-bit raster input and retain the original CUPS
-halftoning. Existing 1-bit input is passed through unchanged.
-
-LUT files are not included by default. Supply the original files separately in
-``/Library/Printers/Gutenprint/share/brlaser/lut`` on macOS, or
-``<CUPS data directory>/brlaser/lut`` on other systems. Files must be readable
-by the CUPS filter. The directory can be changed when building with
-``-DBRLASER_LUT_DIR=/absolute/path``.
-The macOS packaging script can optionally include separately supplied LUTs
-using ``make-pkg.sh --lut-dir /path/to/luts``.
-
-Each LUT-enabled PPD resolution specifies the Graphics and Text filenames in
-``cupsString0`` and ``cupsString1`` respectively. For example, the DCP-7055W
-uses ``0600-G09.bin`` and ``0600-T09.bin`` at 600 dpi. Filenames must be
-basenames without path separators. A missing or invalid filename causes a
-print error; a missing or malformed LUT causes an error naming the file.
-The filter cannot fall back to 1-bit input after CUPS has produced an 8-bit raster.
-Install both G and T files for the model's family and all desired resolutions.
-
-To visualize a LUT's thresholds, run
-``python3 tools/lut-to-png.py /path/to/lut.bin thresholds.png``. The PNG has
-one grayscale pixel per threshold (dark means a low threshold) and uses the
-dimensions stored in the LUT. The output file must not already exist. The
-supplied LUTs are all square, so the interpretation of non-square dimensions
-as width followed by height has not been verified against an original LUT.
-
-Only the DCP-7055W's 600-dpi modes have been compared against the original
-filter. Other model families and resolution selections are inferred from
-original filter references and may not reproduce the original output.
-Update existing printer queues to the new PPD, including queues using an
-earlier LUT-enabled PPD, and remove old blue-noise settings when upgrading.
-
-
-Testing Other Printers
-----------------------
-
-If your printer is not officially supported, please select either the ``Owl-Maintain/brlaser Test Driver`` or the ``Owl-Maintain/brlaser Test Driver Duplex`` to test if the driver works with your printer.
-
-If you are able to successfully print, please submit a compatibility report by opening a new issue on GitHub and selecting "**Report Compatible Printer**".
-
-Next, with your printer powered on, connect it to your computer via _USB_ or obtain your printer's _IP address_.
-
-**For USB-connected printers:**
-- Run the following command:
-
-   ``sudo lpinfo --include-schemes usb -l -v``
-
-- Example of output:
-   ```
-   Device: uri = usb://Brother/HL-2270DW%20series?serial=000000000000
-           class = direct
-           info = Brother HL-2270DW series
-           make-and-model = Brother HL-2270DW series
-           device-id = MFG:Brother;CMD:PJL,PCL,PCLXL;MDL:HL-2270DW series;CLS:PRINTER;CID:Brother Laser Type1;
-           location =
-   ```
-
-**For network printers:**
-- Run the following command:
-
-   ``/usr/lib/cups/backend/snmp IP_ADDRESS_HERE``
-
-- Example of output:
-   ```
-   INFO: Using default SNMP Community public
-   network lpd://HL-2270DW-LAN/BINARY_P1 "Brother HL-2270DW series" "Brother HL-2270DW series" "MFG:Brother;CMD:PJL,PCL,PCLXL;MDL:HL-2270DW series;CLS:PRINTER;CID:Brother Laser Type1;" ""
-   ```
-
-Please provide the output of the command so that we can add the proper entry for your specific printer model in the driver.
-
-
-Building from source
---------------------
-
-To compile brlaser from source, you will need to have CMake and the CUPS development packages (such as cups-devel, libcups2-dev, or libcupsimage2-dev) installed on your system.
-
-You can get the source code by cloning the Git repository or downloading the [latest release](https://github.com/Owl-Maintain/brlaser/releases/latest).
-
-To compile and install the driver, use the following commands:
-
-````
-cmake .
-make
-sudo make install
-````
-
-Note that you may need to restart CUPS before the driver is loaded and ready to use.
-
-
-Copyright
----------
-
-Copyright © 2013 Peter De Wachter
-
-brlaser is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 2 of the License, or
-(at your option) any later version.
-
-brlaser is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with brlaser.  If not, see <http://www.gnu.org/licenses/>.
+brlaser is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License, version 2 or later. See [COPYING](COPYING)
+for the license.

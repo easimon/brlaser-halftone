@@ -34,6 +34,7 @@ cleanup() {
   fi
   if [ "$created_luts" -eq 1 ]; then
     rm -f "$LUTDIR/0600-G09.bin" "$LUTDIR/0600-T09.bin" \
+      "$LUTDIR/HQ1200-G09.bin" "$LUTDIR/HQ1200-T09.bin" \
       "$LUTDIR/custom-graphics.bin" "$LUTDIR/custom-text.bin"
     rmdir "$LUTDIR"
   fi
@@ -50,8 +51,15 @@ created_luts=1
   dd if=/dev/zero bs=992 count=1 2>/dev/null | tr '\000' '\300'
 } > "$LUTDIR/0600-G09.bin"
 { printf BRML00320032; dd if=/dev/zero bs=1024 count=1 2>/dev/null | tr '\000' '\300'; } > "$LUTDIR/0600-T09.bin"
+cp "$LUTDIR/0600-G09.bin" "$LUTDIR/HQ1200-G09.bin"
+cp "$LUTDIR/0600-T09.bin" "$LUTDIR/HQ1200-T09.bin"
 
 "$PPDC" -d "$T/ppds" "$DRV"
+set -- "$T"/ppds/*.ppd
+if [ ! -f "$1" ]; then
+  echo "No PPDs generated" >&2
+  exit 1
+fi
 for ppd in "$T"/ppds/*.ppd; do
   cupstestppd -q -I filters "$ppd"
   if grep -q '^\*OpenUI \*brlaserDither/' "$ppd"; then
@@ -76,11 +84,14 @@ for ppd in "$T"/ppds/*.ppd; do
 done
 grep -q '^\*Resolution 600dpi/.*cupsString0 (0600-G09.bin)/cupsString1 (0600-T09.bin)' "$T/ppds/br7055w.ppd"
 grep -q '^\*Resolution 300dpi/.*cupsString0 (0300-G09.bin)/cupsString1 (0300-T09.bin)' "$T/ppds/br7055w.ppd"
-grep -q '^\*Resolution 600dpi/.*cupsString0 (0600-G12.bin)/cupsString1 (0600-T12.bin)' "$T/ppds/br1210.ppd"
-grep -q '^\*Resolution 600dpi/.*cupsBitsPerColor 1' "$T/ppds/br2140.ppd"
-
+if grep -q '^\*Resolution 2400x600dpi/' "$T/ppds/br7055w.ppd"; then
+  echo "Unexpected full-speed HQ comparison option" >&2
+  exit 1
+fi
 sed 's/^\*DefaultbrlaserDither: graphics/*DefaultbrlaserDither: text/' \
   "$T/ppds/br7055w.ppd" > "$T/text.ppd"
+sed 's/cupsBitsPerColor 8/cupsBitsPerColor 1/g' \
+  "$T/ppds/br7055w.ppd" > "$T/mono.ppd"
 awk 'BEGIN {
   object[1] = "<< /Type /Catalog /Pages 2 0 R >>"
   object[2] = "<< /Type /Pages /Kids [3 0 R] /Count 1 >>"
@@ -103,7 +114,7 @@ for mode in graphics text mono; do
   case "$mode" in
     graphics) ppd="$T/ppds/br7055w.ppd"; bits=8 ;;
     text) ppd="$T/text.ppd"; bits=8 ;;
-    mono) ppd="$T/ppds/br2140.ppd"; bits=1 ;;
+    mono) ppd="$T/mono.ppd"; bits=1 ;;
   esac
   PPD="$ppd" /usr/libexec/cups/filter/cgpdftoraster 1 user test 1 \
     'Resolution=600dpi PageSize=A4' "$T/gray.pdf" \
@@ -117,6 +128,17 @@ if cmp -s "$T/graphics.prn" "$T/text.prn"; then
   echo "LUT mode did not change the output" >&2
   exit 1
 fi
+resolution=1200x600dpi
+PPD="$T/ppds/br7055w.ppd" /usr/libexec/cups/filter/cgpdftoraster 1 user test 1 \
+  "Resolution=$resolution PageSize=A4" "$T/gray.pdf" \
+  > "$T/$resolution.ras" 2> "$T/$resolution-raster.log"
+"$FILTER" 1 user test 1 '' "$T/$resolution.ras" \
+  > "$T/$resolution.prn" 2> "$T/$resolution-filter.log"
+grep -q 'page header: HWResolution = 1200 1200$' "$T/$resolution-filter.log"
+grep -q 'page header: cupsBitsPerColor = 8$' "$T/$resolution-filter.log"
+grep -aq '@PJL EOJ' "$T/$resolution.prn"
+grep -aq '@PJL SET RAS1200MODE = TRUE' "$T/1200x600dpi.prn"
+grep -aq '@PJL SET RESOLUTION = 600' "$T/1200x600dpi.prn"
 "$FILTER" 1 user test 1 'brlaserDither=graphics' "$T/text.ras" \
   > "$T/override.prn" 2> "$T/override.log"
 cmp "$T/graphics.prn" "$T/override.prn"

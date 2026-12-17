@@ -1,3 +1,10 @@
+brlaser-lut (development)
+    Code Changes:
+        Restrict generated PPDs to the DCP-7055W
+        Record prior model and LUT mappings in modelfamilies.md
+
+The following entries document the upstream brlaser history.
+
 brlaser v6.9.9
     Code Changes:
         Add LUT-based Graphics and Text halftoning for 8-bit grayscale input
