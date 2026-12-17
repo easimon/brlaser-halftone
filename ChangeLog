@@ -2,6 +2,7 @@ brlaser-lut (development)
     Code Changes:
         Restrict generated PPDs to the DCP-7055W
         Record prior model and LUT mappings in modelfamilies.md
+        Add a standalone Apple Silicon macOS installer package build
 
 The following entries document the upstream brlaser history.
 

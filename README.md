@@ -59,6 +59,51 @@ ctest --test-dir build --output-on-failure
 Install with `cmake --install build` using appropriate privileges. You may need
 to restart CUPS and refresh the printer queue afterward.
 
+## macOS installer package
+
+On Apple Silicon macOS, with Xcode Command Line Tools and CMake installed:
+
+```sh
+./scripts/build-pkg.sh
+# Or include the separately obtained LUTs:
+./scripts/build-pkg.sh --lut-dir /path/to/luts
+```
+
+The package builder calls [build-brlaser.sh](scripts/build-brlaser.sh) to build the
+current source and stage the driver payload, then calls
+[test-brlaser.sh](scripts/test-brlaser.sh) to run CTest and check the staged PPDs before creating
+`dist/brlaser-lut-<version>.pkg`. Use `--output /path/to/name.pkg` to choose
+another output; an existing file is never overwritten. The package targets
+Apple Silicon and macOS 12 or later. It includes the corresponding source and
+license, but includes LUTs only when explicitly supplied with `--lut-dir`.
+That directory must contain all LUTs referenced by the generated PPDs.
+The [installer resources](installer/) provide the welcome and conclusion pages.
+
+The package installs its filter and LUTs under `/Library/Printers/brlaser-lut`
+and its PPDs under `/Library/Printers/PPDs/Contents/Resources`. This is separate
+from the ordinary brlaser installation and does not change existing queues or
+remove other drivers. After installation, add a printer in Printers & Scanners
+and select the brlaser-lut PPD; update existing queues manually if desired.
+Without `--lut-dir`, place the six LUT files listed above in
+`/Library/Printers/brlaser-lut/lut` with permissions readable by CUPS before
+printing.
+
+The build automatically looks for valid signing identities in your Keychain:
+**Developer ID Application** for the filter and **Developer ID Installer** for
+the package. If more than one of either type is available, set
+`CODESIGN_IDENTITY` and `INSTALLER_SIGN_IDENTITY` to select the intended identities.
+Without an Application identity the filter is ad-hoc signed; without an Installer
+identity the package is unsigned. No Apple Developer account is needed for local
+builds. Use `--unsigned` to skip Keychain discovery and ignore both overrides.
+
+For a notarized release, install both Developer ID identities and configure an
+`xcrun notarytool` Keychain profile named `notary`. When that profile is
+available, the build submits the signed package to Apple, waits for acceptance,
+staples the ticket, and verifies the result with Gatekeeper before publishing
+the package. If the profile is unavailable, the build warns and produces a
+signed but unnotarized package. `--unsigned` does not contact Apple's notary
+service.
+
 ## Copyright and license
 
 Copyright 2013 Peter De Wachter.

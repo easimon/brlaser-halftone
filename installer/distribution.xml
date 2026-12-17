@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+  <title>brlaser-lut</title>
+  <options customize="never" require-scripts="false" hostArchitectures="arm64"/>
+  <domains enable_localSystem="true"/>
+  <volume-check script="true">
+    <allowed-os-versions><os-version min="12.0"/></allowed-os-versions>
+  </volume-check>
+  <welcome file="welcome.html" mime-type="text/html"/>
+  <conclusion file="conclusion.html" mime-type="text/html"/>
+  <choices-outline><line choice="driver"/></choices-outline>
+  <choice id="driver" title="brlaser-lut"><pkg-ref id="org.brlaser-lut.driver"/></choice>
+  <pkg-ref id="org.brlaser-lut.driver" version="@VER@" onConclusion="none">component.pkg</pkg-ref>
+</installer-gui-script>
