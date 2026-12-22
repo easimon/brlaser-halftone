@@ -29,16 +29,20 @@ class ditherer {
   // Load a 32x32 threshold tile; errors include the filename.
   static std::unique_ptr<ditherer> load(const std::string &path,
                                         std::string &error);
+  static std::unique_ptr<ditherer> from_tile(const std::array<uint8_t, 32 * 32> &tile);
 
   // Input is ink density (0 white, 255 black); output is packed MSB-first.
-  void start_page();
+  // The tile starts at the first raster pixel, so padding added around the
+  // raster (left_pad columns, top_pad rows) does not shift the pattern.
+  void start_page(unsigned left_pad = 0, unsigned top_pad = 0);
   void dither_line(const std::vector<uint8_t> &gray,
                    std::vector<uint8_t> &out);
 
  private:
-  ditherer() : row_(0) {}
+  ditherer() : row_(0), column_(0) {}
   std::array<uint8_t, 32 * 32> tile_;
   unsigned row_;
+  unsigned column_;
 };
 
 #endif  // DITHER_H

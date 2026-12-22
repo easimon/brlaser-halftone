@@ -15,6 +15,7 @@
 
 #include <cups/raster.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
 
@@ -33,11 +34,13 @@ int main(int argc, char **argv) {
   h.cupsNumColors = 1;
   h.cupsColorSpace = invert ? CUPS_CSPACE_W : CUPS_CSPACE_K;
   h.cupsInteger[11] = 100;
+  if (const char *halftone = getenv("FIXTURE_HALFTONE")) h.cupsInteger[13] = atoi(halftone);
   const char *graphics = argc >= 4 ? argv[2] : "0600-G09.bin";
   const char *text = argc >= 4 ? argv[3] : "0600-T09.bin";
   if (strlen(graphics) >= sizeof(h.cupsString[0]) ||
       strlen(text) >= sizeof(h.cupsString[1]) ||
       (argc == 5 && strlen(argv[4]) >= sizeof(h.cupsString[0]))) return 1;
+  if (const char *padding = getenv("FIXTURE_PADDING")) strncpy(h.cupsString[2], padding, sizeof(h.cupsString[2]) - 1);
   strcpy(h.cupsString[0], graphics);
   strcpy(h.cupsString[1], text);
   h.NumCopies = 1;

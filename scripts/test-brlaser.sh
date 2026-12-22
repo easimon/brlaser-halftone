@@ -24,7 +24,7 @@ PPD_DIR="$WORK/root/Library/Printers/PPDs/Contents/Resources"
 
 ctest --test-dir "$WORK/build" --output-on-failure
 
-set -- "$PPD_DIR"/brlaser-lut-*.ppd.gz
+set -- "$PPD_DIR"/brlaser-screen-*.ppd.gz
 [ -f "$1" ] || { echo "test-brlaser: no staged PPDs found" >&2; exit 1; }
 for ppd in "$@"; do
   gzip -dc "$ppd" > "$WORK/test-staged.ppd"

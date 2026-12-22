@@ -18,58 +18,41 @@ set -eu
 LC_ALL=C
 export LC_ALL
 
-# build-pkg.sh owns the temporary workspace and consumes its staged root.
-ROOT=$(CDPATH='' cd -- "$(dirname "$0")/.." && pwd -P)
-WORK=$1
+HERE="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$HERE/.."
+W=$1
 DRIVER=$2
-LUT_DIR=$3
-PPD_DIR=/Library/Printers/PPDs/Contents/Resources
-STAGE="$WORK/root"
+OUT="$W/root$DRIVER"
+PPD_DIR="$W/root/Library/Printers/PPDs/Contents/Resources"
+BUILD_PPD_DIR="$W/build/ppd"
 
-cmake -S "$ROOT" -B "$WORK/build" \
+# Build the checked-out sources; no download or extraction is needed.
+cmake -S "$ROOT" -B "$W/build" \
   -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_BUILD_TYPE=Release \
   -DCMAKE_OSX_ARCHITECTURES=arm64 -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0 \
-  -DCUPS_CONFIG=/usr/bin/cups-config -DBRLASER_LUT_DIR="$DRIVER/lut"
-cmake --build "$WORK/build" --parallel "$(sysctl -n hw.ncpu)"
+  -DCUPS_CONFIG=/usr/bin/cups-config \
+  -DBRLASER_LUT_DIR="$DRIVER/lut"
+cmake --build "$W/build" --parallel "$(sysctl -n hw.ncpu 2>/dev/null || echo 2)"
+/usr/bin/ppdc -d "$W/all" "$W/build/brlaser.drv"
 
-mkdir -p "$STAGE$DRIVER/libexec" "$STAGE$DRIVER/share" "$STAGE$PPD_DIR"
-install -m 755 "$WORK/build/rastertobrlaser" "$STAGE$DRIVER/libexec/rastertobrlaser"
-/usr/bin/ppdc -d "$WORK/ppds" "$WORK/build/brlaser.drv"
-set -- "$WORK"/ppds/*.ppd
-[ -f "$1" ] || { echo "build-brlaser: ppdc generated no PPDs" >&2; exit 1; }
-for ppd in "$@"; do
-  name=$(basename "$ppd" .ppd)
-  sed -e "s#33 rastertobrlaser#33 $DRIVER/libexec/rastertobrlaser#" \
-    -e 's#, using Owl-Maintain/brlaser v#, using brlaser-lut v#' "$ppd" > "$WORK/$name.ppd"
-  gzip -n -c "$WORK/$name.ppd" > "$STAGE$PPD_DIR/brlaser-lut-$name.ppd.gz"
+# Empty directory for the original LUTs, which users supply themselves.
+mkdir -p "$OUT/libexec" "$OUT/share" "$OUT/lut" "$PPD_DIR" "$BUILD_PPD_DIR"
+install -m 755 "$W/build/rastertobrlaser" "$OUT/libexec/"
+ppd_fixup() {
+  sed -e 's#, using Owl-Maintain/brlaser v#, using brlaser-screen v#' \
+      -e "s#33 rastertobrlaser#33 $DRIVER/libexec/rastertobrlaser#" "$1"
+}
+for p in "$W"/all/*.ppd; do
+  [ -f "$p" ] || { echo "build-brlaser: ppdc generated no PPDs" >&2; exit 1; }
+  ID=$(basename "$p" .ppd)
+  ppd_fixup "$p" > "$BUILD_PPD_DIR/brlaser-screen-$ID.ppd"
+  gzip -n -c "$BUILD_PPD_DIR/brlaser-screen-$ID.ppd" > "$PPD_DIR/brlaser-screen-$ID.ppd.gz"
 done
 
-if [ -n "$LUT_DIR" ]; then
-  mkdir -p "$STAGE$DRIVER/lut"
-  {
-    sed -nE 's/.*\/cupsString0 \(([^)]*)\).*/\1/p' "$WORK"/ppds/*.ppd
-    sed -nE 's/.*\/cupsString1 \(([^)]*)\).*/\1/p' "$WORK"/ppds/*.ppd
-  } | sort -u > "$WORK/lut-names"
-  [ -s "$WORK/lut-names" ] || { echo "build-brlaser: no LUT references found in PPDs" >&2; exit 1; }
-  while IFS= read -r name; do
-    case "$name" in
-      ''|.|..|*/*) echo "build-brlaser: invalid LUT filename: $name" >&2; exit 1 ;;
-    esac
-    lut="$LUT_DIR/$name"
-    [ -f "$lut" ] && [ -r "$lut" ] || {
-      echo "build-brlaser: required LUT not readable: $lut" >&2; exit 1;
-    }
-    [ "$(wc -c < "$lut" | tr -d ' ')" = 1036 ] &&
-      [ "$(head -c 12 "$lut")" = BRML00320032 ] || {
-      echo "build-brlaser: invalid 32x32 LUT: $lut" >&2; exit 1;
-    }
-    install -m 644 "$lut" "$STAGE$DRIVER/lut/$name"
-  done < "$WORK/lut-names"
-else
-  echo "Warning: no LUTs included; install them separately before printing." >&2
-fi
-
-cp "$ROOT/COPYING" "$STAGE$DRIVER/share/COPYING"
-tar -czf "$STAGE$DRIVER/share/brlaser-lut-source.tar.gz" -C "$ROOT" \
+# Ship the exact corresponding source and license with the binary.
+cp "$ROOT/COPYING" "$OUT/share/COPYING"
+tar -czf "$OUT/share/brlaser-screen-source.tar.gz" -C "$ROOT" \
   CMakeLists.txt config.h.in brlaser.drv.in COPYING README.md ChangeLog \
   modelfamilies.md installer scripts src test tools
+
+echo "done -> $OUT (brlaser-screen)"

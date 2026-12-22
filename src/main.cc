@@ -15,21 +15,26 @@
 // You should have received a copy of the GNU General Public License
 // along with brlaser.  If not, see <http://www.gnu.org/licenses/>.
 
+#include <errno.h>
 #include <stdio.h>
 #include <signal.h>
 #include <unistd.h>
 #include <fcntl.h>
+#include <sys/stat.h>
 #include <cups/cups.h>
 #include <cups/raster.h>
 #include <algorithm>
+#include <cctype>
 #include <functional>
 #include <memory>
 #include <string>
+#include <vector>
 #include <array>
 #include <map>
 #include "config.h"
 #include "job.h"
 #include "dither.h"
+#include "lut.h"
 #include "debug.h"
 
 #ifndef O_BINARY
@@ -89,8 +94,22 @@ std::string ascii_job_name(const char *job_id, const char *job_user, const char 
 }
 
 page_params build_page_params(const cups_page_header2_t &header) {
-  static const std::array<std::string, 6> sources = {{
-    "AUTO", "T1", "T2", "T3", "MP", "MANUAL"
+  // Indexed by MediaPosition. The PCL commands are the ones the original
+  // Brother filters send for each tray (Auto, Tray 1-5, MP tray, Manual);
+  // the PJL names are sent in addition.
+  struct source {
+    const char *pjl;
+    const char *pcl;
+  };
+  static const std::array<source, 8> sources = {{
+    { "AUTO", "\033&l7H" },
+    { "T1", "\033&l1h1001H" },
+    { "T2", "\033&l5h1001H" },
+    { "T3", "\033&l8h1001H" },
+    { "MP", "\033&l4h1001H" },
+    { "MANUAL", "\033&l2H" },
+    { "T4", "\033&l9h1001H" },
+    { "T5", "\033&l10h1001H" }
   }};
   static const std::map<std::string, std::string> sizes = {
     { "A4", "A4" },
@@ -111,17 +130,19 @@ page_params build_page_params(const cups_page_header2_t &header) {
   p.num_copies = header.NumCopies;
   p.resolution = header.HWResolution[0];
   p.page_speed = header.cupsInteger[12];
-  p.ras1200 = (p.resolution == 1200 && p.page_speed == 2);
   p.economode = header.cupsInteger[10];
   p.density_adjust = (header.cupsInteger[11] - 100);
+  p.less_paper_curl = (header.cupsInteger[14] == 1);
+  p.fix_intensity_up = (header.cupsInteger[14] == 2);
+  p.transfer_level_up = header.cupsInteger[15] != 0;
   p.mediatype = header.MediaType;
   p.duplex = header.Duplex;
   p.tumble = header.Tumble;
 
-  if (header.MediaPosition < sources.size())
-    p.sourcetray = sources[header.MediaPosition];
-  else
-    p.sourcetray = sources[0];
+  const source &src = sources[header.MediaPosition < sources.size()
+                              ? header.MediaPosition : 0];
+  p.sourcetray = src.pjl;
+  p.sourcetray_pcl = src.pcl;
 
   auto size_it = sizes.find(header.cupsPageSizeName);
   if (size_it != sizes.end())
@@ -130,6 +151,48 @@ page_params build_page_params(const cups_page_header2_t &header) {
     p.papersize = "A4";
 
   return p;
+}
+
+// White padding in pixels around the 8-bit raster, from cupsString2 as
+// "left,top,right,bottom". An empty string means no padding.
+struct padding {
+  int left = 0;
+  int top = 0;
+  int right = 0;
+  int bottom = 0;
+};
+
+bool parse_padding(const char (&field)[64], padding &out) {
+  const char *end = std::find(field, field + sizeof(field), '\0');
+  const std::string text(field, end);
+  if (end == field + sizeof(field)) {
+    return false;
+  }
+  if (text.empty()) {
+    out = padding();
+    return true;
+  }
+  int *values[] = {&out.left, &out.top, &out.right, &out.bottom};
+  size_t pos = 0;
+  for (int i = 0; i < 4; ++i) {
+    size_t used = 0;
+    if (pos >= text.size() || !std::isdigit(static_cast<unsigned char>(text[pos]))) {
+      return false;
+    }
+    unsigned long value = std::stoul(text.substr(pos), &used);
+    if (value > 10000) {
+      return false;
+    }
+    *values[i] = static_cast<int>(value);
+    pos += used;
+    if (i < 3) {
+      if (pos >= text.size() || text[pos] != ',') {
+        return false;
+      }
+      ++pos;
+    }
+  }
+  return pos == text.size();
 }
 
 }  // namespace
@@ -147,7 +210,7 @@ int main(int argc, char *argv[]) {
   const char *job_user = argv[2];
   const char *job_name = argv[3];
   // const int job_copies = atoi(argv[4]);
-  const char *job_options = argv[5];
+  // const char *job_options = argv[5];
   const char *job_filename = argv[6];
   // const char *job_charset = getenv("CHARSET");
 
@@ -183,10 +246,6 @@ int main(int argc, char *argv[]) {
     std::unique_ptr<ditherer> dither;
     std::string active_lut;
 
-    cups_option_t *options = nullptr;
-    const int num_options = cupsParseOptions(job_options, 0, &options);
-    const char *mode_opt = cupsGetOption("brlaserDither", num_options, options);
-
     while (!interrupted && cupsRasterReadHeader2(ras, &header)) {
       // Dither 8-bit grayscale to the packed 1-bit form used by the encoder;
       // retain the existing 1-bit input path.
@@ -210,17 +269,15 @@ int main(int argc, char *argv[]) {
         dump_page_header(header);
         return 1;
       }
+      padding pad;
+      if (is_8bit && !parse_padding(header.cupsString[2], pad)) {
+        fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Invalid padding in "
+                        "raster header; expected \"left,top,right,bottom\".\n",
+                job.pages() + 1);
+        return 1;
+      }
       if (is_8bit) {
         unsigned mode = header.cupsInteger[13];
-        if (mode_opt) {
-          if (std::string(mode_opt) == "graphics") mode = 0;
-          else if (std::string(mode_opt) == "text") mode = 1;
-          else {
-            fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Invalid dithering mode: %s.\n",
-                    job.pages() + 1, mode_opt);
-            return 1;
-          }
-        }
         if (mode > 1) {
           fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Invalid dithering "
                           "mode in raster header: %u.\n", job.pages() + 1, mode);
@@ -241,16 +298,33 @@ int main(int argc, char *argv[]) {
                   job.pages() + 1, mode == 0 ? "Graphics" : "Text");
           return 1;
         }
-        const std::string path = std::string(BRLASER_LUT_DIR) + "/" + filename;
-        if (!dither || path != active_lut) {
-          std::string error;
-          dither = ditherer::load(path, error);
-          if (!dither) {
-            fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Cannot load LUT: %s.\n",
-                    job.pages() + 1, error.c_str());
-            return 1;
+        // Prefer the original LUT file; fall back to the generated
+        // approximation only when the file does not exist.
+        if (!dither || filename != active_lut) {
+          const std::string path = std::string(BRLASER_LUT_DIR) + "/" + filename;
+          struct stat st;
+          if (stat(path.c_str(), &st) != 0 && errno == ENOENT) {
+            std::unique_ptr<lut> generator = make_generated_lut(filename);
+            if (!generator) {
+              fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Cannot load LUT: "
+                              "%s does not exist and no generated LUT is "
+                              "available for %s.\n", job.pages() + 1,
+                      path.c_str(), filename.c_str());
+              return 1;
+            }
+            fprintf(stderr, "INFO: " PACKAGE ": %s not found; using the "
+                            "generated approximation.\n", path.c_str());
+            dither = ditherer::from_tile(generator->generate());
+          } else {
+            std::string error;
+            dither = ditherer::load(path, error);
+            if (!dither) {
+              fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Cannot load LUT: %s.\n",
+                      job.pages() + 1, error.c_str());
+              return 1;
+            }
           }
-          active_lut = path;
+          active_lut = filename;
         }
       }
       if (job.pages() == 0) {
@@ -259,6 +333,7 @@ int main(int argc, char *argv[]) {
       }
 
       int linesize;
+      int encoded_lines = header.cupsHeight;
       job::nextline_fn nextline;
       if (is_8bit) {
         // The reader dithers each 8-bit line into the packed 1-bit form
@@ -267,34 +342,50 @@ int main(int argc, char *argv[]) {
         const int width = header.cupsWidth;
         const int bytes_per_line = header.cupsBytesPerLine;
         const bool invert = (header.cupsColorSpace == CUPS_CSPACE_W);
-        linesize = (width + 7) / 8;
-        dither->start_page();
+        const int padded_width = pad.left + width + pad.right;
+        if (padded_width > 80000) {
+          fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Padded line too wide.\n",
+                  job.pages() + 1);
+          return 1;
+        }
+        linesize = (padded_width + 7) / 8;
+        dither->start_page(pad.left, pad.top);
 
         std::vector<uint8_t> raw(bytes_per_line);
-        std::vector<uint8_t> gray(width);
-        nextline = [&dither, raw, gray, width, invert](
-            std::vector<uint8_t> &buf) mutable -> bool {
-          if (interrupted
-              || cupsRasterReadPixels(ras, raw.data(), raw.size()) != raw.size()) {
-            return false;
-          }
-          // The ditherer expects ink density, 255 = black. CUPS_CSPACE_W is
-          // luminance, so invert it; CUPS_CSPACE_K already matches.
-          for (int x = 0; x < width; ++x) {
-            gray[x] = invert ? 255 - raw[x] : raw[x];
+        std::vector<uint8_t> gray(padded_width);
+        int rows_read = 0;
+        const int top = pad.top;
+        const int height = header.cupsHeight;
+        const int left = pad.left;
+        nextline = [&dither, raw, gray, width, invert, left, top, height,
+                    rows_read](std::vector<uint8_t> &buf) mutable -> bool {
+          const bool in_raster = rows_read >= top && rows_read < top + height;
+          ++rows_read;
+          if (in_raster) {
+            if (interrupted
+                || cupsRasterReadPixels(ras, raw.data(), raw.size()) != raw.size()) {
+              return false;
+            }
+            // The ditherer expects ink density, 255 = black. CUPS_CSPACE_W is
+            // luminance, so invert it; CUPS_CSPACE_K already matches.
+            for (int x = 0; x < width; ++x) {
+              gray[left + x] = invert ? 255 - raw[x] : raw[x];
+            }
+          } else {
+            std::fill(gray.begin(), gray.end(), 0);
           }
           dither->dither_line(gray, buf);
           return true;
         };
+        encoded_lines = pad.top + header.cupsHeight + pad.bottom;
       } else {
         linesize = header.cupsBytesPerLine;
         nextline = next_line;
       }
 
-      job.encode_page(build_page_params(header), header.cupsHeight, linesize, nextline);
+      job.encode_page(build_page_params(header), encoded_lines, linesize, nextline);
       fprintf(stderr, "PAGE: %d %d\n", job.pages(), header.NumCopies);
     }
-    cupsFreeOptions(num_options, options);
 
     if (job.pages() == 0) {
       fprintf(stderr, "ERROR: " PACKAGE ": No pages were found.\n");

@@ -15,8 +15,10 @@
 // You should have received a copy of the GNU General Public License
 // along with brlaser.  If not, see <http://www.gnu.org/licenses/>.
 
+#include <algorithm>
 #include "lest.hpp"
 #include "../src/dither.h"
+#include "../src/lut.h"
 #include <stdio.h>
 #include <unistd.h>
 
@@ -25,7 +27,7 @@ typedef std::vector<uint8_t> vec;
 class lut_fixture {
  public:
   explicit lut_fixture(const vec &contents) {
-    char name[] = "/tmp/brlaser-lut-test.XXXXXX";
+    char name[] = "/tmp/brlaser-screen-test.XXXXXX";
     int fd = mkstemp(name);
     if (fd < 0) throw std::runtime_error("mkstemp failed");
     path = name;
@@ -56,6 +58,75 @@ vec valid_lut() {
 }
 
 const lest::test specification[] = {
+  "Generated LUTs are usable and distinct",
+  [] {
+    const char *names[] = {"0300-G09.bin", "0300-T09.bin", "0600-G09.bin",
+                           "0600-T09.bin", "HQ1200-G09.bin", "HQ1200-T09.bin"};
+    std::vector<lut::tile> generated;
+    for (const char *name : names) {
+      auto source = make_generated_lut(name);
+      EXPECT(source != nullptr);
+      const auto tile = source->generate();
+      EXPECT(tile == source->generate());
+      EXPECT(*std::min_element(tile.begin(), tile.end()) < 64);
+      EXPECT(*std::max_element(tile.begin(), tile.end()) > 192);
+      EXPECT(*std::max_element(tile.begin(), tile.end()) < 255);
+      EXPECT(std::find(generated.begin(), generated.end(), tile) == generated.end());
+      generated.push_back(tile);
+
+      const std::string header = "BRML00320032";
+      vec contents(header.begin(), header.end());
+      contents.insert(contents.end(), tile.begin(), tile.end());
+      lut_fixture f(contents);
+      std::string error;
+      auto d = ditherer::load(f.path, error);
+      EXPECT(d != nullptr);
+      auto direct = ditherer::from_tile(tile);
+      vec out, direct_out;
+      d->dither_line(vec(32, 128), out);
+      direct->dither_line(vec(32, 128), direct_out);
+      EXPECT(out == direct_out);
+      for (size_t x = 0; x < 32; ++x)
+        EXPECT(bool(out[x / 8] & (0x80 >> (x % 8))) == (tile[x] < 128));
+    }
+    EXPECT(!make_generated_lut("unknown.bin"));
+  },
+  "Generated 300 dpi screens repeat every eight pixels",
+  [] {
+    for (const char *name : {"0300-G09.bin", "0300-T09.bin"}) {
+      const auto tile = make_generated_lut(name)->generate();
+      for (size_t y = 0; y < 32; ++y)
+        for (size_t x = 0; x < 32; ++x)
+          EXPECT(tile[y * 32 + x] == tile[(y % 8) * 32 + x % 8]);
+    }
+  },
+  "Generated HQ screens have staggered ramp transitions",
+  [] {
+    const auto graphics = make_generated_lut("HQ1200-G09.bin")->generate();
+    const auto text = make_generated_lut("HQ1200-T09.bin")->generate();
+    EXPECT(int(graphics[15]) - graphics[16] > 100);
+    EXPECT(int(text[7]) - text[8] > 200);
+    EXPECT(graphics[0] < graphics[8]);
+    EXPECT(graphics[8 * 32] > graphics[8 * 32 + 8]);
+    EXPECT(text[0] < text[4]);
+    EXPECT(text[4 * 32] > text[4 * 32 + 4]);
+    const auto intermediate = [](uint8_t v) { return v > 16 && v < 239; };
+    EXPECT(std::count_if(text.begin() + 3 * 32, text.begin() + 3 * 32 + 4,
+                         intermediate)
+           > std::count_if(text.begin(), text.begin() + 4, intermediate));
+  },
+  "Generated HQ graphics uses uniform 2x2 threshold blocks",
+  [] {
+    const auto tile = make_generated_lut("HQ1200-G09.bin")->generate();
+    for (size_t y = 0; y < 32; y += 2) {
+      for (size_t x = 0; x < 32; x += 2) {
+        const size_t i = y * 32 + x;
+        EXPECT(tile[i] == tile[i + 1]);
+        EXPECT(tile[i] == tile[i + 32]);
+        EXPECT(tile[i] == tile[i + 33]);
+      }
+    }
+  },
   "Strict threshold, MSB packing and horizontal repetition",
   [] {
     lut_fixture f(valid_lut());
@@ -68,6 +139,30 @@ const lest::test specification[] = {
     in[32] = 129;
     d->dither_line(in, out);
     EXPECT((out == vec{0xc0, 0, 0, 0, 0xc0}));
+  },
+  "Padding does not shift the tile origin",
+  [] {
+    lut_fixture f(valid_lut());
+    std::string error;
+    auto d = ditherer::load(f.path, error);
+    EXPECT(d != nullptr);
+    vec in(34, 128), padded(40, 0), plain, shifted;
+    in[0] = 129;
+    in[2] = 127;
+    in[32] = 129;
+    std::copy(in.begin(), in.end(), padded.begin() + 5);
+    d->start_page();
+    d->dither_line(in, plain);
+    d->start_page(5);
+    d->dither_line(padded, shifted);
+    vec expected(shifted.size());
+    for (size_t x = 0; x < in.size(); ++x) {
+      if (plain[x / 8] & (0x80 >> (x % 8))) {
+        size_t px = x + 5;
+        expected[px / 8] |= 0x80 >> (px % 8);
+      }
+    }
+    EXPECT(shifted == expected);
   },
   "Rows repeat and reset between pages",
   [] {
@@ -92,8 +187,8 @@ const lest::test specification[] = {
   [] {
     vec data = valid_lut();
     std::string error;
-    EXPECT(!ditherer::load("/nonexistent-brlaser-lut-test", error));
-    EXPECT(error.find("/nonexistent-brlaser-lut-test") != std::string::npos);
+    EXPECT(!ditherer::load("/nonexistent-brlaser-screen-test", error));
+    EXPECT(error.find("/nonexistent-brlaser-screen-test") != std::string::npos);
     data[0] = 'X';
     lut_fixture bad_header(data);
     EXPECT(!ditherer::load(bad_header.path, error));

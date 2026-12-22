@@ -56,20 +56,19 @@ void job::end_job() {
 
 void job::write_page_header() {
   fprintf(out_, "\033%%-12345X@PJL\n");
-  if (page_params_.ras1200) {
-    fprintf(out_, "@PJL SET RAS1200MODE = TRUE\n");
-    fprintf(out_, "@PJL SET RESOLUTION = 600\n");
-  } else {
-    fprintf(out_, "@PJL SET RAS1200MODE = FALSE\n");
-    fprintf(out_, "@PJL SET RESOLUTION = %d\n",
-            page_params_.resolution);
-    if (page_params_.resolution == 1200) {
-      fprintf(out_, "@PJL SET PAPERFEEDSPEED = %s\n",
-              page_params_.page_speed ? "FULL" : "HALF");
-    }
+  fprintf(out_, "@PJL SET RESOLUTION = %d\n", page_params_.resolution);
+  if (page_params_.resolution == 1200) {
+    fprintf(out_, "@PJL SET PAPERFEEDSPEED = %s\n",
+            page_params_.page_speed ? "FULL" : "HALF");
   }
   fprintf(out_, "@PJL SET ECONOMODE = %s\n",
           page_params_.economode ? "ON" : "OFF");
+  fprintf(out_, "@PJL SET LESSPAPERCURL=%s\n",
+          page_params_.less_paper_curl ? "ON" : "OFF");
+  fprintf(out_, "@PJL SET FIXINTENSITYUP=%s\n",
+          page_params_.fix_intensity_up ? "ON" : "OFF");
+  fprintf(out_, "@PJL SET TRANSFERLEVELUP=%s\n",
+          page_params_.transfer_level_up ? "ON" : "OFF");
   fprintf(out_, "@PJL SET SOURCETRAY = %s\n",
           page_params_.sourcetray.c_str());
   fprintf(out_, "@PJL SET MEDIATYPE = %s\n",
@@ -90,14 +89,14 @@ void job::write_page_header() {
 
   fprintf(out_, "\033&u%dD",
           page_params_.resolution);
-  fprintf(out_, "\033*t%dR",
-          page_params_.ras1200 ? 600 : page_params_.resolution);
 
   if (page_params_.duplex || page_params_.tumble) {
     fputs("\033&l2S", out_);
   } else {
     fputs("\033&l0S", out_);
   }
+
+  fputs(page_params_.sourcetray_pcl.c_str(), out_);
 }
 
 void job::encode_page(const page_params &page_params,

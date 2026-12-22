@@ -20,21 +20,13 @@ export LC_ALL
 
 SCRIPTS=$(CDPATH='' cd -- "$(dirname "$0")" && pwd -P)
 ROOT=$(dirname "$SCRIPTS")
-LUT_DIR=
 OUTPUT=
 UNSIGNED=0
 usage() {
-  echo "Usage: $0 [--lut-dir directory] [--output package.pkg] [--unsigned]"
+  echo "Usage: $0 [--output package.pkg] [--unsigned]"
 }
 while [ "$#" -gt 0 ]; do
   case "$1" in
-    --lut-dir)
-      [ "$#" -ge 2 ] && [ -z "$LUT_DIR" ] && [ -n "$2" ] || {
-        echo "build-pkg: --lut-dir requires one directory" >&2; exit 1;
-      }
-      LUT_DIR=$2
-      shift 2
-      ;;
     --output)
       [ "$#" -ge 2 ] && [ -z "$OUTPUT" ] && [ -n "$2" ] || {
         echo "build-pkg: --output requires one path" >&2; exit 1;
@@ -48,25 +40,18 @@ while [ "$#" -gt 0 ]; do
   esac
 done
 [ "$(uname -s)" = Darwin ] || { echo "build-pkg: macOS is required" >&2; exit 1; }
-if [ -n "$LUT_DIR" ]; then
-  [ -d "$LUT_DIR" ] || { echo "build-pkg: LUT directory not found: $LUT_DIR" >&2; exit 1; }
-  LUT_DIR=$(CDPATH='' cd -- "$LUT_DIR" && pwd -P)
-fi
 
 VERSION=$(sed -n 's/^[[:space:]]*set(BRLASER_VERSION[[:space:]]*"\([^"]*\)").*/\1/p' "$ROOT/CMakeLists.txt")
 case "$VERSION" in
   ''|*[!a-zA-Z0-9._+-]*) echo "build-pkg: invalid BRLASER_VERSION" >&2; exit 1 ;;
 esac
 if [ -z "$OUTPUT" ]; then
-  OUTPUT="$ROOT/dist/brlaser-lut-$VERSION.pkg"
+  OUTPUT="$ROOT/dist/brlaser-screen-$VERSION.pkg"
 fi
 case "$OUTPUT" in
   *.pkg) ;;
   *) echo "build-pkg: output must end in .pkg" >&2; exit 1 ;;
 esac
-[ ! -e "$OUTPUT" ] && [ ! -L "$OUTPUT" ] || {
-  echo "build-pkg: output already exists: $OUTPUT" >&2; exit 1;
-}
 mkdir -p "$(dirname "$OUTPUT")"
 OUTPUT_DIR=$(CDPATH='' cd -- "$(dirname "$OUTPUT")" && pwd -P)
 OUTPUT="$OUTPUT_DIR/$(basename "$OUTPUT")"
@@ -91,11 +76,11 @@ if [ "$UNSIGNED" -eq 0 ]; then
   fi
 fi
 
-WORK=$(mktemp -d "${TMPDIR:-/tmp}/brlaser-lut-package.XXXXXX")
+WORK=$(mktemp -d "${TMPDIR:-/tmp}/brlaser-screen-package.XXXXXX")
 trap 'rm -rf "$WORK"' EXIT
-DRIVER=/Library/Printers/brlaser-lut
+DRIVER=/Library/Printers/brlaser-screen
 STAGE="$WORK/root"
-"$SCRIPTS/build-brlaser.sh" "$WORK" "$DRIVER" "$LUT_DIR"
+"$SCRIPTS/build-brlaser.sh" "$WORK" "$DRIVER"
 "$SCRIPTS/test-brlaser.sh" "$WORK" "$DRIVER"
 
 xattr -cr "$STAGE"
@@ -112,7 +97,7 @@ for binary in "$STAGE$DRIVER"/libexec/*; do
   codesign --verify "$binary"
 done
 
-pkgbuild --root "$STAGE" --install-location / --identifier org.brlaser-lut.driver \
+pkgbuild --root "$STAGE" --install-location / --identifier org.brlaser-screen.driver \
   --version "$VERSION" "$WORK/component.pkg"
 sed "s/@VER@/$VERSION/g" "$ROOT/installer/distribution.xml" > "$WORK/distribution.xml"
 productbuild --distribution "$WORK/distribution.xml" --resources "$ROOT/installer" \
@@ -143,11 +128,12 @@ else
   echo "Warning: package is unsigned and not notarized." >&2
   mv "$WORK/product.pkg" "$WORK/final.pkg"
 fi
-# Avoid replacing a package created by another process during the build.
-if ! ln "$WORK/final.pkg" "$OUTPUT" 2>/dev/null; then
-  # The output may be on another filesystem.
-  (set -C; cat "$WORK/final.pkg" > "$OUTPUT") || {
-    echo "build-pkg: cannot create output: $OUTPUT" >&2; exit 1;
-  }
+if [ -d "$OUTPUT" ] && [ ! -L "$OUTPUT" ]; then
+  echo "build-pkg: output is a directory: $OUTPUT" >&2
+  exit 1
 fi
+mkdir -p "$ROOT/build/ppd"
+install -m 644 "$WORK"/build/ppd/*.ppd "$ROOT/build/ppd/"
+mv -fh "$WORK/final.pkg" "$OUTPUT"
 echo "Package: $OUTPUT"
+echo "Uncompressed PPDs: $ROOT/build/ppd"

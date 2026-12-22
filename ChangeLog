@@ -1,8 +1,17 @@
-brlaser-lut (development)
+brlaser-screen (development)
     Code Changes:
+        Improve generated HQ1200 approximations with staggered ramp screens and coarse Graphics blocks
+        Generate the six DCP-7055W family-09 LUTs in memory when the LUT file does not exist
         Restrict generated PPDs to the DCP-7055W
         Record prior model and LUT mappings in modelfamilies.md
-        Add a standalone Apple Silicon macOS installer package build
+        Add a standalone Apple Silicon macOS installer package build; it never bundles LUTs (users copy them to /Library/Printers/brlaser-screen/lut)
+        Add Improvement Settings and Reduce Ghosting options
+        Use the original Brother media type labels and PJL values
+        Rename the halftoning option label to Graphics Quality
+        Use the original driver's PPD margins and add its per-resolution left padding in the filter (cupsString2) so page position and width match; the dither tile starts at the first raster pixel, not the padding
+        Send RESOLUTION = 1200 and no RAS1200MODE for HQ1200, like the original driver
+        Send the original filters' PCL tray commands (ESC&l7H, ESC&l2H, ESC&l<n>h1001H) in addition to PJL SOURCETRAY
+        Define input trays per model (DCP-7055W: Printer Auto-Select, Tray 1 and Manual)
 
 The following entries document the upstream brlaser history.
 

@@ -1,4 +1,4 @@
-# brlaser-lut
+# brlaser-screen
 
 This is a local fork of the open-source brlaser CUPS driver, focused on the
 Brother DCP-7055W monochrome laser printer. It currently generates a PPD only
@@ -13,12 +13,19 @@ installation; review your installation and printer queue before installing.
 
 ## Grayscale halftoning
 
-The DCP-7055W PPD requests 8-bit grayscale and offers **Halftoning: Graphics**
-(default) and **Text**, corresponding to CUPS job options
-`brlaserDither=graphics` and `brlaserDither=text`. The filter also accepts
+The DCP-7055W PPD requests 8-bit grayscale and offers **Graphics Quality: Graphics**
+(default) and **Text**, set through the `BRHalfTonePattern` option
+(`Brother` and `Brother4`). The filter also accepts
 existing 1-bit raster input.
 
-The original LUT files are not included. Supply these files separately:
+The PPD also offers the original driver's **Improvement Settings** (Reduce
+Paper Curl, Improve Toner Fixing) and **Reduce Ghosting** (`BRImproveOutput`,
+`BRReduceGhost`). They send `@PJL SET LESSPAPERCURL`, `FIXINTENSITYUP` and
+`TRANSFERLEVELUP`. Media types use the original labels; their PPD keywords are the
+`MEDIATYPE` values sent to the printer (for example `REGULAR`, `THICK2`). `TRANSPARENCY` is kept from upstream brlaser; the original PPD does not offer it.
+
+The filter looks for the original LUT files first. They are not included;
+supply these files separately to use them:
 
 | Resolution | Graphics | Text |
 |---|---|---|
@@ -29,9 +36,36 @@ The original LUT files are not included. Supply these files separately:
 Place the files in `/Library/Printers/Gutenprint/share/brlaser/lut` on macOS, or
 `<CUPS data directory>/brlaser/lut` on other systems. The directory can be
 changed at build time with `-DBRLASER_LUT_DIR=/absolute/path`. Files must be
-readable by the CUPS filter. Missing or malformed files cause a print error;
-the filter cannot fall back to 1-bit input after CUPS has produced an 8-bit
-raster.
+readable by the CUPS filter. If a file does not exist, the filter logs an
+`INFO` line and generates the table of the same name in memory instead, so no
+LUT files are required. A file that exists but is unreadable or malformed
+causes a print error; the filter cannot fall back to 1-bit input after CUPS
+has produced an 8-bit raster.
+
+The generated screens are experimental and are not identical to Brother's
+tables. The HQ1200 approximations use staggered ramps rather than rounded
+clusters; Graphics uses uniform 2×2 threshold blocks. Their printed appearance
+has not been tested. Unknown table names without a file are errors.
+
+For the supplied DCP-7055W reference tables, comparing all 1,024 positions
+at all 256 input densities gives these average black/white pixel differences:
+
+| Resolution | Graphics | Text |
+|---|---:|---:|
+| 300 dpi | 16.30% | 7.49% |
+| 600 dpi | 7.00% | 15.10% |
+| HQ1200 | 6.28% | 7.58% |
+
+These are aligned digital comparisons of uniformly filled tiles, not
+measurements of perceived quality or physical print output. The HQ1200
+approximations also have a mean signed threshold difference (generated minus
+original) of -9.6 for Graphics and +8.0 for Text on a 0–255 scale; tone
+coverage therefore still differs.
+
+The local build also provides a standalone converter-compatible generator,
+for example `build/brlaser-screen-generate 0600-G09.bin > /tmp/generated.bin`.
+It writes a complete BRML file to standard output; do not overwrite an
+original LUT. The printing path generates tables directly in memory.
 
 The PPD passes the Graphics and Text LUT basenames in `cupsString0` and
 `cupsString1`, respectively. To visualize a LUT, run
@@ -44,6 +78,34 @@ The DCP-7055W 600-dpi modes have been compared against the original filter for
 all gray levels; its HQ Graphics mode has been compared on one test page.
 Update existing printer queues to the new PPD when upgrading from an earlier
 LUT-enabled PPD, and remove old blue-noise settings.
+
+## Paper source
+
+Input trays are defined per model in `brlaser.drv.in`; the DCP-7055W offers
+Printer Auto-Select, Tray 1 and Manual. The number of each `InputSlot` is the
+`MediaPosition` value, which the filter (`src/main.cc`) turns into both a PJL
+`SOURCETRAY` name and the PCL tray command the original Brother filters send: Auto `ESC&l7H`,
+Manual `ESC&l2H`, and `ESC&l<n>h1001H` for the trays (Tray 1 `n=1`, MP tray 4,
+Tray 2 5, Tray 3 8, Tray 4 9, Tray 5 10). The T4 and T5 PJL names are
+unverified guesses; the PCL codes come from captures of the original filters.
+Printer Auto-Select uses position 0 and is sent as `SOURCETRAY = AUTO` and
+`ESC&l7H`, so the printer picks the tray. macOS lists its own
+"Auto Select" entry as well, which means "no tray chosen" and resolves to the
+PPD default, currently Printer Auto-Select. macOS does not merge the two, so
+the PPD choice has a different label.
+
+macOS enables "First Page From" and "Remaining From" in the Paper Feed pane for
+non-PostScript printers only after a hidden setting is turned on, which a PPD
+cannot do. Enable it once per user, then reopen the Print dialog:
+
+```sh
+defaults write com.apple.print RasterPrinterFirstFromRemainingFrom YES
+```
+
+The filter then receives the first page with the first-page tray and the other
+pages with the remaining-pages tray, and writes new job settings whenever the
+tray changes between pages. To undo it, run
+`defaults delete com.apple.print RasterPrinterFirstFromRemainingFrom`.
 
 ## Building and testing
 
@@ -65,28 +127,27 @@ On Apple Silicon macOS, with Xcode Command Line Tools and CMake installed:
 
 ```sh
 ./scripts/build-pkg.sh
-# Or include the separately obtained LUTs:
-./scripts/build-pkg.sh --lut-dir /path/to/luts
 ```
 
-The package builder calls [build-brlaser.sh](scripts/build-brlaser.sh) to build the
-current source and stage the driver payload, then calls
-[test-brlaser.sh](scripts/test-brlaser.sh) to run CTest and check the staged PPDs before creating
-`dist/brlaser-lut-<version>.pkg`. Use `--output /path/to/name.pkg` to choose
-another output; an existing file is never overwritten. The package targets
+The package builder calls [build-brlaser.sh](scripts/build-brlaser.sh) to build
+from the local source tree (no download) and stage the driver payload, then calls
+[test-brlaser.sh](scripts/test-brlaser.sh) to run CTest and check the staged PPDs
+before creating `dist/brlaser-screen-<version>.pkg`. The final PPDs are also left
+uncompressed in `build/ppd/` for inspection. Use `--output /path/to/name.pkg`
+to choose another output. A successful build replaces any existing package
+at that path. The package targets
 Apple Silicon and macOS 12 or later. It includes the corresponding source and
-license, but includes LUTs only when explicitly supplied with `--lut-dir`.
-That directory must contain all LUTs referenced by the generated PPDs.
+license, but never any LUTs.
 The [installer resources](installer/) provide the welcome and conclusion pages.
 
-The package installs its filter and LUTs under `/Library/Printers/brlaser-lut`
-and its PPDs under `/Library/Printers/PPDs/Contents/Resources`. This is separate
+The package installs its filter and an empty `lut` directory under
+`/Library/Printers/brlaser-screen` and its PPDs under `/Library/Printers/PPDs/Contents/Resources`. This is separate
 from the ordinary brlaser installation and does not change existing queues or
 remove other drivers. After installation, add a printer in Printers & Scanners
-and select the brlaser-lut PPD; update existing queues manually if desired.
-Without `--lut-dir`, place the six LUT files listed above in
-`/Library/Printers/brlaser-lut/lut` with permissions readable by CUPS before
-printing.
+and select the brlaser-screen PPD; update existing queues manually if desired.
+The six LUT files listed above are not installed, so the filter uses the
+generated approximations. Copy the original files into
+`/Library/Printers/brlaser-screen/lut`, readable by CUPS, to use them instead.
 
 The build automatically looks for valid signing identities in your Keychain:
 **Developer ID Application** for the filter and **Developer ID Installer** for

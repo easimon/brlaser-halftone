@@ -23,7 +23,8 @@ FILTER=$3
 LUTDIR=$4
 FIXTURE=$5
 DECODER=$6
-T=$(mktemp -d "${TMPDIR:-/tmp}/brlaser-lut-ppd.XXXXXX")
+GENERATOR=$7
+T=$(mktemp -d "${TMPDIR:-/tmp}/brlaser-screen-ppd.XXXXXX")
 created_luts=0
 cleanup() {
   result=$?
@@ -35,7 +36,8 @@ cleanup() {
   if [ "$created_luts" -eq 1 ]; then
     rm -f "$LUTDIR/0600-G09.bin" "$LUTDIR/0600-T09.bin" \
       "$LUTDIR/HQ1200-G09.bin" "$LUTDIR/HQ1200-T09.bin" \
-      "$LUTDIR/custom-graphics.bin" "$LUTDIR/custom-text.bin"
+      "$LUTDIR/custom-graphics.bin" "$LUTDIR/custom-text.bin" \
+      "$LUTDIR/generated-graphics.bin" "$LUTDIR/generated-text.bin"
     rmdir "$LUTDIR"
   fi
   find "$T" -type f -delete
@@ -62,9 +64,16 @@ if [ ! -f "$1" ]; then
 fi
 for ppd in "$T"/ppds/*.ppd; do
   cupstestppd -q -I filters "$ppd"
-  if grep -q '^\*OpenUI \*brlaserDither/' "$ppd"; then
-    grep -q '^\*DefaultbrlaserDither: graphics$' "$ppd"
-    grep -q '^\*brlaserDither text/.*cupsInteger13 1' "$ppd"
+  if grep -q '^\*OpenUI \*BRHalfTonePattern/' "$ppd"; then
+    grep -q '^\*DefaultBRHalfTonePattern: Brother$' "$ppd"
+    if grep -q 'BRLUTSource\|cupsInteger9' "$ppd"; then
+      echo "Unexpected LUT source option in $ppd" >&2
+      exit 1
+    fi
+    grep -q '^\*BRHalfTonePattern Brother4/.*cupsInteger13 1' "$ppd"
+    grep -q '^\*BRImproveOutput BRLessPaperCurl/.*cupsInteger14 1' "$ppd"
+    grep -q '^\*BRImproveOutput BRFixIntensity/.*cupsInteger14 2' "$ppd"
+    grep -q '^\*BRReduceGhost True/.*cupsInteger15 1' "$ppd"
     grep '^\*Resolution 600dpi/.*cupsBitsPerColor 8' "$ppd" |
       grep -Eq 'cupsString0 \(0600-G([0-9][0-9])\.bin\)/cupsString1 \(0600-T\1\.bin\)'
     grep '^\*Resolution 1200x600dpi/.*cupsBitsPerColor 8' "$ppd" |
@@ -82,13 +91,25 @@ for ppd in "$T"/ppds/*.ppd; do
     exit 1
   fi
 done
+grep -q '^\*Resolution 300dpi/.*cupsString2 (32,0,0,0)' "$T/ppds/br7055w.ppd"
+grep -q '^\*Resolution 600dpi/.*cupsString2 (72,0,0,0)' "$T/ppds/br7055w.ppd"
+grep -q '^\*Resolution 1200x600dpi/.*cupsString2 (144,0,0,0)' "$T/ppds/br7055w.ppd"
+grep -q '^\*ImageableArea A4/A4: "18 12 577 830"' "$T/ppds/br7055w.ppd"
 grep -q '^\*Resolution 600dpi/.*cupsString0 (0600-G09.bin)/cupsString1 (0600-T09.bin)' "$T/ppds/br7055w.ppd"
 grep -q '^\*Resolution 300dpi/.*cupsString0 (0300-G09.bin)/cupsString1 (0300-T09.bin)' "$T/ppds/br7055w.ppd"
+grep -q '^\*DefaultInputSlot: Auto$' "$T/ppds/br7055w.ppd"
+grep -q '^\*InputSlot Auto/Printer Auto-Select: "<</MediaPosition 0>>setpagedevice"' "$T/ppds/br7055w.ppd"
+grep -q '^\*InputSlot Tray1/Tray 1: "<</MediaPosition 1>>setpagedevice"' "$T/ppds/br7055w.ppd"
+grep -q '^\*InputSlot Manual/Manual: "<</MediaPosition 5>>setpagedevice"' "$T/ppds/br7055w.ppd"
+if [ "$(grep -c '^\*InputSlot ' "$T/ppds/br7055w.ppd")" -ne 3 ]; then
+  echo "Unexpected DCP-7055W input slot list" >&2
+  exit 1
+fi
 if grep -q '^\*Resolution 2400x600dpi/' "$T/ppds/br7055w.ppd"; then
   echo "Unexpected full-speed HQ comparison option" >&2
   exit 1
 fi
-sed 's/^\*DefaultbrlaserDither: graphics/*DefaultbrlaserDither: text/' \
+sed 's/^\*DefaultBRHalfTonePattern: Brother/*DefaultBRHalfTonePattern: Brother4/' \
   "$T/ppds/br7055w.ppd" > "$T/text.ppd"
 sed 's/cupsBitsPerColor 8/cupsBitsPerColor 1/g' \
   "$T/ppds/br7055w.ppd" > "$T/mono.ppd"
@@ -137,11 +158,31 @@ PPD="$T/ppds/br7055w.ppd" /usr/libexec/cups/filter/cgpdftoraster 1 user test 1 \
 grep -q 'page header: HWResolution = 1200 1200$' "$T/$resolution-filter.log"
 grep -q 'page header: cupsBitsPerColor = 8$' "$T/$resolution-filter.log"
 grep -aq '@PJL EOJ' "$T/$resolution.prn"
-grep -aq '@PJL SET RAS1200MODE = TRUE' "$T/1200x600dpi.prn"
-grep -aq '@PJL SET RESOLUTION = 600' "$T/1200x600dpi.prn"
-"$FILTER" 1 user test 1 'brlaserDither=graphics' "$T/text.ras" \
-  > "$T/override.prn" 2> "$T/override.log"
-cmp "$T/graphics.prn" "$T/override.prn"
+! grep -aq 'RAS1200MODE' "$T/1200x600dpi.prn"
+grep -aq '@PJL SET RESOLUTION = 1200' "$T/1200x600dpi.prn"
+grep -aq '@PJL SET PAPERFEEDSPEED = FULL' "$T/1200x600dpi.prn"
+grep -aq '@PJL SET ECONOMODE = OFF' "$T/graphics.prn"
+grep -aq '@PJL SET DENSITY=0' "$T/graphics.prn"
+grep -aq '@PJL SET LESSPAPERCURL=OFF' "$T/graphics.prn"
+grep -aq '@PJL SET FIXINTENSITYUP=OFF' "$T/graphics.prn"
+grep -aq '@PJL SET TRANSFERLEVELUP=OFF' "$T/graphics.prn"
+grep -aq '@PJL SET MEDIATYPE = REGULAR' "$T/graphics.prn"
+for choice in BRLessPaperCurl BRFixIntensity; do
+  options="Resolution=600dpi PageSize=A4 MediaType=ENVTHICK BRReduceGhost=True BRImproveOutput=$choice"
+  PPD="$T/ppds/br7055w.ppd" /usr/libexec/cups/filter/cgpdftoraster 1 user test 1 \
+    "$options" "$T/gray.pdf" > "$T/$choice.ras" 2> "$T/$choice-raster.log"
+  "$FILTER" 1 user test 1 "$options" "$T/$choice.ras" \
+    > "$T/$choice.prn" 2> "$T/$choice-filter.log"
+  grep -aq '@PJL SET TRANSFERLEVELUP=ON' "$T/$choice.prn"
+  grep -aq '@PJL SET MEDIATYPE = ENVTHICK' "$T/$choice.prn"
+  if [ "$choice" = BRLessPaperCurl ]; then
+    grep -aq '@PJL SET LESSPAPERCURL=ON' "$T/$choice.prn"
+    grep -aq '@PJL SET FIXINTENSITYUP=OFF' "$T/$choice.prn"
+  else
+    grep -aq '@PJL SET LESSPAPERCURL=OFF' "$T/$choice.prn"
+    grep -aq '@PJL SET FIXINTENSITYUP=ON' "$T/$choice.prn"
+  fi
+done
 for space in K W; do
   "$FIXTURE" "$space" > "$T/$space.ras"
   "$FILTER" 1 user test 1 '' "$T/$space.ras" > "$T/$space.prn" 2> "$T/$space.log"
@@ -152,8 +193,10 @@ cp "$LUTDIR/0600-T09.bin" "$LUTDIR/custom-text.bin"
 "$FIXTURE" K custom-graphics.bin custom-text.bin > "$T/custom.ras"
 "$FILTER" 1 user test 1 '' "$T/custom.ras" > "$T/custom.prn" 2> "$T/custom.log"
 cmp "$T/K.prn" "$T/custom.prn"
-"$FILTER" 1 user test 1 'brlaserDither=text' "$T/custom.ras" > "$T/custom-text.prn" 2> "$T/custom-text.log"
-"$FILTER" 1 user test 1 'brlaserDither=text' "$T/K.ras" > "$T/expected-text.prn" 2> "$T/expected-text.log"
+FIXTURE_HALFTONE=1 "$FIXTURE" K custom-graphics.bin custom-text.bin > "$T/custom-text.ras"
+FIXTURE_HALFTONE=1 "$FIXTURE" K > "$T/K-text.ras"
+"$FILTER" 1 user test 1 '' "$T/custom-text.ras" > "$T/custom-text.prn" 2> "$T/custom-text.log"
+"$FILTER" 1 user test 1 '' "$T/K-text.ras" > "$T/expected-text.prn" 2> "$T/expected-text.log"
 cmp "$T/custom-text.prn" "$T/expected-text.prn"
 "$FIXTURE" K custom-graphics.bin custom-text.bin custom-text.bin > "$T/switch.ras"
 "$FILTER" 1 user test 1 '' "$T/switch.ras" > "$T/switch.prn" 2> "$T/switch.log"
@@ -163,16 +206,57 @@ printf 'P4 16 2\n\006\000\006\000' > "$T/expected-text.pbm"
 cmp "$T/expected-graphics.pbm" "$T/switch-1.pbm"
 cmp "$T/expected-text.pbm" "$T/switch-2.pbm"
 
+# A missing LUT file falls back to the generated approximation of the same name.
+for resolution in 0300 0600 HQ1200; do
+  "$GENERATOR" "$resolution-G09.bin" > "$LUTDIR/generated-graphics.bin"
+  "$GENERATOR" "$resolution-T09.bin" > "$LUTDIR/generated-text.bin"
+  for kind in G T; do
+    if [ -f "$LUTDIR/$resolution-${kind}09.bin" ]; then
+      mv "$LUTDIR/$resolution-${kind}09.bin" "$T/held-$resolution-$kind"
+    fi
+  done
+  for mode in 0 1; do
+    FIXTURE_HALFTONE=$mode "$FIXTURE" K \
+      "$resolution-G09.bin" "$resolution-T09.bin" > "$T/generated.ras"
+    "$FILTER" 1 user test 1 '' "$T/generated.ras" > "$T/generated.prn" 2> "$T/generated.log"
+    grep -q 'not found; using the generated approximation' "$T/generated.log"
+    FIXTURE_HALFTONE=$mode "$FIXTURE" K generated-graphics.bin generated-text.bin > "$T/generated-file.ras"
+    "$FILTER" 1 user test 1 '' "$T/generated-file.ras" > "$T/generated-file.prn" 2> "$T/generated-file.log"
+    cmp "$T/generated.prn" "$T/generated-file.prn"
+  done
+  for kind in G T; do
+    if [ -f "$T/held-$resolution-$kind" ]; then
+      mv "$T/held-$resolution-$kind" "$LUTDIR/$resolution-${kind}09.bin"
+    fi
+  done
+done
+# 0300 LUTs are absent from the fixture directory: page 1 is generated, page 2 a file.
+"$FIXTURE" K 0300-G09.bin 0600-T09.bin 0300-G09.bin > "$T/generated-only.ras"
+"$FIXTURE" K 0300-G09.bin 0600-T09.bin 0600-G09.bin > "$T/generated-switch.ras"
+"$FILTER" 1 user test 1 '' "$T/generated-only.ras" > "$T/generated-only.prn" 2> "$T/generated-only.log"
+"$FILTER" 1 user test 1 '' "$T/generated-switch.ras" > "$T/generated-switch.prn" 2> "$T/generated-switch.log"
+"$DECODER" "$T/generated-only.prn" "$T/generated-only" 2> "$T/generated-only-decode.log"
+"$DECODER" "$T/generated-switch.prn" "$T/generated-switch" 2> "$T/generated-switch-decode.log"
+cmp "$T/generated-only-1.pbm" "$T/generated-switch-1.pbm"
+cmp "$T/expected-graphics.pbm" "$T/generated-switch-2.pbm"
+"$FIXTURE" K unknown.bin 0600-T09.bin > "$T/unknown-generated.ras"
+if "$FILTER" 1 user test 1 '' "$T/unknown-generated.ras" > /dev/null 2> "$T/unknown-generated.log"; then
+  echo "Unknown missing LUT was accepted" >&2
+  exit 1
+fi
+grep -q 'no generated LUT is available for unknown.bin' "$T/unknown-generated.log"
+
 "$FIXTURE" K "" 0600-T09.bin > "$T/missing-name.ras"
 if "$FILTER" 1 user test 1 '' "$T/missing-name.ras" > "$T/missing-name.prn" 2> "$T/missing-name.log"; then
   echo "Missing LUT filename was accepted" >&2
   exit 1
 fi
 grep -q 'Invalid or missing Graphics LUT filename' "$T/missing-name.log"
-"$FILTER" 1 user test 1 'brlaserDither=text' "$T/missing-name.ras" > "$T/selected-text.prn" 2> "$T/selected-text.log"
+FIXTURE_HALFTONE=1 "$FIXTURE" K "" 0600-T09.bin > "$T/missing-name-text.ras"
+"$FILTER" 1 user test 1 '' "$T/missing-name-text.ras" > "$T/selected-text.prn" 2> "$T/selected-text.log"
 cmp "$T/selected-text.prn" "$T/expected-text.prn"
-"$FIXTURE" K 0600-G09.bin "" > "$T/missing-text-name.ras"
-if "$FILTER" 1 user test 1 'brlaserDither=text' "$T/missing-text-name.ras" \
+FIXTURE_HALFTONE=1 "$FIXTURE" K 0600-G09.bin "" > "$T/missing-text-name.ras"
+if "$FILTER" 1 user test 1 '' "$T/missing-text-name.ras" \
     > "$T/missing-text-name.prn" 2> "$T/missing-text-name.log"; then
   echo "Missing Text LUT filename was accepted" >&2
   exit 1
@@ -190,19 +274,35 @@ done
 printf 'P4 16 2\n\076\200\006\000' > "$T/expected.pbm"
 cmp "$T/expected.pbm" "$T/decoded-1.pbm"
 cmp "$T/expected.pbm" "$T/decoded-2.pbm"
-if "$FILTER" 1 user test 1 'brlaserDither=invalid' "$T/graphics.ras" \
+FIXTURE_PADDING=8,1,16,2 "$FIXTURE" K > "$T/padded.ras"
+"$FILTER" 1 user test 1 '' "$T/padded.ras" > "$T/padded.prn" 2> "$T/padded.log"
+"$DECODER" "$T/padded.prn" "$T/padded" 2> "$T/padded-decode.log"
+printf 'P4 24 5\n\000\000\000\000\076\200\000\006\000\000\000\000\000\000\000' > "$T/expected-padded.pbm"
+cmp "$T/expected-padded.pbm" "$T/padded-1.pbm"
+for bad in 8 8,1,2 a,b,c,d 8,1,2,3,4 100000,0,0,0; do
+  FIXTURE_PADDING=$bad "$FIXTURE" K > "$T/bad-padding.ras"
+  if "$FILTER" 1 user test 1 '' "$T/bad-padding.ras" > /dev/null 2> "$T/bad-padding.log"; then
+    echo "Invalid padding $bad was accepted" >&2
+    exit 1
+  fi
+  grep -q 'Invalid padding' "$T/bad-padding.log"
+done
+FIXTURE_HALFTONE=2 "$FIXTURE" K > "$T/invalid.ras"
+if "$FILTER" 1 user test 1 '' "$T/invalid.ras" \
     > "$T/invalid.prn" 2> "$T/invalid.log"; then
   echo "Invalid dithering mode was accepted" >&2
   exit 1
 fi
-grep -q 'Invalid dithering mode' "$T/invalid.log"
+grep -q 'Invalid dithering mode in raster header' "$T/invalid.log"
 
 rm "$LUTDIR/0600-G09.bin"
-if "$FILTER" 1 user test 1 '' "$T/graphics.ras" > "$T/missing.prn" 2> "$T/missing.log"; then
-  echo "Missing LUT was accepted" >&2
-  exit 1
-fi
-grep -q 'Cannot load LUT: .*0600-G09.bin' "$T/missing.log"
+PPD="$T/ppds/br7055w.ppd" /usr/libexec/cups/filter/cgpdftoraster 1 user test 1 \
+  'Resolution=600dpi PageSize=A4' "$T/gray.pdf" \
+  > "$T/generated-ppd.ras" 2> "$T/generated-ppd-raster.log"
+"$FILTER" 1 user test 1 '' "$T/generated-ppd.ras" \
+  > "$T/generated-ppd.prn" 2> "$T/generated-ppd-filter.log"
+grep -aq '@PJL EOJ' "$T/generated-ppd.prn"
+grep -q 'not found; using the generated approximation' "$T/generated-ppd-filter.log"
 printf 'invalid' > "$LUTDIR/0600-T09.bin"
 if "$FILTER" 1 user test 1 '' "$T/text.ras" > "$T/malformed.prn" 2> "$T/malformed.log"; then
   echo "Malformed LUT was accepted" >&2

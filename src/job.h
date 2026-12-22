@@ -28,12 +28,15 @@ struct page_params {
   int num_copies;
   int resolution;
   int page_speed;
-  bool ras1200;
   bool duplex;
   bool tumble;
   bool economode;
+  bool less_paper_curl;
+  bool fix_intensity_up;
+  bool transfer_level_up;
   int density_adjust;
   std::string sourcetray;
+  std::string sourcetray_pcl;
   std::string mediatype;
   std::string papersize;
 
@@ -41,12 +44,15 @@ struct page_params {
     return num_copies == o.num_copies
       && resolution == o.resolution
       && page_speed == o.page_speed
-      && ras1200 == o.ras1200
       && duplex == o.duplex
       && tumble == o.tumble
       && economode == o.economode
+      && less_paper_curl == o.less_paper_curl
+      && fix_intensity_up == o.fix_intensity_up
+      && transfer_level_up == o.transfer_level_up
       && density_adjust == o.density_adjust
       && sourcetray == o.sourcetray
+      && sourcetray_pcl == o.sourcetray_pcl
       && mediatype == o.mediatype
       && papersize == o.papersize;
   }
