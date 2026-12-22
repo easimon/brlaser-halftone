@@ -82,13 +82,13 @@ MediaType 11 "TRANSPARENCY/Transparencies"
 
   // Input trays are model specific. The number is the MediaPosition value and
   // selects the PJL SOURCETRAY name and the PCL tray command in src/main.cc
-  // (0 AUTO, 1 T1, 2 T2, 3 T3, 4 MP, 5 MANUAL, 6 T4, 7 T5). macOS adds its own "Auto Select" entry, which means "no
-  // tray chosen" and resolves to the default (starred) choice. It cannot be
-  // merged with a PPD choice, so ours has a different label: the printer
-  // picks the tray (SOURCETRAY = AUTO, ESC&l7H).
+  // (0 AUTO, 1-5 T1-T5, 6 MP, 7 MANUAL). macOS adds its own "Auto Select"
+  // entry, which means "no tray chosen" and resolves to the default (starred)
+  // choice. It cannot be merged with a PPD choice, so ours has a different
+  // label: the printer picks the tray (SOURCETRAY = AUTO, ESC&l7H).
   *InputSlot 0 "Auto/Printer Auto-Select"
   InputSlot 1 "Tray1/Tray 1"
-  InputSlot 5 "Manual/Manual"
+  InputSlot 7 "Manual/Manual"
 
   Option Resolution PickOne AnySetup 10
     *Choice "600dpi/600 DPI" "$BR600_9"

@@ -86,7 +86,9 @@ Printer Auto-Select, Tray 1 and Manual. The number of each `InputSlot` is the
 `MediaPosition` value, which the filter (`src/main.cc`) turns into both a PJL
 `SOURCETRAY` name and the PCL tray command the original Brother filters send: Auto `ESC&l7H`,
 Manual `ESC&l2H`, and `ESC&l<n>h1001H` for the trays (Tray 1 `n=1`, MP tray 4,
-Tray 2 5, Tray 3 8, Tray 4 9, Tray 5 10). The T4 and T5 PJL names are
+Tray 2 5, Tray 3 8, Tray 4 9, Tray 5 10). The positions are 0 Auto, 1-5
+Tray 1-5, 6 MP tray and 7 Manual; changing them requires re-adding existing
+print queues, which keep their own copy of the PPD. The T4 and T5 PJL names are
 unverified guesses; the PCL codes come from captures of the original filters.
 Printer Auto-Select uses position 0 and is sent as `SOURCETRAY = AUTO` and
 `ESC&l7H`, so the printer picks the tray. macOS lists its own

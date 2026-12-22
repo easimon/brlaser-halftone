@@ -100,7 +100,7 @@ grep -q '^\*Resolution 300dpi/.*cupsString0 (0300-G09.bin)/cupsString1 (0300-T09
 grep -q '^\*DefaultInputSlot: Auto$' "$T/ppds/br7055w.ppd"
 grep -q '^\*InputSlot Auto/Printer Auto-Select: "<</MediaPosition 0>>setpagedevice"' "$T/ppds/br7055w.ppd"
 grep -q '^\*InputSlot Tray1/Tray 1: "<</MediaPosition 1>>setpagedevice"' "$T/ppds/br7055w.ppd"
-grep -q '^\*InputSlot Manual/Manual: "<</MediaPosition 5>>setpagedevice"' "$T/ppds/br7055w.ppd"
+grep -q '^\*InputSlot Manual/Manual: "<</MediaPosition 7>>setpagedevice"' "$T/ppds/br7055w.ppd"
 if [ "$(grep -c '^\*InputSlot ' "$T/ppds/br7055w.ppd")" -ne 3 ]; then
   echo "Unexpected DCP-7055W input slot list" >&2
   exit 1
@@ -161,7 +161,14 @@ grep -aq '@PJL EOJ' "$T/$resolution.prn"
 ! grep -aq 'RAS1200MODE' "$T/1200x600dpi.prn"
 grep -aq '@PJL SET RESOLUTION = 1200' "$T/1200x600dpi.prn"
 grep -aq '@PJL SET PAPERFEEDSPEED = FULL' "$T/1200x600dpi.prn"
+grep -aq '@PJL SET PAPERFEEDSPEED = FULL' "$T/graphics.prn"
 grep -aq '@PJL SET ECONOMODE = OFF' "$T/graphics.prn"
+# Same command order as the original driver.
+order=$(grep -a -o '@PJL SET [A-Z]*' "$T/graphics.prn" |
+  grep -x -e '@PJL SET ORIENTATION' -e '@PJL SET PAPER' -e '@PJL SET PAGEPROTECT' |
+  tr '\n' ',')
+[ "$order" = '@PJL SET ORIENTATION,@PJL SET PAPER,@PJL SET PAGEPROTECT,' ]
+grep -aqF "$(printf '\033E\033&l0S\033&l7H\033&l1X')" "$T/graphics.prn"
 grep -aq '@PJL SET DENSITY=0' "$T/graphics.prn"
 grep -aq '@PJL SET LESSPAPERCURL=OFF' "$T/graphics.prn"
 grep -aq '@PJL SET FIXINTENSITYUP=OFF' "$T/graphics.prn"

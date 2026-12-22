@@ -106,10 +106,10 @@ page_params build_page_params(const cups_page_header2_t &header) {
     { "T1", "\033&l1h1001H" },
     { "T2", "\033&l5h1001H" },
     { "T3", "\033&l8h1001H" },
-    { "MP", "\033&l4h1001H" },
-    { "MANUAL", "\033&l2H" },
     { "T4", "\033&l9h1001H" },
-    { "T5", "\033&l10h1001H" }
+    { "T5", "\033&l10h1001H" },
+    { "MP", "\033&l4h1001H" },
+    { "MANUAL", "\033&l2H" }
   }};
   static const std::map<std::string, std::string> sizes = {
     { "A4", "A4" },
