@@ -75,6 +75,59 @@ MediaType 9 "LABEL/Label"
 MediaType 10 "POSTCARD/Postcard"
 MediaType 11 "TRANSPARENCY/Transparencies"
 
+// Reference for new models: choices the DCP-7055W does not offer. Copy what a
+// model supports into its { } block below. Remove the leading "// ".
+//
+// Trays. The number is the MediaPosition value; src/main.cc turns it into the
+// PJL SOURCETRAY name and the PCL tray command of the original filters:
+//   position  PJL     PCL
+//   0         AUTO    ESC&l7H
+//   1-5       T1-T5   ESC&l1h1001H, &l5h1001H, &l8h1001H, &l9h1001H, &l10h1001H
+//   6         MP      ESC&l4h1001H
+//   7         MANUAL  ESC&l2H
+// The effect of "Auto" might be model specific. And it is different from the useless
+// "Auto" option added by MacOS, which just picks the default option, marked with a *.
+// 
+// *InputSlot 0 "Auto/Printer Auto-Select"
+// InputSlot 1 "Tray1/Tray 1"
+// InputSlot 2 "Tray2/Tray 2"
+// InputSlot 3 "Tray3/Tray 3"
+// InputSlot 4 "Tray4/Tray 4"
+// InputSlot 5 "Tray5/Tray 5"
+// InputSlot 6 "MPTray/MP Tray"
+// InputSlot 7 "Manual/Manual"
+//
+// Toner density, -6 to +6. The filter sends it as @PJL SET DENSITY and
+// DEVBIASADJUST; without this option it sends 0 (an unset value is read as 100).
+// Option "BRLaserDensityAdjust/Toner Density" PickOne AnySetup 10
+//   Choice "94/-6 (lighter)" "<</$BRLASER_TONER_DENSITY 94>>setpagedevice"
+//   Choice "95/-5 (lighter)" "<</$BRLASER_TONER_DENSITY 95>>setpagedevice"
+//   Choice "96/-4 (lighter)" "<</$BRLASER_TONER_DENSITY 96>>setpagedevice"
+//   Choice "97/-3 (lighter)" "<</$BRLASER_TONER_DENSITY 97>>setpagedevice"
+//   Choice "98/-2 (lighter)" "<</$BRLASER_TONER_DENSITY 98>>setpagedevice"
+//   Choice "99/-1 (lighter)" "<</$BRLASER_TONER_DENSITY 99>>setpagedevice"
+//   *Choice "100/0 (default)" "<</$BRLASER_TONER_DENSITY 100>>setpagedevice"
+//   Choice "101/+1 (darker)" "<</$BRLASER_TONER_DENSITY 101>>setpagedevice"
+//   Choice "102/+2 (darker)" "<</$BRLASER_TONER_DENSITY 102>>setpagedevice"
+//   Choice "103/+3 (darker)" "<</$BRLASER_TONER_DENSITY 103>>setpagedevice"
+//   Choice "104/+4 (darker)" "<</$BRLASER_TONER_DENSITY 104>>setpagedevice"
+//   Choice "105/+5 (darker)" "<</$BRLASER_TONER_DENSITY 105>>setpagedevice"
+//   Choice "106/+6 (darker)" "<</$BRLASER_TONER_DENSITY 106>>setpagedevice"
+//
+// Further page sizes offered by the original DCP-7055W PPD (ppdc media.defs
+// names). Each also needs an entry in the PJL paper size map in src/main.cc;
+// the original also has a custom size of 216-612 x 329-1152 pt.
+// MediaSize A5Rotated    (A5 Long Edge)
+// MediaSize ISOB5        (B5)
+// MediaSize ISOB6        (B6)
+// MediaSize Env10        (Com-10)
+// MediaSize 3x5
+// MediaSize FanFoldGermanLegal  (Folio)
+// MediaSize EnvPRC5Rotated      (DL Long Edge)
+// MediaSize Postcard     (Hagaki)
+// MediaSize EnvYou4
+// MediaSize EnvChou3
+
 {
   ModelName "DCP-7055W"
   Attribute "NickName" "" "Brother DCP-7055W, $USING"
@@ -104,25 +157,9 @@ MediaType 11 "TRANSPARENCY/Transparencies"
     Choice "BRLessPaperCurl/Reduce Paper Curl" "<</$BRLASER_IMPROVE_OUTPUT 1>>setpagedevice"
     Choice "BRFixIntensity/Improve Toner Fixing" "<</$BRLASER_IMPROVE_OUTPUT 2>>setpagedevice"
 
-  Option "brlaserDensityAdjust/Toner Density" PickOne AnySetup 10
-    Choice "94/-6 (lighter)" "<</$BRLASER_TONER_DENSITY 94>>setpagedevice"
-    Choice "95/-5 (lighter)" "<</$BRLASER_TONER_DENSITY 95>>setpagedevice"
-    Choice "96/-4 (lighter)" "<</$BRLASER_TONER_DENSITY 96>>setpagedevice"
-    Choice "97/-3 (lighter)" "<</$BRLASER_TONER_DENSITY 97>>setpagedevice"
-    Choice "98/-2 (lighter)" "<</$BRLASER_TONER_DENSITY 98>>setpagedevice"
-    Choice "99/-1 (lighter)" "<</$BRLASER_TONER_DENSITY 99>>setpagedevice"
-    *Choice "100/0 (default)" "<</$BRLASER_TONER_DENSITY 100>>setpagedevice"
-    Choice "101/+1 (darker)" "<</$BRLASER_TONER_DENSITY 101>>setpagedevice"
-    Choice "102/+2 (darker)" "<</$BRLASER_TONER_DENSITY 102>>setpagedevice"
-    Choice "103/+3 (darker)" "<</$BRLASER_TONER_DENSITY 103>>setpagedevice"
-    Choice "104/+4 (darker)" "<</$BRLASER_TONER_DENSITY 104>>setpagedevice"
-    Choice "105/+5 (darker)" "<</$BRLASER_TONER_DENSITY 105>>setpagedevice"
-    Choice "106/+6 (darker)" "<</$BRLASER_TONER_DENSITY 106>>setpagedevice"
-
-  Option "brlaserEconomode/Save toner" Boolean AnySetup 10
+  Option "TonerSaveMode/Save toner" Boolean AnySetup 10
     *Choice False/Off "<</$BRLASER_ECONOMODE 0>>setpagedevice"
     Choice True/On "<</$BRLASER_ECONOMODE 1>>setpagedevice"
-
 
   Option "BRReduceGhost/Reduce ghosting" Boolean AnySetup 32
     *Choice False/Off "<</$BRLASER_REDUCE_GHOSTING 0>>setpagedevice"

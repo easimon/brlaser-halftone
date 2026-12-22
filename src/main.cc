@@ -131,7 +131,9 @@ page_params build_page_params(const cups_page_header2_t &header) {
   p.resolution = header.HWResolution[0];
   p.page_speed = header.cupsInteger[12];
   p.economode = header.cupsInteger[10];
-  p.density_adjust = (header.cupsInteger[11] - 100);
+  // 100 is "no adjustment"; an unset value (no density option in the PPD)
+  // is treated the same.
+  p.density_adjust = header.cupsInteger[11] ? int(header.cupsInteger[11]) - 100 : 0;
   p.less_paper_curl = (header.cupsInteger[14] == 1);
   p.fix_intensity_up = (header.cupsInteger[14] == 2);
   p.transfer_level_up = header.cupsInteger[15] != 0;
