@@ -61,6 +61,7 @@ models:
 | MFC-1910W series | Same PPD as the MFC-1910NW series apart from names; identical output; no jobs of its own; without Send Fax |
 | MFC-1919NW | Same PPD as the MFC-1910NW series apart from names; identical output; no jobs of its own; without Send Fax |
 | HL-2590DN | Original and brlaser-screen jobs compared, all pages pixel-identical (61 jobs); without Sleep Time |
+| FAX-L2710DN | Original and brlaser-screen jobs compared, all pages pixel-identical (61 jobs); without Send Fax |
 
 "Same PPD apart from names" means the original PPDs differ only in names,
 IDs and, for the family 12 models, in the printer icon, dialog extension and the
