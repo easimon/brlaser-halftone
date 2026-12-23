@@ -215,6 +215,7 @@ models:
 | MFC-8950DW | Same PPD as the MFC-8510DN apart from names; identical output; no jobs of its own; without Send Fax |
 | MFC-8952DW | Same PPD as the MFC-8510DN apart from names; identical output; no jobs of its own; without Send Fax |
 | HL-5440D series | Same PPD as the MFC-8510DN apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-5450DN series | Same PPD as the MFC-8510DN apart from names; identical output; no jobs of its own; without Sleep Time |
 
 "Same PPD apart from names" means the original PPDs differ only in names,
 IDs and, for the family 12 models, in the printer icon, dialog extension and the

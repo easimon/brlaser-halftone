@@ -274,6 +274,13 @@
     PCFileName "br5440d.ppd"
   }
 
+  {
+    ModelName "HL-5450DN series"
+    Attribute "NickName" "" "Brother HL-5450DN series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-5450DN series"
+    PCFileName "br5450dn.ppd"
+  }
+
   // [models 5450 5d33666b]
 }
 

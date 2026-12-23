@@ -1,5 +1,6 @@
 brlaser-screen (development)
     Code Changes:
+        Add the HL-5450DN series (rastertobrother5450; same PPD as the MFC-8510DN; without Sleep Time)
         Add the HL-5440D series (rastertobrother5450; same PPD as the MFC-8510DN; without Sleep Time)
         Add the MFC-8952DW (rastertobrother5450; same PPD as the MFC-8510DN; without Send Fax)
         Add the MFC-8950DW (rastertobrother5450; same PPD as the MFC-8510DN; without Send Fax)
