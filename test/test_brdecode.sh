@@ -32,3 +32,17 @@ printf '\033*b1032m14w\000\003\060\001\000\022\064\377\377\060\001\201\253\315\f
 "$BRDECODE" "$T/both.prn" "$T/c" 2> /dev/null
 [ "$(dump "$T/c-2.pbm")" = "P4 8 2
 aa 00" ]
+
+# "-" as output prefix writes all pages to stdout, byte for byte what the .pbm
+# files contain, one after another
+"$BRDECODE" "$T/both.prn" - 2> /dev/null > "$T/stream.pbm"
+cat "$T/c-1.pbm" "$T/c-2.pbm" > "$T/files.pbm"
+cmp "$T/stream.pbm" "$T/files.pbm"
+[ "$(wc -c < "$T/stream.pbm")" -gt 0 ]
+
+# a truncated job (two lines announced, one present) fails, also in stdout mode
+printf '\033*b1030m3w\000\002\377' > "$T/broken.prn"
+if "$BRDECODE" "$T/broken.prn" - > /dev/null 2>&1; then
+  echo "broken job was accepted" >&2
+  exit 1
+fi

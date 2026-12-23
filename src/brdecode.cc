@@ -212,7 +212,7 @@ int main(int argc, char *argv[]) {
 
   if (argc > 2) {
     in_filename = argv[1];
-    out_prefix = argv[2];
+    out_prefix = argv[2];  // "-" writes all pages to stdout
   } else if (argc > 1) {
     in_filename = argv[1];
     out_prefix = argv[1];
@@ -238,6 +238,14 @@ int main(int argc, char *argv[]) {
   try {
     int page_num = 1;
     while (read_page()) {
+      if (out_prefix == "-") {
+        // All pages one after another on stdout, each exactly as the
+        // corresponding .pbm file would be.
+        write_pnm(stdout);
+        fprintf(stderr, "page %d\n", page_num);
+        ++page_num;
+        continue;
+      }
       std::string out_filename = out_prefix
         + "-" + std::to_string(page_num) + ".pbm";
       FILE *out_file = fopen(out_filename.c_str(), "wb");
