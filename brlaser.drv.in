@@ -343,6 +343,14 @@ MediaType 11 "TRANSPARENCY/Transparencies"
       PCFileName "br7470d.ppd"
     }
 
+    {
+      ModelName "FAX-7860DW"
+      Attribute "NickName" "" "Brother FAX-7860DW, $USING"
+      Attribute "1284DeviceID" "" "MFG:Brother;MDL:FAX-7860DW"
+      Attribute "APICADriver" "" "True"
+      PCFileName "brfax7860dw.ppd"
+    }
+
     // [models 2130 duplex] (run-batch.py inserts new duplex models above this line)
   }
 }
