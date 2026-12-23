@@ -1,5 +1,6 @@
 brlaser-screen (development)
     Code Changes:
+        Add the HL-L6400DW series (rastertobrother5000; same PPD as the HL-L6300DW series; without Sleep Time)
         Add the HL-L6300DW series (rastertobrother5000; compared against the original filter; without Sleep Time)
         Add the HL-2260D (rastertobrother2300; same PPD as the HL-2560DN; without Sleep Time)
         Add the HL-L2340D series (rastertobrother2300; same PPD as the HL-2560DN; without Sleep Time)
