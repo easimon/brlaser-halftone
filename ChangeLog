@@ -1,5 +1,8 @@
 brlaser-screen (development)
     Code Changes:
+        Offer all 20 page sizes of the original rastertobrother2130 PPDs (A5 Long Edge, ISO B5/B6, Com-10, 3 x 5, Folio, DL Long Edge, Hagaki, Envelope You4 and Choukei 3 added) and send the original's PJL PAPER name for each; JIS B5 now sends JISB5 (it sent B5), ISO B5/B6 send B5/B6; JIS B6 is removed because the original does not offer it
+        Extend the Duplex size constraints to all sizes the original constrains (custom sizes are not implemented)
+        Warn on stderr when a page size has no PJL name instead of silently sending A4
         Add the DCP-7070DW (compared against the original filter) and the HL-2280DW (same PPD as the DCP-7070DW); share the options of the rastertobrother2130 family in nested driver blocks
         Add the original's Two-Sided Printing option with its size constraints for duplex models
         Send ESC&l1S for long-edge duplex binding (it sent ESC&l2S for both bindings; the original sends ESC&l1S and ESC&l2S)

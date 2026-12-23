@@ -90,6 +90,18 @@ all gray levels; its HQ Graphics mode has been compared on one test page.
 Update existing printer queues to the new PPD when upgrading from an earlier
 LUT-enabled PPD, and remove old blue-noise settings.
 
+## Page sizes
+
+The PPDs offer the 20 page sizes of the original `rastertobrother2130` PPDs
+(Letter, Legal, Executive, A4, A5, A5 Long Edge, A6, ISO B5, ISO B6, Com-10,
+DL, C5, Monarch, 3 x 5, Folio, DL Long Edge, JIS B5, Hagaki, Envelope You4,
+Envelope Choukei 3), all with the original's margins. The filter sends the PJL
+`PAPER` name the original sends for each (for example `FOLIO`, `JISB5`, `B5`
+for ISO B5, `DLL`); the names come from captures of the original filter. All
+sizes of DCP-7055W and DCP-7070DW were compared against the original: same
+`PAPER` name and decoded pages. The original's **custom page size** is not
+implemented. The labels come from CUPS and differ slightly from the original's.
+
 ## Two-sided printing
 
 The DCP-7070DW and HL-2280DW PPDs offer the original driver's **Two-Sided

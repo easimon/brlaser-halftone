@@ -50,16 +50,25 @@ Filter application/vnd.cups-raster 33 rastertobrlaser
 // Supported page sizes.
 HWMargins 18 12 18 12
 *MediaSize A4
+MediaSize Letter
+MediaSize Legal
+MediaSize Executive
 MediaSize A5
+MediaSize A5Rotated
 MediaSize A6
-MediaSize B5
-MediaSize B6
+MediaSize ISOB5
+MediaSize ISOB6
+MediaSize Env10
+MediaSize EnvDL
 MediaSize EnvC5
 MediaSize EnvMonarch
-MediaSize EnvDL
-MediaSize Executive
-MediaSize Legal
-MediaSize Letter
+MediaSize 3x5
+MediaSize FanFoldGermanLegal
+MediaSize EnvPRC5Rotated
+MediaSize B5
+MediaSize Postcard
+MediaSize EnvYou4
+MediaSize EnvChou3
 
 // Media types.
 *MediaType 0 "REGULAR/Plain Paper"
@@ -113,20 +122,6 @@ MediaType 11 "TRANSPARENCY/Transparencies"
 //   Choice "104/+4 (darker)" "<</$BRLASER_TONER_DENSITY 104>>setpagedevice"
 //   Choice "105/+5 (darker)" "<</$BRLASER_TONER_DENSITY 105>>setpagedevice"
 //   Choice "106/+6 (darker)" "<</$BRLASER_TONER_DENSITY 106>>setpagedevice"
-//
-// Further page sizes offered by the original DCP-7055W PPD (ppdc media.defs
-// names). Each also needs an entry in the PJL paper size map in src/main.cc;
-// the original also has a custom size of 216-612 x 329-1152 pt.
-// MediaSize A5Rotated    (A5 Long Edge)
-// MediaSize ISOB5        (B5)
-// MediaSize ISOB6        (B6)
-// MediaSize Env10        (Com-10)
-// MediaSize 3x5
-// MediaSize FanFoldGermanLegal  (Folio)
-// MediaSize EnvPRC5Rotated      (DL Long Edge)
-// MediaSize Postcard     (Hagaki)
-// MediaSize EnvYou4
-// MediaSize EnvChou3
 
 // rastertobrother2130 family (LUT family 09). Options shared by all its models.
 // Settings made in an outer block apply to the models nested in it.
@@ -172,8 +167,10 @@ MediaType 11 "TRANSPARENCY/Transparencies"
     PCFileName "br7055w.ppd"
   }
 
+  // [models 2130 simplex] (run-batch.py inserts new simplex models above this line)
+
   // Duplex models. The original PPD allows duplex only on A4, Letter, Legal
-  // and Folio; the other sizes it offers are constrained against Duplex.
+  // and Folio; every other size it offers is constrained against Duplex.
   {
     Option "Duplex/Two-Sided Printing" PickOne AnySetup 25
       Choice "DuplexTumble/Short-Edge Binding" "<</Duplex true/Tumble true>>setpagedevice"
@@ -182,18 +179,34 @@ MediaType 11 "TRANSPARENCY/Transparencies"
 
     UIConstraints "*PageSize A5 *Duplex"
     UIConstraints "*PageRegion A5 *Duplex"
+    UIConstraints "*PageSize A5Rotated *Duplex"
+    UIConstraints "*PageRegion A5Rotated *Duplex"
     UIConstraints "*PageSize A6 *Duplex"
     UIConstraints "*PageRegion A6 *Duplex"
-    UIConstraints "*PageSize B5 *Duplex"
-    UIConstraints "*PageRegion B5 *Duplex"
-    UIConstraints "*PageSize B6 *Duplex"
-    UIConstraints "*PageRegion B6 *Duplex"
-    UIConstraints "*PageSize EnvC5 *Duplex"
-    UIConstraints "*PageRegion EnvC5 *Duplex"
+    UIConstraints "*PageSize ISOB5 *Duplex"
+    UIConstraints "*PageRegion ISOB5 *Duplex"
+    UIConstraints "*PageSize ISOB6 *Duplex"
+    UIConstraints "*PageRegion ISOB6 *Duplex"
+    UIConstraints "*PageSize Env10 *Duplex"
+    UIConstraints "*PageRegion Env10 *Duplex"
     UIConstraints "*PageSize EnvDL *Duplex"
     UIConstraints "*PageRegion EnvDL *Duplex"
+    UIConstraints "*PageSize EnvC5 *Duplex"
+    UIConstraints "*PageRegion EnvC5 *Duplex"
     UIConstraints "*PageSize EnvMonarch *Duplex"
     UIConstraints "*PageRegion EnvMonarch *Duplex"
+    UIConstraints "*PageSize 3x5 *Duplex"
+    UIConstraints "*PageRegion 3x5 *Duplex"
+    UIConstraints "*PageSize EnvPRC5Rotated *Duplex"
+    UIConstraints "*PageRegion EnvPRC5Rotated *Duplex"
+    UIConstraints "*PageSize B5 *Duplex"
+    UIConstraints "*PageRegion B5 *Duplex"
+    UIConstraints "*PageSize Postcard *Duplex"
+    UIConstraints "*PageRegion Postcard *Duplex"
+    UIConstraints "*PageSize EnvYou4 *Duplex"
+    UIConstraints "*PageRegion EnvYou4 *Duplex"
+    UIConstraints "*PageSize EnvChou3 *Duplex"
+    UIConstraints "*PageRegion EnvChou3 *Duplex"
     UIConstraints "*PageSize Executive *Duplex"
     UIConstraints "*PageRegion Executive *Duplex"
 
@@ -212,5 +225,7 @@ MediaType 11 "TRANSPARENCY/Transparencies"
       Attribute "APICADriver" "" "True"
       PCFileName "br2280dw.ppd"
     }
+
+    // [models 2130 duplex] (run-batch.py inserts new duplex models above this line)
   }
 }

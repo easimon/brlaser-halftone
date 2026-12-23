@@ -111,19 +111,29 @@ page_params build_page_params(const cups_page_header2_t &header) {
     { "MP", "\033&l4h1001H" },
     { "MANUAL", "\033&l2H" }
   }};
+  // PPD PageSize keyword to the PJL PAPER name the original filter sends
+  // (captured from rastertobrother2130 for every size of its PPDs).
   static const std::map<std::string, std::string> sizes = {
     { "A4", "A4" },
+    { "Letter", "LETTER" },
+    { "Legal", "LEGAL" },
+    { "Executive", "EXECUTIVE" },
     { "A5", "A5" },
+    { "A5Rotated", "A5L" },
     { "A6", "A6" },
-    { "B5", "B5" },
-    { "B6", "B6" },
+    { "ISOB5", "B5" },
+    { "ISOB6", "B6" },
+    { "Env10", "COM10" },
+    { "EnvDL", "DL" },
     { "EnvC5", "C5" },
     { "EnvMonarch", "MONARCH" },
-    { "EnvPRC5", "DL" },
-    { "EnvDL", "DL" },
-    { "Executive", "EXECUTIVE" },
-    { "Legal", "LEGAL" },
-    { "Letter", "LETTER" }
+    { "3x5", "P3X5" },
+    { "FanFoldGermanLegal", "FOLIO" },
+    { "EnvPRC5Rotated", "DLL" },
+    { "B5", "JISB5" },
+    { "Postcard", "POSTCARD" },
+    { "EnvYou4", "ENVYOU4" },
+    { "EnvChou3", "ENVCHOU3" }
   };
 
   page_params p = { };
@@ -147,10 +157,13 @@ page_params build_page_params(const cups_page_header2_t &header) {
   p.sourcetray_pcl = src.pcl;
 
   auto size_it = sizes.find(header.cupsPageSizeName);
-  if (size_it != sizes.end())
+  if (size_it != sizes.end()) {
     p.papersize = size_it->second;
-  else
+  } else {
+    fprintf(stderr, "WARNING: " PACKAGE ": Unknown page size \"%s\"; "
+                    "sending PAPER = A4.\n", header.cupsPageSizeName);
     p.papersize = "A4";
+  }
 
   return p;
 }

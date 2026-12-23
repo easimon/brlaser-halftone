@@ -303,6 +303,21 @@ if "$FILTER" 1 user test 1 '' "$T/invalid.ras" \
 fi
 grep -q 'Invalid dithering mode in raster header' "$T/invalid.log"
 
+# Every page size sends the PJL PAPER name of the original filter.
+for pair in A4:A4 Letter:LETTER Legal:LEGAL Executive:EXECUTIVE A5:A5 \
+    A5Rotated:A5L A6:A6 ISOB5:B5 ISOB6:B6 Env10:COM10 EnvDL:DL EnvC5:C5 \
+    EnvMonarch:MONARCH 3x5:P3X5 FanFoldGermanLegal:FOLIO EnvPRC5Rotated:DLL \
+    B5:JISB5 Postcard:POSTCARD EnvYou4:ENVYOU4 EnvChou3:ENVCHOU3; do
+  size=${pair%%:*}
+  paper=${pair#*:}
+  PPD="$T/ppds/br7055w.ppd" /usr/libexec/cups/filter/cgpdftoraster 1 user test 1 \
+    "Resolution=600dpi PageSize=$size" "$T/gray.pdf" \
+    > "$T/size-$size.ras" 2> "$T/size-$size-raster.log"
+  "$FILTER" 1 user test 1 '' "$T/size-$size.ras" \
+    > "$T/size-$size.prn" 2> "$T/size-$size-filter.log"
+  grep -aqx "@PJL SET PAPER = $paper" "$T/size-$size.prn"
+done
+
 rm "$LUTDIR/0600-G09.bin"
 PPD="$T/ppds/br7055w.ppd" /usr/libexec/cups/filter/cgpdftoraster 1 user test 1 \
   'Resolution=600dpi PageSize=A4' "$T/gray.pdf" \
