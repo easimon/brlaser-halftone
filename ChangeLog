@@ -1,5 +1,8 @@
 brlaser-screen (development)
     Code Changes:
+        Add the DCP-7070DW (compared against the original filter) and the HL-2280DW (same PPD as the DCP-7070DW); share the options of the rastertobrother2130 family in nested driver blocks
+        Add the original's Two-Sided Printing option with its size constraints for duplex models
+        Send ESC&l1S for long-edge duplex binding (it sent ESC&l2S for both bindings; the original sends ESC&l1S and ESC&l2S)
         Improve generated HQ1200 approximations with staggered ramp screens and coarse Graphics blocks
         Generate the six DCP-7055W family-09 LUTs in memory when the LUT file does not exist
         Restrict generated PPDs to the DCP-7055W

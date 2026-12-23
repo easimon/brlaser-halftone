@@ -2,7 +2,7 @@
 
 Snapshot of all 102 model definitions in the source brlaser driver before
 the DCP-7055W-only reduction, including its two generic test drivers.
-Only DCP-7055W is currently exposed by this fork. The mappings below are
+Only DCP-7055W, DCP-7070DW and HL-2280DW are currently exposed by this fork. The mappings below are
 PPD settings, not proof of printer compatibility or LUT availability.
 
 Each pair is Graphics then Text. `-` means the resolution was not offered;

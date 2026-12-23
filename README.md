@@ -1,9 +1,19 @@
 # brlaser-screen
 
-This is a local fork of the open-source brlaser CUPS driver, focused on the
-Brother DCP-7055W monochrome laser printer. It currently generates a PPD only
-for that model. The ppdc driver template and shared filter architecture remain
-in place so other models can be added later. See
+This is a local fork of the open-source brlaser CUPS driver, focused on Brother
+monochrome laser printers that use Brother's `rastertobrother2130` filter. It
+currently generates PPDs for these models:
+
+| Model | Evidence |
+| --- | --- |
+| DCP-7055W | Original and brlaser-screen jobs compared, all pages pixel-identical (24 jobs) |
+| DCP-7070DW | Same, 8 jobs (A4, Letter, Legal, all duplex modes, 300 dpi, HQ1200) |
+| HL-2280DW | Same PPD as the DCP-7070DW apart from names; no jobs of its own |
+
+The evidence is a comparison of the print data the original Brother driver and
+brlaser-screen produce for the same input. **None of these printers has been
+tested physically with this driver.** The ppdc driver template and shared
+filter architecture are set up so that further models can be added. See
 [modelfamilies.md](modelfamilies.md) for the original brlaser model and LUT
 mappings.
 
@@ -80,9 +90,17 @@ all gray levels; its HQ Graphics mode has been compared on one test page.
 Update existing printer queues to the new PPD when upgrading from an earlier
 LUT-enabled PPD, and remove old blue-noise settings.
 
+## Two-sided printing
+
+The DCP-7070DW and HL-2280DW PPDs offer the original driver's **Two-Sided
+Printing** option (`Duplex`: Off, Long-Edge Binding, Short-Edge Binding) with
+its constraints against small sizes and envelopes. The filter sends PCL
+`ESC&l1S` for long-edge and `ESC&l2S` for short-edge binding, as the original
+does.
+
 ## Paper source
 
-Input trays are defined per model in `brlaser.drv.in`; the DCP-7055W offers
+Input trays are defined per model in `brlaser.drv.in`; these models offer
 Printer Auto-Select, Tray 1 and Manual. The number of each `InputSlot` is the
 `MediaPosition` value, which the filter (`src/main.cc`) turns into both a PJL
 `SOURCETRAY` name and the PCL tray command the original Brother filters send:
