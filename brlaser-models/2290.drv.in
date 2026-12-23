@@ -636,6 +636,14 @@
     PCFileName "brb7530dn.ppd"
   }
 
+  {
+    ModelName "DCP-B7535DW series"
+    Attribute "NickName" "" "Brother DCP-B7535DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-B7535DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brb7535dw.ppd"
+  }
+
   // [models 2290 49a0b077]
 }
 
