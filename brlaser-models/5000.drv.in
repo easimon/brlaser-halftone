@@ -1523,6 +1523,13 @@
     PCFileName "br5580d.ppd"
   }
 
+  {
+    ModelName "HL-L5200DW series"
+    Attribute "NickName" "" "Brother HL-L5200DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L5200DW series"
+    PCFileName "brl5200dw.ppd"
+  }
+
   // [models 5000 d8dc3601]
 }
 
