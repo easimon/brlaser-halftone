@@ -62,6 +62,30 @@ const lest::test specification[] = {
     EXPECT(auto_pcl != std::string::npos);
     EXPECT(manual_pcl < auto_pcl);
   },
+
+  "Duplex binding is sent as the original driver does",
+  [] {
+    auto binding = [](bool duplex, bool tumble) {
+      tempfile f;
+      page_params p = { };
+      p.resolution = 600;
+      p.sourcetray = "AUTO";
+      p.sourcetray_pcl = "\033&l7H";
+      p.mediatype = "REGULAR";
+      p.papersize = "A4";
+      p.duplex = duplex;
+      p.tumble = tumble;
+      {
+        job j(f.file(), "name");
+        j.encode_page(p, 1, 8, [](std::vector<uint8_t> &) { return true; });
+      }
+      std::vector<uint8_t> d = f.data();
+      return std::string(d.begin(), d.end());
+    };
+    EXPECT(binding(false, false).find("\033E\033&l0S") != std::string::npos);
+    EXPECT(binding(true, false).find("\033E\033&l1S") != std::string::npos);
+    EXPECT(binding(true, true).find("\033E\033&l2S") != std::string::npos);
+  },
 };
 
 int main() {

@@ -85,9 +85,11 @@ void job::write_page_header() {
   fprintf(out_, "@PJL ENTER LANGUAGE = PCL\n");
 
   // Same order as the original driver: reset, duplex, tray, copies.
+  // PCL duplex binding: 0 off, 1 long edge, 2 short edge (tumble), as in the
+  // original driver.
   fputs("\033E", out_);
-  if (page_params_.duplex || page_params_.tumble) {
-    fputs("\033&l2S", out_);
+  if (page_params_.duplex) {
+    fputs(page_params_.tumble ? "\033&l2S" : "\033&l1S", out_);
   } else {
     fputs("\033&l0S", out_);
   }
