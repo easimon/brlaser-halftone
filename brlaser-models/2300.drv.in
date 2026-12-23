@@ -3,4 +3,108 @@
 // group of models with the same PPD content, then the models of the group.
 // Do not edit by hand; see analysis/model-expansion/INSTRUCTIONS.md.
 
+// Group 2098017f of rastertobrother2300
+{
+  HWMargins 12 12 12 12
+  *MediaSize A4
+  MediaSize Letter
+  MediaSize Legal
+  MediaSize Executive
+  MediaSize A5
+  MediaSize A5Rotated
+  MediaSize A6
+  MediaSize ISOB5
+  MediaSize B5
+  MediaSize B6
+  MediaSize EnvDL
+  MediaSize EnvC5
+  MediaSize Env10
+  MediaSize EnvMonarch
+  MediaSize 3x5
+  MediaSize FanFoldGermanLegal
+  MediaSize Postcard
+  MediaSize EnvYou4
+  MediaSize EnvChou3
+  MediaSize 210x270mm
+  MediaSize 195x270mm
+  MediaSize 184x260mm
+  MediaSize 197x273mm
+
+  *MediaType 0 "REGULAR/Plain Paper"
+  MediaType 1 "THIN/Thin Paper"
+  MediaType 2 "THICK/Thick Paper"
+  MediaType 3 "THICK2/Thicker Paper"
+  MediaType 4 "BOND/Bond Paper"
+  MediaType 5 "ENVELOPES/Envelopes"
+  MediaType 6 "ENVTHICK/Env. Thick"
+  MediaType 7 "ENVTHIN/Env. Thin"
+  MediaType 8 "RECYCLED/Recycled Paper"
+  MediaType 9 "LABEL/Label"
+  MediaType 10 "POSTCARD/Postcard"
+
+  *InputSlot 0 "Auto/Printer Auto-Select"
+  InputSlot 1 "Tray1/Tray1"
+  InputSlot 7 "Manual/Manual"
+
+  Option "Resolution/Print Quality" PickOne AnySetup 10
+    Choice "300dpi/300 dpi" "$BR300_2300/$BRLASER_JOB_STYLE 5/$BRLASER_FLAGS 1>>setpagedevice"
+    *Choice "600dpi/600 dpi" "$BR600_2300/$BRLASER_JOB_STYLE 5/$BRLASER_FLAGS 1>>setpagedevice"
+    Choice "1200x600dpi/HQ 1200" "$BRHQ_2300/$BRLASER_JOB_STYLE 5/$BRLASER_FLAGS 1>>setpagedevice"
+
+  Option "BRHalfTonePattern/Graphics Quality" PickOne AnySetup 22
+    *Choice "Brother/Graphics" "<</$BRLASER_HALFTONE_MODE 0>>setpagedevice"
+    Choice "Brother4/Text" "<</$BRLASER_HALFTONE_MODE 1>>setpagedevice"
+
+  Option "BRImproveOutput/Improvement Settings" PickOne AnySetup 30
+    *Choice "OFF/Off" "<</$BRLASER_IMPROVE_OUTPUT 0>>setpagedevice"
+    Choice "BRLessPaperCurl/Reduce Paper Curl" "<</$BRLASER_IMPROVE_OUTPUT 1>>setpagedevice"
+    Choice "BRFixIntensity/Improve Toner Fixing" "<</$BRLASER_IMPROVE_OUTPUT 2>>setpagedevice"
+
+  Option "TonerSaveMode/Toner Save Mode" Boolean AnySetup 10
+    *Choice False/Off "<</$BRLASER_ECONOMODE 0>>setpagedevice"
+    Choice True/On "<</$BRLASER_ECONOMODE 1>>setpagedevice"
+
+  Option "BRDensityAdjustment/Density Adjustment" PickOne AnySetup 40
+    *Choice "Default/Printer Default" "<</$BRLASER_TONER_DENSITY 0>>setpagedevice"
+    Choice "Minus6/-6 (lighter)" "<</$BRLASER_TONER_DENSITY 94>>setpagedevice"
+    Choice "Minus5/-5 (lighter)" "<</$BRLASER_TONER_DENSITY 95>>setpagedevice"
+    Choice "Minus4/-4 (lighter)" "<</$BRLASER_TONER_DENSITY 96>>setpagedevice"
+    Choice "Minus3/-3 (lighter)" "<</$BRLASER_TONER_DENSITY 97>>setpagedevice"
+    Choice "Minus2/-2 (lighter)" "<</$BRLASER_TONER_DENSITY 98>>setpagedevice"
+    Choice "Minus1/-1 (lighter)" "<</$BRLASER_TONER_DENSITY 99>>setpagedevice"
+    Choice "Zero/0" "<</$BRLASER_TONER_DENSITY 100>>setpagedevice"
+    Choice "Plus1/+1 (darker)" "<</$BRLASER_TONER_DENSITY 101>>setpagedevice"
+    Choice "Plus2/+2 (darker)" "<</$BRLASER_TONER_DENSITY 102>>setpagedevice"
+    Choice "Plus3/+3 (darker)" "<</$BRLASER_TONER_DENSITY 103>>setpagedevice"
+    Choice "Plus4/+4 (darker)" "<</$BRLASER_TONER_DENSITY 104>>setpagedevice"
+    Choice "Plus5/+5 (darker)" "<</$BRLASER_TONER_DENSITY 105>>setpagedevice"
+    Choice "Plus6/+6 (darker)" "<</$BRLASER_TONER_DENSITY 106>>setpagedevice"
+
+  UIConstraints "*PageSize 3x5 *InputSlot Tray1"
+  UIConstraints "*PageRegion 3x5 *InputSlot Tray1"
+  UIConstraints "*PageSize Env10 *InputSlot Tray1"
+  UIConstraints "*PageRegion Env10 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvC5 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvC5 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvChou3 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvChou3 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvDL *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvDL *InputSlot Tray1"
+  UIConstraints "*PageSize EnvMonarch *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvMonarch *InputSlot Tray1"
+  UIConstraints "*PageSize EnvYou4 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvYou4 *InputSlot Tray1"
+  UIConstraints "*PageSize ISOB5 *InputSlot Tray1"
+  UIConstraints "*PageRegion ISOB5 *InputSlot Tray1"
+  {
+    ModelName "MFC-7380"
+    Attribute "NickName" "" "Brother MFC-7380, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-7380"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7380.ppd"
+  }
+
+  // [models 2300 2098017f]
+}
+
 // [generated groups]
