@@ -203,6 +203,14 @@
     PCFileName "br8157dn.ppd"
   }
 
+  {
+    ModelName "MFC-8512DN"
+    Attribute "NickName" "" "Brother MFC-8512DN, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-8512DN"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br8512dn.ppd"
+  }
+
   // [models 5450 5d33666b]
 }
 
