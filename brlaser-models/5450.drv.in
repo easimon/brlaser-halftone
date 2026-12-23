@@ -195,6 +195,14 @@
     PCFileName "br8155dn.ppd"
   }
 
+  {
+    ModelName "DCP-8157DN"
+    Attribute "NickName" "" "Brother DCP-8157DN, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-8157DN"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br8157dn.ppd"
+  }
+
   // [models 5450 5d33666b]
 }
 
