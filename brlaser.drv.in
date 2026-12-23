@@ -420,6 +420,13 @@ MediaType 11 "TRANSPARENCY/Transparencies"
       PCFileName "br2250dn.ppd"
     }
 
+    {
+      ModelName "HL-2270DW series"
+      Attribute "NickName" "" "Brother HL-2270DW series, $USING"
+      Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-2270DW series"
+      PCFileName "br2270dw.ppd"
+    }
+
     // [models 2130 duplex] (run-batch.py inserts new duplex models above this line)
   }
 }
