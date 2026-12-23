@@ -1516,6 +1516,13 @@
     PCFileName "br5590dn.ppd"
   }
 
+  {
+    ModelName "HL-5580D"
+    Attribute "NickName" "" "Brother HL-5580D, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-5580D"
+    PCFileName "br5580d.ppd"
+  }
+
   // [models 5000 d8dc3601]
 }
 
