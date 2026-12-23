@@ -564,6 +564,14 @@
     PCFileName "brl2550dn.ppd"
   }
 
+  {
+    ModelName "DCP-L2551DN series"
+    Attribute "NickName" "" "Brother DCP-L2551DN series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-L2551DN series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2551dn.ppd"
+  }
+
   // [models 2290 49a0b077]
 }
 
