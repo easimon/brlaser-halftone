@@ -1495,6 +1495,13 @@
     PCFileName "brl5202dw.ppd"
   }
 
+  {
+    ModelName "HL-L5102DW"
+    Attribute "NickName" "" "Brother HL-L5102DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L5102DW"
+    PCFileName "brl5102dw.ppd"
+  }
+
   // [models 5000 d8dc3601]
 }
 
