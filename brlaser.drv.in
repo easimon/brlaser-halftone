@@ -328,6 +328,14 @@ MediaType 11 "TRANSPARENCY/Transparencies"
       PCFileName "br7860dw.ppd"
     }
 
+    {
+      ModelName "MFC-7470D"
+      Attribute "NickName" "" "Brother MFC-7470D, $USING"
+      Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-7470D"
+      Attribute "APICADriver" "" "True"
+      PCFileName "br7470d.ppd"
+    }
+
     // [models 2130 duplex] (run-batch.py inserts new duplex models above this line)
   }
 }
