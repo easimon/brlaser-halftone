@@ -254,6 +254,14 @@
     PCFileName "brb2050dn.ppd"
   }
 
+  {
+    ModelName "HL-B2080DW series"
+    Attribute "NickName" "" "Brother HL-B2080DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-B2080DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brb2080dw.ppd"
+  }
+
   // [models 2290 25168808]
 }
 

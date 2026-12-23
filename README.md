@@ -74,6 +74,7 @@ models:
 | HL-L2350DW series | Same PPD as the HL-2590DN apart from names; identical output; no jobs of its own; without Sleep Time |
 | HL-L2357DW | Same PPD as the HL-2590DN apart from names; identical output; no jobs of its own; without Sleep Time |
 | HL-B2050DN series | Same PPD as the HL-2590DN apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-B2080DW series | Same PPD as the HL-2590DN apart from names; identical output; no jobs of its own; without Sleep Time |
 
 "Same PPD apart from names" means the original PPDs differ only in names,
 IDs and, for the family 12 models, in the printer icon, dialog extension and the

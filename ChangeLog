@@ -1,5 +1,6 @@
 brlaser-screen (development)
     Code Changes:
+        Add the HL-B2080DW series (rastertobrother2290; same PPD as the HL-2590DN; without Sleep Time)
         Add the HL-B2050DN series (rastertobrother2290; same PPD as the HL-2590DN; without Sleep Time)
         Add the HL-L2357DW (rastertobrother2290; same PPD as the HL-2590DN; without Sleep Time)
         Add the HL-L2350DW series (rastertobrother2290; same PPD as the HL-2590DN; without Sleep Time)
