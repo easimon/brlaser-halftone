@@ -1,5 +1,6 @@
 brlaser-screen (development)
     Code Changes:
+        Add the HL-L6202DW (rastertobrother5000; same PPD as the HL-5595DN; without Sleep Time)
         Add the HL-L6250DN series (rastertobrother5000; same PPD as the HL-5595DN; without Sleep Time)
         Add the HL-L6200DW series (rastertobrother5000; same PPD as the HL-5595DN; without Sleep Time)
         Add the HL-5595DNH (rastertobrother5000; same PPD as the HL-5595DN; without Sleep Time)

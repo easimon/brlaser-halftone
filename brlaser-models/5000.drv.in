@@ -568,6 +568,13 @@
     PCFileName "brl6250dn.ppd"
   }
 
+  {
+    ModelName "HL-L6202DW"
+    Attribute "NickName" "" "Brother HL-L6202DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L6202DW"
+    PCFileName "brl6202dw.ppd"
+  }
+
   // [models 5000 91ae2266]
 }
 

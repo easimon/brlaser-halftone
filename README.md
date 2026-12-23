@@ -159,6 +159,7 @@ models:
 | HL-5595DNH | Same PPD as the HL-5595DN apart from names; identical output; no jobs of its own; without Sleep Time |
 | HL-L6200DW series | Same PPD as the HL-5595DN apart from names; identical output; no jobs of its own; without Sleep Time |
 | HL-L6250DN series | Same PPD as the HL-5595DN apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-L6202DW | Same PPD as the HL-5595DN apart from names; identical output; no jobs of its own; without Sleep Time |
 
 "Same PPD apart from names" means the original PPDs differ only in names,
 IDs and, for the family 12 models, in the printer icon, dialog extension and the
