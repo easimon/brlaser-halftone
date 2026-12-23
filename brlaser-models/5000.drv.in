@@ -874,6 +874,14 @@
     PCFileName "brl5700dn.ppd"
   }
 
+  {
+    ModelName "MFC-8535DN"
+    Attribute "NickName" "" "Brother MFC-8535DN, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-8535DN"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br8535dn.ppd"
+  }
+
   // [models 5000 99ce273c]
 }
 
