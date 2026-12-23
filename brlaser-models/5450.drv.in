@@ -219,6 +219,14 @@
     PCFileName "br8515dn.ppd"
   }
 
+  {
+    ModelName "MFC-8520DN"
+    Attribute "NickName" "" "Brother MFC-8520DN, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-8520DN"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br8520dn.ppd"
+  }
+
   // [models 5450 5d33666b]
 }
 
