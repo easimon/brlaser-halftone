@@ -310,6 +310,14 @@
     PCFileName "brmfcl2700dnseries.ppd"
   }
 
+  {
+    ModelName "MFC-L2700DW series"
+    Attribute "NickName" "" "Brother MFC-L2700DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L2700DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2700dw.ppd"
+  }
+
   // [models 2300 4f0504bf]
 }
 
