@@ -1,5 +1,6 @@
 brlaser-screen (development)
     Code Changes:
+        Add the MFC-L2685DW (rastertobrother2300; same PPD as the FAX-L2700DN series; without Send Fax)
         Add the MFC-7889DW (rastertobrother2300; same PPD as the FAX-L2700DN series; without Send Fax)
         Add the MFC-7480D (rastertobrother2300; same PPD as the FAX-L2700DN series; without Send Fax)
         Add the FAX-L2700DN series (rastertobrother2300; compared against the original filter; without Send Fax)

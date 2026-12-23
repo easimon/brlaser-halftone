@@ -286,6 +286,14 @@
     PCFileName "br7889dw.ppd"
   }
 
+  {
+    ModelName "MFC-L2685DW"
+    Attribute "NickName" "" "Brother MFC-L2685DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L2685DW"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2685dw.ppd"
+  }
+
   // [models 2300 4f0504bf]
 }
 
