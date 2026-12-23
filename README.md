@@ -76,6 +76,7 @@ models:
 | HL-B2050DN series | Same PPD as the HL-2590DN apart from names; identical output; no jobs of its own; without Sleep Time |
 | HL-B2080DW series | Same PPD as the HL-2590DN apart from names; identical output; no jobs of its own; without Sleep Time |
 | HL-B2000D series | Same PPD as the HL-2590DN apart from names; identical output; no jobs of its own; without Sleep Time |
+| MFC-7490D | Same PPD as the FAX-L2710DN apart from names; identical output; no jobs of its own; without Send Fax |
 
 "Same PPD apart from names" means the original PPDs differ only in names,
 IDs and, for the family 12 models, in the printer icon, dialog extension and the

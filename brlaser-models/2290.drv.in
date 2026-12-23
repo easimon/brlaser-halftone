@@ -428,6 +428,14 @@
     PCFileName "brl2710dn.ppd"
   }
 
+  {
+    ModelName "MFC-7490D"
+    Attribute "NickName" "" "Brother MFC-7490D, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-7490D"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7490d.ppd"
+  }
+
   // [models 2290 49a0b077]
 }
 
