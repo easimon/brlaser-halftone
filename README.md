@@ -126,12 +126,20 @@ implemented. The labels come from CUPS and differ slightly from the original's.
 
 ## Not supported
 
-Original driver features that brlaser-screen does not offer (yet): the custom
-page size, **Send Fax** (the `BROutput` option of fax and MFC models, which
-requests a 200 dpi 1-bit raster for sending a fax; unsupported for now, not
-ruled out), Skip Blank Page (removed on purpose) and, until it is added, the
-HL models' Sleep Time. A model whose original PPD has such an option is listed
-above without it.
+Original driver features that brlaser-screen does not offer (yet):
+
+### All models
+
+- Skipping blank pages
+- Custom page sizes
+
+### Model specific options
+
+- **Send Fax** (the `BROutput` option of fax and MFC models, which
+  requests a 200 dpi 1-bit raster for sending a fax; unsupported for now)
+- the HL-* and MFC-P2500 models' Sleep Time (`BRSleepTime`) option
+
+A model whose original PPD has such an option is listed above without it.
 
 ## Two-sided printing
 
