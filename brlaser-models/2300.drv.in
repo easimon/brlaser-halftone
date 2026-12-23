@@ -719,6 +719,13 @@
     PCFileName "br2569dw.ppd"
   }
 
+  {
+    ModelName "HL-L2360D series"
+    Attribute "NickName" "" "Brother HL-L2360D series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L2360D series"
+    PCFileName "brl2360d.ppd"
+  }
+
   // [models 2300 fa3ee866]
 }
 
