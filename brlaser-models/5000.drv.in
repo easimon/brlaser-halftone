@@ -294,6 +294,13 @@
     PCFileName "brl6400dw.ppd"
   }
 
+  {
+    ModelName "HL-L6402DW"
+    Attribute "NickName" "" "Brother HL-L6402DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L6402DW"
+    PCFileName "brl6402dw.ppd"
+  }
+
   // [models 5000 9123c0d2]
 }
 
