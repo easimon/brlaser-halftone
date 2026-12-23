@@ -288,6 +288,13 @@
     PCFileName "br5470dw.ppd"
   }
 
+  {
+    ModelName "HL-6180DW series"
+    Attribute "NickName" "" "Brother HL-6180DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-6180DW series"
+    PCFileName "br6180dw.ppd"
+  }
+
   // [models 5450 5d33666b]
 }
 

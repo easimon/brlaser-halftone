@@ -217,6 +217,7 @@ models:
 | HL-5440D series | Same PPD as the MFC-8510DN apart from names; identical output; no jobs of its own; without Sleep Time |
 | HL-5450DN series | Same PPD as the MFC-8510DN apart from names; identical output; no jobs of its own; without Sleep Time |
 | HL-5470DW series | Same PPD as the MFC-8510DN apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-6180DW series | Same PPD as the MFC-8510DN apart from names; identical output; no jobs of its own; without Sleep Time |
 
 "Same PPD apart from names" means the original PPDs differ only in names,
 IDs and, for the family 12 models, in the printer icon, dialog extension and the
