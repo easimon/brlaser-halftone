@@ -251,6 +251,14 @@
     PCFileName "br8112dn.ppd"
   }
 
+  {
+    ModelName "MFC-8950DW"
+    Attribute "NickName" "" "Brother MFC-8950DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-8950DW"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br8950dw.ppd"
+  }
+
   // [models 5450 5d33666b]
 }
 

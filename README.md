@@ -212,6 +212,7 @@ models:
 | DCP-8110D | Same PPD as the MFC-8510DN apart from names; identical output; no jobs of its own |
 | DCP-8110DN | Same PPD as the MFC-8510DN apart from names; identical output; no jobs of its own |
 | DCP-8112DN | Same PPD as the MFC-8510DN apart from names; identical output; no jobs of its own |
+| MFC-8950DW | Same PPD as the MFC-8510DN apart from names; identical output; no jobs of its own; without Send Fax |
 
 "Same PPD apart from names" means the original PPDs differ only in names,
 IDs and, for the family 12 models, in the printer icon, dialog extension and the
