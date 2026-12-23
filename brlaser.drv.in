@@ -87,7 +87,7 @@ MediaType 11 "TRANSPARENCY/Transparencies"
 //   7         MANUAL  ESC&l2H
 // The effect of "Auto" might be model specific. And it is different from the useless
 // "Auto" option added by MacOS, which just picks the default option, marked with a *.
-// 
+//
 // *InputSlot 0 "Auto/Printer Auto-Select"
 // InputSlot 1 "Tray1/Tray 1"
 // InputSlot 2 "Tray2/Tray 2"
@@ -132,6 +132,7 @@ MediaType 11 "TRANSPARENCY/Transparencies"
   ModelName "DCP-7055W"
   Attribute "NickName" "" "Brother DCP-7055W, $USING"
   Attribute "1284DeviceID" "" "MFG:Brother;CMD:PJL,HBP;MDL:DCP-7055W;CLS:PRINTER;CID:Brother Laser Type1;"
+  Attribute "APICADriver" "" "True"
 
   // Input trays are model specific. The number is the MediaPosition value and
   // selects the PJL SOURCETRAY name and the PCL tray command in src/main.cc

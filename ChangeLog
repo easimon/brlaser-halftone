@@ -14,6 +14,7 @@ brlaser-screen (development)
         Send PAPERFEEDSPEED = FULL at every resolution and use the original driver's PJL/PCL command order (ORIENTATION before PAPER; reset, duplex, tray, copies)
         Remove the Toner Density option from the DCP-7055W PPD (the original has none); keep it, the trays and extra page sizes as a commented reference in brlaser.drv.in
         Rename the Save toner option keyword to TonerSaveMode, as in the original PPD (and the reference density option to BRLaserDensityAdjust); re-add existing queues
+        Add *APICADriver: True to the DCP-7055W PPD, as in the original PPD, so macOS links the queue to the scanner
         Order tray positions Auto, Tray 1-5, MP tray, Manual (Manual is now MediaPosition 7; re-add existing queues)
         Define input trays per model (DCP-7055W: Printer Auto-Select, Tray 1 and Manual)
 
