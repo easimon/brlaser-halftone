@@ -652,6 +652,14 @@
     PCFileName "br7890dn.ppd"
   }
 
+  {
+    ModelName "HL-L2395DW series"
+    Attribute "NickName" "" "Brother HL-L2395DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L2395DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2395dw.ppd"
+  }
+
   // [models 2290 49a0b077]
 }
 
