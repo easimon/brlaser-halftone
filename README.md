@@ -144,6 +144,7 @@ models:
 | HL-2260 | Original and brlaser-screen jobs compared, all pages pixel-identical (46 jobs); without Sleep Time |
 | HL-L2305 series | Same PPD as the HL-2260 apart from names; identical output; no jobs of its own; without Sleep Time |
 | HL-L2300 series | Same PPD as the HL-2260 apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-2560DN | Original and brlaser-screen jobs compared, all pages pixel-identical (56 jobs); without Sleep Time |
 
 "Same PPD apart from names" means the original PPDs differ only in names,
 IDs and, for the family 12 models, in the printer icon, dialog extension and the
