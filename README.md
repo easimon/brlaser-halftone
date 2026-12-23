@@ -116,6 +116,7 @@ models:
 | MFC-L2770DW series | Same PPD as the MFC-7895DW apart from names; identical output; no jobs of its own; without Send Fax |
 | DCP-7195DW | Same PPD as the MFC-7895DW apart from names; identical output; no jobs of its own |
 | MFC-7380 | Original and brlaser-screen jobs compared, all pages pixel-identical (46 jobs); without Send Fax |
+| MFC-L2680W | Same PPD as the MFC-7380 apart from names; identical output; no jobs of its own; without Send Fax |
 
 "Same PPD apart from names" means the original PPDs differ only in names,
 IDs and, for the family 12 models, in the printer icon, dialog extension and the

@@ -104,6 +104,14 @@
     PCFileName "br7380.ppd"
   }
 
+  {
+    ModelName "MFC-L2680W"
+    Attribute "NickName" "" "Brother MFC-L2680W, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L2680W"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2680w.ppd"
+  }
+
   // [models 2300 2098017f]
 }
 
