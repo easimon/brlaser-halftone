@@ -181,6 +181,7 @@ models:
 | DCP-L5500D series | Same PPD as the MFC-8530DN apart from names; identical output; no jobs of its own |
 | DCP-L5600DN series | Same PPD as the MFC-8530DN apart from names; identical output; no jobs of its own |
 | DCP-L5650DN series | Same PPD as the MFC-8530DN apart from names; identical output; no jobs of its own |
+| DCP-L5602DN | Same PPD as the MFC-8530DN apart from names; identical output; no jobs of its own |
 
 "Same PPD apart from names" means the original PPDs differ only in names,
 IDs and, for the family 12 models, in the printer icon, dialog extension and the
