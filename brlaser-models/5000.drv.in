@@ -818,6 +818,14 @@
     PCFileName "brl5850dw.ppd"
   }
 
+  {
+    ModelName "MFC-L5755DW series"
+    Attribute "NickName" "" "Brother MFC-L5755DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L5755DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl5755dw.ppd"
+  }
+
   // [models 5000 99ce273c]
 }
 
