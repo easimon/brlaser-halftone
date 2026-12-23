@@ -350,6 +350,14 @@
     PCFileName "brl2520d.ppd"
   }
 
+  {
+    ModelName "DCP-7180DN"
+    Attribute "NickName" "" "Brother DCP-7180DN, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-7180DN"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7180dn.ppd"
+  }
+
   // [models 2300 4f0504bf]
 }
 
