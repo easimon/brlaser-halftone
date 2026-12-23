@@ -206,6 +206,14 @@
     PCFileName "brl2310d.ppd"
   }
 
+  {
+    ModelName "HL-L2330D series"
+    Attribute "NickName" "" "Brother HL-L2330D series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L2330D series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2330d.ppd"
+  }
+
   // [models 2290 25168808]
 }
 
