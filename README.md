@@ -9,6 +9,7 @@ currently generates PPDs for these models:
 | DCP-7055W | Original and brlaser-screen jobs compared, all pages pixel-identical (24 jobs) |
 | DCP-7070DW | Same, 8 jobs (A4, Letter, Legal, all duplex modes, 300 dpi, HQ1200) |
 | HL-2280DW | Same PPD as the DCP-7070DW apart from names; no jobs of its own |
+| DCP-7057 | Original and brlaser-screen jobs compared, all pages pixel-identical (20 jobs) |
 
 The evidence is a comparison of the print data the original Brother driver and
 brlaser-screen produce for the same input. **None of these printers has been

@@ -167,6 +167,14 @@ MediaType 11 "TRANSPARENCY/Transparencies"
     PCFileName "br7055w.ppd"
   }
 
+  {
+    ModelName "DCP-7057"
+    Attribute "NickName" "" "Brother DCP-7057, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-7057"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7057.ppd"
+  }
+
   // [models 2130 simplex] (run-batch.py inserts new simplex models above this line)
 
   // Duplex models. The original PPD allows duplex only on A4, Letter, Legal
