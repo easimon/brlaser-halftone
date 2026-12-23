@@ -187,6 +187,7 @@ models:
 | MFC-L6902DW | Original and brlaser-screen jobs compared, all pages pixel-identical (69 jobs); without Send Fax |
 | MFC-L6800DW series | Same PPD as the MFC-L6902DW apart from names; identical output; no jobs of its own; without Send Fax |
 | MFC-L6900DW series | Same PPD as the MFC-L6902DW apart from names; identical output; no jobs of its own; without Send Fax |
+| DCP-L6600DW series | Same PPD as the MFC-L6902DW apart from names; identical output; no jobs of its own |
 
 "Same PPD apart from names" means the original PPDs differ only in names,
 IDs and, for the family 12 models, in the printer icon, dialog extension and the

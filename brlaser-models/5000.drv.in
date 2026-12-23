@@ -1268,6 +1268,14 @@
     PCFileName "brl6900dw.ppd"
   }
 
+  {
+    ModelName "DCP-L6600DW series"
+    Attribute "NickName" "" "Brother DCP-L6600DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-L6600DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl6600dw.ppd"
+  }
+
   // [models 5000 b0900be4]
 }
 
