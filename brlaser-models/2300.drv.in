@@ -754,6 +754,13 @@
     PCFileName "brl2340d.ppd"
   }
 
+  {
+    ModelName "HL-2260D"
+    Attribute "NickName" "" "Brother HL-2260D, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-2260D"
+    PCFileName "br2260d.ppd"
+  }
+
   // [models 2300 fa3ee866]
 }
 
