@@ -956,6 +956,14 @@
     PCFileName "br7390.ppd"
   }
 
+  {
+    ModelName "DCP-7090"
+    Attribute "NickName" "" "Brother DCP-7090, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-7090"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7090.ppd"
+  }
+
   // [models 2290 9cf11f0f]
 }
 
