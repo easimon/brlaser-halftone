@@ -441,6 +441,15 @@ MediaType 11 "TRANSPARENCY/Transparencies"
       PCFileName "br2270dw.ppd"
     }
 
+    {
+      ModelName "HL-2240D series"
+      Attribute "NickName" "" "Brother HL-2240D series, $USING"
+      Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-2240D series"
+      PCFileName "br2240d.ppd"
+      UIConstraints "*Resolution 1200x600dpi *Duplex DuplexTumble"
+      UIConstraints "*Resolution 1200x600dpi *Duplex DuplexNoTumble"
+    }
+
     // [models 2130 duplex] (run-batch.py inserts new duplex models above this line)
   }
 }
