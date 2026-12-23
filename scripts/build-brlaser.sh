@@ -33,7 +33,9 @@ cmake -S "$ROOT" -B "$W/build" \
   -DCUPS_CONFIG=/usr/bin/cups-config \
   -DBRLASER_LUT_DIR="$DRIVER/lut"
 cmake --build "$W/build" --parallel "$(sysctl -n hw.ncpu 2>/dev/null || echo 2)"
-/usr/bin/ppdc -d "$W/all" "$W/build/brlaser.drv"
+# ppdc exits 0 even if an include file is missing, but then prints to stderr.
+/usr/bin/ppdc -d "$W/all" "$W/build/brlaser.drv" 2>"$W/ppdc.err" || { cat "$W/ppdc.err" >&2; exit 1; }
+[ ! -s "$W/ppdc.err" ] || { cat "$W/ppdc.err" >&2; echo "build-brlaser: ppdc reported problems" >&2; exit 1; }
 
 # Empty directory for the original LUTs, which users supply themselves.
 mkdir -p "$OUT/libexec" "$OUT/share" "$OUT/lut" "$PPD_DIR" "$BUILD_PPD_DIR"
@@ -52,7 +54,7 @@ done
 # Ship the exact corresponding source and license with the binary.
 cp "$ROOT/COPYING" "$OUT/share/COPYING"
 tar -czf "$OUT/share/brlaser-screen-source.tar.gz" -C "$ROOT" \
-  CMakeLists.txt config.h.in brlaser.drv.in COPYING README.md ChangeLog \
+  CMakeLists.txt config.h.in brlaser.drv.in brlaser-models COPYING README.md ChangeLog \
   modelfamilies.md installer scripts src test tools
 
 echo "done -> $OUT (brlaser-screen)"

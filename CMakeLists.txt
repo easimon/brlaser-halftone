@@ -108,6 +108,15 @@ configure_file(
   "${PROJECT_SOURCE_DIR}/brlaser.drv.in"
   "${PROJECT_BINARY_DIR}/brlaser.drv")
 
+# Models of the 2290, 2300, 5000 and 5450 filters live in their own include
+# files, which brlaser.drv includes (see brlaser-models/).
+set(BRLASER_MODEL_FILTERS 2290 2300 5000 5450)
+foreach(filter ${BRLASER_MODEL_FILTERS})
+  configure_file(
+    "${PROJECT_SOURCE_DIR}/brlaser-models/${filter}.drv.in"
+    "${PROJECT_BINARY_DIR}/brlaser-models/${filter}.drv")
+endforeach()
+
 configure_file(
   "${PROJECT_SOURCE_DIR}/config.h.in"
   "${PROJECT_BINARY_DIR}/config.h")
@@ -185,3 +194,8 @@ install(
 install(
   FILES "${PROJECT_BINARY_DIR}/brlaser.drv"
   DESTINATION "${CUPS_DATA_DIR}/drv")
+foreach(filter ${BRLASER_MODEL_FILTERS})
+  install(
+    FILES "${PROJECT_BINARY_DIR}/brlaser-models/${filter}.drv"
+    DESTINATION "${CUPS_DATA_DIR}/drv/brlaser-models")
+endforeach()

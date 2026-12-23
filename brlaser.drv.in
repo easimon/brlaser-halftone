@@ -752,3 +752,10 @@ Filter application/vnd.cups-raster 33 rastertobrlaser
     }
   }
 }
+
+// Models of the rastertobrother2290, 2300, 5000 and 5450 filters, generated
+// into their own files. The files see the macros above.
+#include "brlaser-models/2290.drv"
+#include "brlaser-models/2300.drv"
+#include "brlaser-models/5000.drv"
+#include "brlaser-models/5450.drv"

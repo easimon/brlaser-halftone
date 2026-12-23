@@ -56,7 +56,9 @@ created_luts=1
 cp "$LUTDIR/0600-G09.bin" "$LUTDIR/HQ1200-G09.bin"
 cp "$LUTDIR/0600-T09.bin" "$LUTDIR/HQ1200-T09.bin"
 
-"$PPDC" -d "$T/ppds" "$DRV"
+# ppdc exits 0 even if an included file is missing, but then prints to stderr.
+"$PPDC" -d "$T/ppds" "$DRV" 2> "$T/ppdc.err"
+[ ! -s "$T/ppdc.err" ] || { cat "$T/ppdc.err" >&2; exit 1; }
 set -- "$T"/ppds/*.ppd
 if [ ! -f "$1" ]; then
   echo "No PPDs generated" >&2
