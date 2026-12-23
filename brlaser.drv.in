@@ -708,6 +708,14 @@ Filter application/vnd.cups-raster 33 rastertobrlaser
         PCFileName "br1610nw.ppd"
       }
 
+      {
+        ModelName "DCP-1618W"
+        Attribute "NickName" "" "Brother DCP-1618W, $USING"
+        Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-1618W"
+        Attribute "APICADriver" "" "True"
+        PCFileName "br1618w.ppd"
+      }
+
       // [models 1210 hq] 
     }
   }
