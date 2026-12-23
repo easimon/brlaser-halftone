@@ -170,7 +170,8 @@ order=$(grep -a -o '@PJL SET [A-Z]*' "$T/graphics.prn" |
   tr '\n' ',')
 [ "$order" = '@PJL SET ORIENTATION,@PJL SET PAPER,@PJL SET PAGEPROTECT,' ]
 grep -aqF "$(printf '\033E\033&l0S\033&l7H\033&l1X')" "$T/graphics.prn"
-grep -aq '@PJL SET DENSITY=0' "$T/graphics.prn"
+# The DCP-7055W has no density option: no density lines, as in the original.
+! grep -aq '@PJL SET DENSITY' "$T/graphics.prn"
 grep -aq '@PJL SET LESSPAPERCURL=OFF' "$T/graphics.prn"
 grep -aq '@PJL SET FIXINTENSITYUP=OFF' "$T/graphics.prn"
 grep -aq '@PJL SET TRANSFERLEVELUP=OFF' "$T/graphics.prn"

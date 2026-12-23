@@ -35,6 +35,15 @@ struct page_params {
   bool fix_intensity_up;
   bool transfer_level_up;
   int density_adjust;
+  // True when the PPD offers a density option and a value is chosen; the
+  // original filters send the density lines only then.
+  bool density_set;
+  // Job style, see write_page_header: 0 is the style of the
+  // rastertobrother2130 family, 1-3 those of rastertobrother1110/1210, 1110P
+  // and 1200P.
+  int style;
+  // PCL paper size code (ESC&l<n>A) sent by some styles, 0 for none.
+  int paper_pcl;
   std::string sourcetray;
   std::string sourcetray_pcl;
   std::string mediatype;
@@ -51,6 +60,9 @@ struct page_params {
       && fix_intensity_up == o.fix_intensity_up
       && transfer_level_up == o.transfer_level_up
       && density_adjust == o.density_adjust
+      && density_set == o.density_set
+      && style == o.style
+      && paper_pcl == o.paper_pcl
       && sourcetray == o.sourcetray
       && sourcetray_pcl == o.sourcetray_pcl
       && mediatype == o.mediatype

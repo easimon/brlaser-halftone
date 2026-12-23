@@ -63,6 +63,86 @@ const lest::test specification[] = {
     EXPECT(manual_pcl < auto_pcl);
   },
 
+  "Job styles write the header of the corresponding original filter",
+  [] {
+    auto header = [](int style, int resolution, int paper_pcl, bool papersize) {
+      tempfile f;
+      page_params p = { };
+      p.resolution = resolution;
+      p.style = style;
+      p.paper_pcl = paper_pcl;
+      p.sourcetray = "AUTO";
+      p.sourcetray_pcl = "\033&l7H";
+      p.mediatype = "REGULAR";
+      p.papersize = papersize ? "A4" : "";
+      p.num_copies = 1;
+      {
+        job j(f.file(), "name");
+        j.encode_page(p, 1, 8, [](std::vector<uint8_t> &) { return true; });
+      }
+      std::vector<uint8_t> d = f.data();
+      return std::string(d.begin(), d.end());
+    };
+    auto has = [](const std::string &s, const char *text) {
+      return s.find(text) != std::string::npos;
+    };
+    // Style 0: as before.
+    std::string s0 = header(0, 600, 0, true);
+    EXPECT(has(s0, "@PJL SET RESOLUTION = 600\n@PJL SET PAPERFEEDSPEED = FULL\n"));
+    EXPECT(has(s0, "@PJL SET SOURCETRAY = AUTO\n"));
+    EXPECT(has(s0, "\033&l1X\033&u600D"));
+    EXPECT(!has(s0, "AUTOSLEEP"));
+    EXPECT(!has(s0, "DENSITY"));
+    // Style 1 (1110, 1210): PAPERFEEDSPEED only at 1200 dpi, constant transfer
+    // level and sleep lines, no resolution command in PCL, optional paper code.
+    std::string s1 = header(1, 600, 0, true);
+    EXPECT(has(s1, "@PJL SET RESOLUTION = 600\n@PJL SET ECONOMODE = OFF\n"));
+    EXPECT(!has(s1, "PAPERFEEDSPEED"));
+    EXPECT(!has(s1, "SOURCETRAY"));
+    EXPECT(has(s1, "@PJL SET TRANSFERLEVELUP=ON\n@PJL TRANSFERLEVEL=0\n@PJL SET MEDIATYPE = REGULAR\n"
+                   "@PJL DEFAULT AUTOSLEEP = ON\n@PJL DEFAULT TIMEOUTSLEEP = 1\n"
+                   "@PJL SET AUTOSLEEP = ON\n@PJL SET TIMEOUTSLEEP = 1\n"
+                   "@PJL SET ORIENTATION = PORTRAIT\n@PJL SET PAPER = A4\n"));
+    EXPECT(has(s1, "\033E\033&l0S\033&l7H\033&l1X"));
+    EXPECT(!has(s1, "&u"));
+    EXPECT(header(1, 1200, 0, true).find("@PJL SET PAPERFEEDSPEED = FULL\n") != std::string::npos);
+    EXPECT(has(header(1, 600, 1043, true), "\033&l0S\033&l1043A\033&l7H"));
+    // Style 2 (1110P): no PJL resolution; ESC&u and ESC*t after the duplex command.
+    std::string s2 = header(2, 600, 0, true);
+    EXPECT(!has(s2, "SET RESOLUTION"));
+    EXPECT(has(s2, "@PJL SET PAPER = A4\n"));
+    EXPECT(has(s2, "\033&l0S\033&u600D\033*t600R\033&l7H\033&l1X"));
+    // Style 3 (1200P): no PJL paper; the paper code goes into PCL.
+    std::string s3 = header(3, 1200, 26, false);
+    EXPECT(!has(s3, "SET PAPER"));
+    EXPECT(has(s3, "@PJL SET ORIENTATION = PORTRAIT\n@PJL SET PAGEPROTECT = AUTO\n"));
+    EXPECT(has(s3, "\033&l0S\033&l26A\033&u1200D\033*t1200R\033&l7H\033&l1X"));
+  },
+
+  "Density lines are sent only when a density is set",
+  [] {
+    auto out = [](bool set, int value) {
+      tempfile f;
+      page_params p = { };
+      p.resolution = 600;
+      p.sourcetray = "AUTO";
+      p.sourcetray_pcl = "\033&l7H";
+      p.mediatype = "REGULAR";
+      p.papersize = "A4";
+      p.density_set = set;
+      p.density_adjust = value;
+      {
+        job j(f.file(), "name");
+        j.encode_page(p, 1, 8, [](std::vector<uint8_t> &) { return true; });
+      }
+      std::vector<uint8_t> d = f.data();
+      return std::string(d.begin(), d.end());
+    };
+    EXPECT(out(false, 0).find("DENSITY") == std::string::npos);
+    EXPECT(out(true, 0).find("@PJL SET DENSITY = 0\n@PJL SET DEVBIASADJUST = 0\n") != std::string::npos);
+    EXPECT(out(true, -6).find("@PJL SET DENSITY = -6\n@PJL SET DEVBIASADJUST = -6\n") != std::string::npos);
+  },
+
   "Duplex binding is sent as the original driver does",
   [] {
     auto binding = [](bool duplex, bool tumble) {

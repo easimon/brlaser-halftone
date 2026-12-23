@@ -124,29 +124,39 @@ page_params build_page_params(const cups_page_header2_t &header) {
     { "MP", "\033&l4h1001H" },
     { "MANUAL", "\033&l2H" }
   }};
-  // PPD PageSize keyword to the PJL PAPER name the original filter sends
-  // (captured from rastertobrother2130 for every size of its PPDs).
-  static const std::map<std::string, std::string> sizes = {
-    { "A4", "A4" },
-    { "Letter", "LETTER" },
-    { "Legal", "LEGAL" },
-    { "Executive", "EXECUTIVE" },
-    { "A5", "A5" },
-    { "A5Rotated", "A5L" },
-    { "A6", "A6" },
-    { "ISOB5", "B5" },
-    { "ISOB6", "B6" },
-    { "Env10", "COM10" },
-    { "EnvDL", "DL" },
-    { "EnvC5", "C5" },
-    { "EnvMonarch", "MONARCH" },
-    { "3x5", "P3X5" },
-    { "FanFoldGermanLegal", "FOLIO" },
-    { "EnvPRC5Rotated", "DLL" },
-    { "B5", "JISB5" },
-    { "Postcard", "POSTCARD" },
-    { "EnvYou4", "ENVYOU4" },
-    { "EnvChou3", "ENVCHOU3" }
+  // PPD PageSize keyword to the PJL PAPER name the original filters send, and
+  // the PCL paper size code of job styles 1 and 3 (captured for every size of
+  // the rastertobrother2130, 1110, 1110P, 1200P and 1210 PPDs; 0 = none).
+  struct size_info {
+    const char *pjl;
+    int pcl_style1;
+    int pcl_style3;
+  };
+  static const std::map<std::string, size_info> sizes = {
+    { "A4", { "A4", 0, 26 } },
+    { "Letter", { "LETTER", 0, 2 } },
+    { "Legal", { "LEGAL", 0, 3 } },
+    { "Executive", { "EXECUTIVE", 0, 1 } },
+    { "A5", { "A5", 0, 1025 } },
+    { "A5Rotated", { "A5L", 0, 1042 } },
+    { "A6", { "A6", 0, 0 } },
+    { "ISOB5", { "B5", 0, 100 } },
+    { "ISOB6", { "B6", 0, 0 } },
+    { "Env10", { "COM10", 0, 0 } },
+    { "EnvDL", { "DL", 0, 0 } },
+    { "EnvC5", { "C5", 0, 0 } },
+    { "EnvMonarch", { "MONARCH", 0, 0 } },
+    { "3x5", { "P3X5", 0, 0 } },
+    { "FanFoldGermanLegal", { "FOLIO", 0, 1038 } },
+    { "EnvPRC5Rotated", { "DLL", 0, 0 } },
+    { "B5", { "JISB5", 0, 45 } },
+    { "Postcard", { "POSTCARD", 0, 0 } },
+    { "EnvYou4", { "ENVYOU4", 0, 0 } },
+    { "EnvChou3", { "ENVCHOU3", 0, 0 } },
+    { "210x270mm", { "270MM", 1043, 1043 } },
+    { "195x270mm", { "SIXTEENK195X270", 0, 34 } },
+    { "184x260mm", { "SIXTEENK184X260", 0, 89 } },
+    { "197x273mm", { "ROC16K", 0, 17 } }
   };
 
   page_params p = { };
@@ -157,9 +167,11 @@ page_params build_page_params(const cups_page_header2_t &header) {
   }
   p.page_speed = header.cupsInteger[12];
   p.economode = header.cupsInteger[10];
-  // 100 is "no adjustment"; an unset value (no density option in the PPD)
-  // is treated the same.
-  p.density_adjust = header.cupsInteger[11] ? int(header.cupsInteger[11]) - 100 : 0;
+  // 100 is "no adjustment"; an unset value means the PPD has no density
+  // option or "Default" is chosen, and no density lines are sent.
+  p.density_set = header.cupsInteger[11] != 0;
+  p.density_adjust = p.density_set ? int(header.cupsInteger[11]) - 100 : 0;
+  p.style = header.cupsInteger[9] <= 3 ? int(header.cupsInteger[9]) : 0;
   p.less_paper_curl = (header.cupsInteger[14] == 1);
   p.fix_intensity_up = (header.cupsInteger[14] == 2);
   p.transfer_level_up = header.cupsInteger[15] != 0;
@@ -174,7 +186,9 @@ page_params build_page_params(const cups_page_header2_t &header) {
 
   auto size_it = sizes.find(header.cupsPageSizeName);
   if (size_it != sizes.end()) {
-    p.papersize = size_it->second;
+    p.papersize = size_it->second.pjl;
+    p.paper_pcl = p.style == 3 ? size_it->second.pcl_style3
+                : p.style == 1 ? size_it->second.pcl_style1 : 0;
   } else {
     fprintf(stderr, "WARNING: " PACKAGE ": Unknown page size \"%s\"; "
                     "sending PAPER = A4.\n", header.cupsPageSizeName);
@@ -307,6 +321,12 @@ int main(int argc, char *argv[]) {
                         "an 8-bit raster of at most 40000 x 40000 pixels.\n",
                 job.pages() + 1);
         dump_page_header(header);
+        return 1;
+      }
+      if (header.cupsInteger[9] > 3) {
+        fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Invalid job style in "
+                        "raster header: %u.\n", job.pages() + 1,
+                header.cupsInteger[9]);
         return 1;
       }
       padding pad;

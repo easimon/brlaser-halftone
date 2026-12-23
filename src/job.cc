@@ -54,51 +54,88 @@ void job::end_job() {
   fprintf(out_, "\033%%-12345X\n");
 }
 
+// The original filters write slightly different job headers. All of them
+// are reproduced from captures:
+//   style 0 (rastertobrother2130): PJL RESOLUTION, PAPERFEEDSPEED, SOURCETRAY,
+//           PJL PAPER; ESC&u<res>D at the end of the PCL setup.
+//   style 1 (1110, 1210): PJL RESOLUTION (PAPERFEEDSPEED only at 1200 dpi),
+//           constant TRANSFERLEVELUP/TRANSFERLEVEL, sleep settings, PJL PAPER,
+//           an optional ESC&l<n>A; no resolution command in PCL.
+//   style 2 (1110P): like style 1 without PJL RESOLUTION; PCL ESC&u<res>D and
+//           ESC*t<res>R after the duplex command.
+//   style 3 (1200P): like style 2 without PJL PAPER; PCL paper size ESC&l<n>A.
 void job::write_page_header() {
+  const int style = page_params_.style;
   fprintf(out_, "\033%%-12345X@PJL\n");
-  fprintf(out_, "@PJL SET RESOLUTION = %d\n", page_params_.resolution);
-  // The original driver sends FULL at every resolution; HALF is only
-  // possible in 1200 dpi mode when page_speed is 0.
-  fprintf(out_, "@PJL SET PAPERFEEDSPEED = %s\n",
-          (page_params_.resolution == 1200 && !page_params_.page_speed)
-              ? "HALF" : "FULL");
+  if (style == 0 || style == 1) {
+    fprintf(out_, "@PJL SET RESOLUTION = %d\n", page_params_.resolution);
+  }
+  if (style == 0) {
+    // The original driver sends FULL at every resolution; HALF is only
+    // possible in 1200 dpi mode when page_speed is 0.
+    fprintf(out_, "@PJL SET PAPERFEEDSPEED = %s\n",
+            (page_params_.resolution == 1200 && !page_params_.page_speed)
+                ? "HALF" : "FULL");
+  } else if (style == 1 && page_params_.resolution == 1200) {
+    fprintf(out_, "@PJL SET PAPERFEEDSPEED = FULL\n");
+  }
   fprintf(out_, "@PJL SET ECONOMODE = %s\n",
           page_params_.economode ? "ON" : "OFF");
   fprintf(out_, "@PJL SET LESSPAPERCURL=%s\n",
           page_params_.less_paper_curl ? "ON" : "OFF");
   fprintf(out_, "@PJL SET FIXINTENSITYUP=%s\n",
           page_params_.fix_intensity_up ? "ON" : "OFF");
-  fprintf(out_, "@PJL SET TRANSFERLEVELUP=%s\n",
-          page_params_.transfer_level_up ? "ON" : "OFF");
-  fprintf(out_, "@PJL SET SOURCETRAY = %s\n",
-          page_params_.sourcetray.c_str());
+  if (style == 0) {
+    fprintf(out_, "@PJL SET TRANSFERLEVELUP=%s\n",
+            page_params_.transfer_level_up ? "ON" : "OFF");
+    fprintf(out_, "@PJL SET SOURCETRAY = %s\n",
+            page_params_.sourcetray.c_str());
+  } else {
+    fprintf(out_, "@PJL SET TRANSFERLEVELUP=ON\n");
+    fprintf(out_, "@PJL TRANSFERLEVEL=0\n");
+  }
   fprintf(out_, "@PJL SET MEDIATYPE = %s\n",
           page_params_.mediatype.c_str());
-  fprintf(out_, "@PJL SET DENSITY=%d\n",
-          page_params_.density_adjust);
-  fprintf(out_, "@PJL SET DEVBIASADJUST=%d\n",
-          page_params_.density_adjust);
+  if (page_params_.density_set) {
+    fprintf(out_, "@PJL SET DENSITY = %d\n", page_params_.density_adjust);
+    fprintf(out_, "@PJL SET DEVBIASADJUST = %d\n", page_params_.density_adjust);
+  }
+  if (style != 0) {
+    fprintf(out_, "@PJL DEFAULT AUTOSLEEP = ON\n");
+    fprintf(out_, "@PJL DEFAULT TIMEOUTSLEEP = 1\n");
+    fprintf(out_, "@PJL SET AUTOSLEEP = ON\n");
+    fprintf(out_, "@PJL SET TIMEOUTSLEEP = 1\n");
+  }
   fprintf(out_, "@PJL SET ORIENTATION = PORTRAIT\n");
-  fprintf(out_, "@PJL SET PAPER = %s\n",
-          page_params_.papersize.c_str());
+  if (style != 3) {
+    fprintf(out_, "@PJL SET PAPER = %s\n", page_params_.papersize.c_str());
+  }
   fprintf(out_, "@PJL SET PAGEPROTECT = AUTO\n");
   fprintf(out_, "@PJL ENTER LANGUAGE = PCL\n");
 
-  // Same order as the original driver: reset, duplex, tray, copies.
-  // PCL duplex binding: 0 off, 1 long edge, 2 short edge (tumble), as in the
-  // original driver.
+  // Same order as the original driver: reset, duplex, paper, resolution, tray,
+  // copies. PCL duplex binding: 0 off, 1 long edge, 2 short edge (tumble).
   fputs("\033E", out_);
   if (page_params_.duplex) {
     fputs(page_params_.tumble ? "\033&l2S" : "\033&l1S", out_);
   } else {
     fputs("\033&l0S", out_);
   }
+  if (page_params_.paper_pcl) {
+    fprintf(out_, "\033&l%dA", page_params_.paper_pcl);
+  }
+  if (style == 2 || style == 3) {
+    fprintf(out_, "\033&u%dD\033*t%dR", page_params_.resolution,
+            page_params_.resolution);
+  }
   fputs(page_params_.sourcetray_pcl.c_str(), out_);
   fprintf(out_, "\033&l%dX",
           std::max(1, page_params_.num_copies));
 
-  fprintf(out_, "\033&u%dD",
-          page_params_.resolution);
+  if (style == 0) {
+    fprintf(out_, "\033&u%dD",
+            page_params_.resolution);
+  }
 }
 
 void job::encode_page(const page_params &page_params,
