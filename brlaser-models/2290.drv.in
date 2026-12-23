@@ -588,6 +588,14 @@
     PCFileName "brb7715dw.ppd"
   }
 
+  {
+    ModelName "MFC-B7720DN"
+    Attribute "NickName" "" "Brother MFC-B7720DN, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-B7720DN"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brb7720dn.ppd"
+  }
+
   // [models 2290 49a0b077]
 }
 
