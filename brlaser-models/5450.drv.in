@@ -295,6 +295,14 @@
     PCFileName "br6180dw.ppd"
   }
 
+  {
+    ModelName "DCP-8250DN"
+    Attribute "NickName" "" "Brother DCP-8250DN, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-8250DN"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br8250dn.ppd"
+  }
+
   // [models 5450 5d33666b]
 }
 
