@@ -834,6 +834,14 @@
     PCFileName "br2595dw.ppd"
   }
 
+  {
+    ModelName "HL-L2385DW series"
+    Attribute "NickName" "" "Brother HL-L2385DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L2385DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2385dw.ppd"
+  }
+
   // [models 2290 8dacc3fc]
 }
 
