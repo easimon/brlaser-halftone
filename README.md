@@ -140,6 +140,7 @@ models:
 | DCP-L2540DN series | Same PPD as the FAX-L2700DN series apart from names; identical output; no jobs of its own |
 | DCP-L2520DW series | Same PPD as the FAX-L2700DN series apart from names; identical output; no jobs of its own |
 | MFC-L2740DW series | Same PPD as the FAX-L2700DN series apart from names; identical output; no jobs of its own; without Send Fax |
+| MFC-L2707DW | Same PPD as the FAX-L2700DN series apart from names; identical output; no jobs of its own; without Send Fax |
 
 "Same PPD apart from names" means the original PPDs differ only in names,
 IDs and, for the family 12 models, in the printer icon, dialog extension and the
