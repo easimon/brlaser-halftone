@@ -1,5 +1,6 @@
 brlaser-screen (development)
     Code Changes:
+        Add the HL-2590DN (rastertobrother2290; compared against the original filter; without Sleep Time)
         Add the 1032 raster mode of the original 2290, 2300, 5000 and 5450 filters (1200 dpi modes: the grammar of mode 1030 in 16-bit units with a two-byte line header; brdecode reads it, with a test) and the job styles 4 to 7 of these filters (resolution names HQ1200/TR1200, QUIETMODE, MEDIATYPECHECK, AVOIDMAILBOXFULL, OUTBIN, PAPERFEEDSPEED rules, PCL paper codes); envelope sizes of the 2290 and 5000 filters are printed rotated by 180 degrees as the originals do; the PJL paper names and PCL paper codes of all sizes of these filters are captured; verified against saved original jobs; no PPD uses them yet
         Add the MFC-1919NW (rastertobrother1210; same PPD as the MFC-1910NW series; without Send Fax)
         Add the MFC-1910W series (rastertobrother1210; same PPD as the MFC-1910NW series; without Send Fax)
