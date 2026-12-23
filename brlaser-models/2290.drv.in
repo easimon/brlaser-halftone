@@ -540,6 +540,14 @@
     PCFileName "brl2537dw.ppd"
   }
 
+  {
+    ModelName "HL-L2390DW"
+    Attribute "NickName" "" "Brother HL-L2390DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L2390DW"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2390dw.ppd"
+  }
+
   // [models 2290 49a0b077]
 }
 
