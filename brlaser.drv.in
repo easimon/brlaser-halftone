@@ -628,6 +628,14 @@ Filter application/vnd.cups-raster 33 rastertobrlaser
         PCFileName "br1600.ppd"
       }
 
+      {
+        ModelName "MFC-1900 series"
+        Attribute "NickName" "" "Brother MFC-1900 series, $USING"
+        Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-1900 series"
+        Attribute "APICADriver" "" "True"
+        PCFileName "br1900.ppd"
+      }
+
       // [models 1210 draft]
     }
     // 300 dpi, 600 dpi and HQ 1200
