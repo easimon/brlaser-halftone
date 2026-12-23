@@ -652,6 +652,14 @@ Filter application/vnd.cups-raster 33 rastertobrlaser
         PCFileName "br1610w.ppd"
       }
 
+      {
+        ModelName "MFC-1910NW series"
+        Attribute "NickName" "" "Brother MFC-1910NW series, $USING"
+        Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-1910NW series"
+        Attribute "APICADriver" "" "True"
+        PCFileName "br1910nw.ppd"
+      }
+
       // [models 1210 hq] 
     }
   }
