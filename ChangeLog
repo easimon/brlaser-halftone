@@ -1,5 +1,6 @@
 brlaser-screen (development)
     Code Changes:
+        Add the MFC-7290 (rastertobrother2130; same PPD as the MFC-7240; without Send Fax)
         Add the MFC-7240 (rastertobrother2130; compared against the original filter; without Send Fax)
         Add the FAX-2845 (rastertobrother2130; compared against the original filter)
         Add the DCP-7060D (rastertobrother2130; compared against the original filter)

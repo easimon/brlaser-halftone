@@ -16,6 +16,7 @@ currently generates PPDs for these models:
 | DCP-7060D | Original and brlaser-screen jobs compared, all pages pixel-identical (30 jobs) |
 | FAX-2845 | Original and brlaser-screen jobs compared, all pages pixel-identical (20 jobs) |
 | MFC-7240 | Original and brlaser-screen jobs compared, all pages pixel-identical (20 jobs) |
+| MFC-7290 | Same PPD as the MFC-7240 apart from names; identical output; no jobs of its own |
 
 The evidence is a comparison of the print data the original Brother driver and
 brlaser-screen produce for the same input. **None of these printers has been
