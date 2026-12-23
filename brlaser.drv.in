@@ -250,6 +250,14 @@ MediaType 11 "TRANSPARENCY/Transparencies"
       PCFileName "br2280dw.ppd"
     }
 
+    {
+      ModelName "DCP-7065DN"
+      Attribute "NickName" "" "Brother DCP-7065DN, $USING"
+      Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-7065DN"
+      Attribute "APICADriver" "" "True"
+      PCFileName "br7065dn.ppd"
+    }
+
     // [models 2130 duplex] (run-batch.py inserts new duplex models above this line)
   }
 }

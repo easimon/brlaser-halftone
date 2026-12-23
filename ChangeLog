@@ -1,5 +1,6 @@
 brlaser-screen (development)
     Code Changes:
+        Add the DCP-7065DN (rastertobrother2130; compared against the original filter)
         Add the DCP-7055 (rastertobrother2130; same PPD as the DCP-7055W)
         Add the DCP-7057W (rastertobrother2130; same PPD as the DCP-7057)
         Add the DCP-7057 (rastertobrother2130; compared against the original filter)
