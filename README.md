@@ -136,6 +136,7 @@ models:
 | MFC-L2720DW series | Same PPD as the FAX-L2700DN series apart from names; identical output; no jobs of its own; without Send Fax |
 | MFC-7880DN | Same PPD as the FAX-L2700DN series apart from names; identical output; no jobs of its own; without Send Fax |
 | DCP-L2560DW series | Same PPD as the FAX-L2700DN series apart from names; identical output; no jobs of its own |
+| HL-L2380DW series | Same PPD as the FAX-L2700DN series apart from names; identical output; no jobs of its own |
 
 "Same PPD apart from names" means the original PPDs differ only in names,
 IDs and, for the family 12 models, in the printer icon, dialog extension and the

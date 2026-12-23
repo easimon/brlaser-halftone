@@ -406,6 +406,14 @@
     PCFileName "brl2560dw.ppd"
   }
 
+  {
+    ModelName "HL-L2380DW series"
+    Attribute "NickName" "" "Brother HL-L2380DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L2380DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2380dw.ppd"
+  }
+
   // [models 2300 4f0504bf]
 }
 
