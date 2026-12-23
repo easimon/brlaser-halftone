@@ -802,6 +802,14 @@
     PCFileName "br8530dn.ppd"
   }
 
+  {
+    ModelName "MFC-L5800DW series"
+    Attribute "NickName" "" "Brother MFC-L5800DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L5800DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl5800dw.ppd"
+  }
+
   // [models 5000 99ce273c]
 }
 
