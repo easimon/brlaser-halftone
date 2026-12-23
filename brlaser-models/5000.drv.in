@@ -547,6 +547,13 @@
     PCFileName "br5595dn.ppd"
   }
 
+  {
+    ModelName "HL-5595DNH"
+    Attribute "NickName" "" "Brother HL-5595DNH, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-5595DNH"
+    PCFileName "br5595dnh.ppd"
+  }
+
   // [models 5000 91ae2266]
 }
 
