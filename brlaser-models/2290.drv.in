@@ -444,6 +444,14 @@
     PCFileName "brl2690dw.ppd"
   }
 
+  {
+    ModelName "MFC-L2710DN series"
+    Attribute "NickName" "" "Brother MFC-L2710DN series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L2710DN series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brmfcl2710dnseries.ppd"
+  }
+
   // [models 2290 49a0b077]
 }
 
