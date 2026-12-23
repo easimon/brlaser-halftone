@@ -858,6 +858,14 @@
     PCFileName "br8540dn.ppd"
   }
 
+  {
+    ModelName "DCP-L5502DN"
+    Attribute "NickName" "" "Brother DCP-L5502DN, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-L5502DN"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl5502dn.ppd"
+  }
+
   // [models 5000 99ce273c]
 }
 

@@ -169,6 +169,7 @@ models:
 | MFC-L5802DW | Same PPD as the MFC-8530DN apart from names; identical output; no jobs of its own; without Send Fax |
 | MFC-L5902DW | Same PPD as the MFC-8530DN apart from names; identical output; no jobs of its own; without Send Fax |
 | MFC-8540DN | Same PPD as the MFC-8530DN apart from names; identical output; no jobs of its own; without Send Fax |
+| DCP-L5502DN | Same PPD as the MFC-8530DN apart from names; identical output; no jobs of its own |
 
 "Same PPD apart from names" means the original PPDs differ only in names,
 IDs and, for the family 12 models, in the printer icon, dialog extension and the
