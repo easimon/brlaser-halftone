@@ -882,6 +882,14 @@
     PCFileName "br8535dn.ppd"
   }
 
+  {
+    ModelName "MFC-L5702DW"
+    Attribute "NickName" "" "Brother MFC-L5702DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L5702DW"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl5702dw.ppd"
+  }
+
   // [models 5000 99ce273c]
 }
 
