@@ -628,6 +628,14 @@
     PCFileName "brl2730dw.ppd"
   }
 
+  {
+    ModelName "DCP-B7530DN series"
+    Attribute "NickName" "" "Brother DCP-B7530DN series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-B7530DN series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brb7530dn.ppd"
+  }
+
   // [models 2290 49a0b077]
 }
 
