@@ -1,5 +1,6 @@
 brlaser-screen (development)
     Code Changes:
+        Add the MFC-L2715D series (rastertobrother2290; same PPD as the FAX-L2710DN; without Send Fax)
         Add the MFC-L2713DW (rastertobrother2290; same PPD as the FAX-L2710DN; without Send Fax)
         Add the MFC-L2710DW series (rastertobrother2290; same PPD as the FAX-L2710DN; without Send Fax)
         Add the MFC-L2710DN series (rastertobrother2290; same PPD as the FAX-L2710DN; without Send Fax)
