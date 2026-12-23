@@ -108,6 +108,15 @@ sizes of DCP-7055W and DCP-7070DW were compared against the original: same
 `PAPER` name and decoded pages. The original's **custom page size** is not
 implemented. The labels come from CUPS and differ slightly from the original's.
 
+## Not supported
+
+Original driver features that brlaser-screen does not offer (yet): the custom
+page size, **Send Fax** (the `BROutput` option of fax and MFC models, which
+requests a 200 dpi 1-bit raster for sending a fax; unsupported for now, not
+ruled out), Skip Blank Page (removed on purpose) and, until it is added, the
+HL models' Sleep Time. A model whose original PPD has such an option is listed
+above without it.
+
 ## Two-sided printing
 
 The DCP-7070DW and HL-2280DW PPDs offer the original driver's **Two-Sided
