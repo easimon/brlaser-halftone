@@ -204,5 +204,13 @@ MediaType 11 "TRANSPARENCY/Transparencies"
       Attribute "APICADriver" "" "True"
       PCFileName "br7070dw.ppd"
     }
+
+    {
+      ModelName "HL-2280DW"
+      Attribute "NickName" "" "Brother HL-2280DW, $USING"
+      Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-2280DW"
+      Attribute "APICADriver" "" "True"
+      PCFileName "br2280dw.ppd"
+    }
   }
 }
