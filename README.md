@@ -194,6 +194,7 @@ models:
 | HL-5590DN | Same PPD as the HL-L5202DW apart from names; identical output; no jobs of its own; without Sleep Time |
 | HL-5580D | Same PPD as the HL-L5202DW apart from names; identical output; no jobs of its own; without Sleep Time |
 | HL-L5200DW series | Same PPD as the HL-L5202DW apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-L5100DN series | Same PPD as the HL-L5202DW apart from names; identical output; no jobs of its own; without Sleep Time |
 
 "Same PPD apart from names" means the original PPDs differ only in names,
 IDs and, for the family 12 models, in the printer icon, dialog extension and the

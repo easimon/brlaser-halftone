@@ -1530,6 +1530,13 @@
     PCFileName "brl5200dw.ppd"
   }
 
+  {
+    ModelName "HL-L5100DN series"
+    Attribute "NickName" "" "Brother HL-L5100DN series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L5100DN series"
+    PCFileName "brl5100dn.ppd"
+  }
+
   // [models 5000 d8dc3601]
 }
 
