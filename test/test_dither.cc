@@ -183,6 +183,34 @@ const lest::test specification[] = {
     d->dither_line(vec{255}, out);
     EXPECT((out == vec{0x80}));
   },
+  "Rows can be shared by several lines and pixels can be forced black",
+  [] {
+    lut_fixture f(valid_lut());
+    std::string error;
+    auto d = ditherer::load(f.path, error);
+    EXPECT(d != nullptr);
+    vec out;
+    // Tile row 1 has a threshold of 255 in column 0, so full black stays white
+    // there. With two lines per tile row the pattern is 0 0 1 1 0 0 ...
+    d->start_page(0, 0, 2);
+    std::vector<int> bits;
+    for (int i = 0; i < 6; ++i) {
+      d->dither_line(vec{255}, out);
+      bits.push_back(out[0] >> 7);
+    }
+    EXPECT((bits == std::vector<int>{1, 1, 0, 0, 1, 1}));
+    // Padding lines count: two padding lines are one tile row, so the first
+    // raster line uses tile row 0 again.
+    d->start_page(0, 2, 2);
+    d->dither_line(vec{0}, out);
+    d->dither_line(vec{0}, out);
+    d->dither_line(vec{255}, out);
+    EXPECT((out == vec{0x80}));
+    // A forced pixel is black whatever its density.
+    d->start_page();
+    d->dither_line(vec{0, 0, 0}, vec{0, 1, 0}, out);
+    EXPECT((out == vec{0x40}));
+  },
   "Missing, malformed, truncated and oversized LUTs are rejected",
   [] {
     vec data = valid_lut();

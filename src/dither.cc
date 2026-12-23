@@ -47,18 +47,31 @@ std::unique_ptr<ditherer> ditherer::load(const std::string &path,
   return result;
 }
 
-void ditherer::start_page(unsigned left_pad, unsigned top_pad) {
-  row_ = (32 - top_pad % 32) % 32;
+void ditherer::start_page(unsigned left_pad, unsigned top_pad,
+                          unsigned row_divisor) {
+  divisor_ = row_divisor ? row_divisor : 1;
+  lines_in_row_ = top_pad % divisor_;
+  row_ = (32 - (top_pad / divisor_) % 32) % 32;
   column_ = (32 - left_pad % 32) % 32;
 }
 
 void ditherer::dither_line(const std::vector<uint8_t> &gray,
                            std::vector<uint8_t> &out) {
+  dither_line(gray, std::vector<uint8_t>(), out);
+}
+
+void ditherer::dither_line(const std::vector<uint8_t> &gray,
+                           const std::vector<uint8_t> &force,
+                           std::vector<uint8_t> &out) {
   out.assign((gray.size() + 7) / 8, 0);
   for (size_t x = 0; x < gray.size(); ++x) {
-    if (gray[x] > tile_[row_ * 32 + (x + column_) % 32]) {
+    if (gray[x] > tile_[row_ * 32 + (x + column_) % 32]
+        || (x < force.size() && force[x])) {
       out[x / 8] |= static_cast<uint8_t>(0x80 >> (x % 8));
     }
   }
-  row_ = (row_ + 1) % 32;
+  if (++lines_in_row_ >= divisor_) {
+    lines_in_row_ = 0;
+    row_ = (row_ + 1) % 32;
+  }
 }

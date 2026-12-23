@@ -35,6 +35,7 @@
 #include "job.h"
 #include "dither.h"
 #include "lut.h"
+#include "smooth.h"
 #include "debug.h"
 
 #ifndef O_BINARY
@@ -43,6 +44,18 @@
 
 
 namespace {
+
+// Values of the resolution mode in cupsInteger[12]: 0 normal, 2 HQ1200 (as
+// before), and the 300x600dpi modes of the original filters, which print a
+// 300 dpi raster at 600 dpi (every pixel doubled to 2x2 plus edge smoothing,
+// see smooth.h). In mode 3 the dither tile is indexed on the 600 dpi grid, in
+// mode 4 its rows are indexed on the 300 dpi grid.
+const unsigned kModeDoubled600 = 3;
+const unsigned kModeDoubled300Rows = 4;
+
+bool is_doubled_mode(unsigned mode) {
+  return mode == kModeDoubled600 || mode == kModeDoubled300Rows;
+}
 
 cups_raster_t *ras;
 volatile sig_atomic_t interrupted = 0;
@@ -139,6 +152,9 @@ page_params build_page_params(const cups_page_header2_t &header) {
   page_params p = { };
   p.num_copies = header.NumCopies;
   p.resolution = header.HWResolution[0];
+  if (is_doubled_mode(header.cupsInteger[12])) {
+    p.resolution *= 2;
+  }
   p.page_speed = header.cupsInteger[12];
   p.economode = header.cupsInteger[10];
   // 100 is "no adjustment"; an unset value (no density option in the PPD)
@@ -284,6 +300,15 @@ int main(int argc, char *argv[]) {
         dump_page_header(header);
         return 1;
       }
+      const bool doubled = is_doubled_mode(header.cupsInteger[12]);
+      if (doubled && (!is_8bit || header.cupsWidth > 40000
+                      || header.cupsHeight > 40000)) {
+        fprintf(stderr, "ERROR: " PACKAGE ": Page %d: The 300x600dpi mode needs "
+                        "an 8-bit raster of at most 40000 x 40000 pixels.\n",
+                job.pages() + 1);
+        dump_page_header(header);
+        return 1;
+      }
       padding pad;
       if (is_8bit && !parse_padding(header.cupsString[2], pad)) {
         fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Invalid padding in "
@@ -350,7 +375,67 @@ int main(int argc, char *argv[]) {
       int linesize;
       int encoded_lines = header.cupsHeight;
       job::nextline_fn nextline;
-      if (is_8bit) {
+      if (is_8bit && doubled) {
+        // 300x600dpi: the whole page is read first, because the edge
+        // smoothing needs the length of vertical edge runs. Padding is given
+        // on the 600 dpi grid. Any padding bytes after cupsWidth are ignored.
+        const int width = header.cupsWidth;
+        const int height = header.cupsHeight;
+        const bool invert = (header.cupsColorSpace == CUPS_CSPACE_W);
+        const unsigned row_divisor =
+            header.cupsInteger[12] == kModeDoubled300Rows ? 2 : 1;
+        const int padded_width = pad.left + 2 * width + pad.right;
+        if (padded_width > 80000 || pad.top % row_divisor != 0) {
+          fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Invalid padding or "
+                          "line too wide for the 300x600dpi mode.\n",
+                  job.pages() + 1);
+          return 1;
+        }
+        linesize = (padded_width + 7) / 8;
+        auto density = std::make_shared<std::vector<uint8_t>>(
+            static_cast<size_t>(width) * height);
+        std::vector<uint8_t> raw(header.cupsBytesPerLine);
+        for (int y = 0; y < height; ++y) {
+          if (interrupted
+              || cupsRasterReadPixels(ras, raw.data(), raw.size()) != raw.size()) {
+            fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Short raster data.\n",
+                    job.pages() + 1);
+            return 1;
+          }
+          uint8_t *row = density->data() + static_cast<size_t>(y) * width;
+          for (int x = 0; x < width; ++x) {
+            row[x] = invert ? 255 - raw[x] : raw[x];
+          }
+        }
+        auto flags = std::make_shared<std::vector<uint8_t>>(
+            smooth_edges(*density, width, height));
+        dither->start_page(pad.left, pad.top, row_divisor);
+
+        std::vector<uint8_t> gray(padded_width);
+        std::vector<uint8_t> force(padded_width);
+        int rows_done = 0;
+        const int top = pad.top;
+        const int left = pad.left;
+        nextline = [&dither, density, flags, gray, force, width, height, left,
+                    top, rows_done](std::vector<uint8_t> &buf) mutable -> bool {
+          const int r = rows_done++;
+          std::fill(gray.begin(), gray.end(), 0);
+          std::fill(force.begin(), force.end(), 0);
+          if (r >= top && r < top + 2 * height) {
+            const size_t src = static_cast<size_t>((r - top) / 2) * width;
+            for (int x = 0; x < width; ++x) {
+              const uint8_t d = (*density)[src + x];
+              const uint8_t f = (*flags)[src + x];
+              gray[left + 2 * x] = gray[left + 2 * x + 1] = d;
+              force[left + 2 * x] = f & 1;
+              force[left + 2 * x + 1] = (f >> 1) & 1;
+            }
+          }
+          dither->dither_line(gray, force, buf);
+          return true;
+        };
+        encoded_lines = pad.top + 2 * header.cupsHeight + pad.bottom;
+      } else if (is_8bit) {
         // The reader dithers each 8-bit line into the packed 1-bit form
         // before it reaches the encoder. Any padding bytes after cupsWidth
         // are read but ignored.
