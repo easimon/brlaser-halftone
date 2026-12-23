@@ -118,6 +118,7 @@ models:
 | MFC-7380 | Original and brlaser-screen jobs compared, all pages pixel-identical (46 jobs); without Send Fax |
 | MFC-L2680W | Same PPD as the MFC-7380 apart from names; identical output; no jobs of its own; without Send Fax |
 | DCP-7080 | Same PPD as the MFC-7380 apart from names; identical output; no jobs of its own |
+| FAX-L2700DN series | Original and brlaser-screen jobs compared, all pages pixel-identical (56 jobs); without Send Fax |
 
 "Same PPD apart from names" means the original PPDs differ only in names,
 IDs and, for the family 12 models, in the printer icon, dialog extension and the
