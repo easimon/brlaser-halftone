@@ -13,7 +13,7 @@ Except for DCP-7055W 600-dpi modes and one HQ Graphics page, assignments were
 inferred from original filter references and have not been verified.
 
 | Model | 300 dpi | 600 dpi | HQ1200 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Test Driver | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
 | Test Driver Duplex | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
 | DCP-1510 series | `0300-G12.bin`, `0300-T12.bin` | `0600-G12.bin`, `0600-T12.bin` | `HQ1200-G12.bin`, `HQ1200-T12.bin` |

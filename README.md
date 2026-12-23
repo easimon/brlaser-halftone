@@ -22,13 +22,14 @@ The PPD also offers the original driver's **Improvement Settings** (Reduce
 Paper Curl, Improve Toner Fixing) and **Reduce Ghosting** (`BRImproveOutput`,
 `BRReduceGhost`). They send `@PJL SET LESSPAPERCURL`, `FIXINTENSITYUP` and
 `TRANSFERLEVELUP`. Media types use the original labels; their PPD keywords are the
-`MEDIATYPE` values sent to the printer (for example `REGULAR`, `THICK2`). `TRANSPARENCY` is kept from upstream brlaser; the original PPD does not offer it.
+`MEDIATYPE` values sent to the printer (for example `REGULAR`, `THICK2`).
+`TRANSPARENCY` is kept from upstream brlaser; the original PPD does not offer it.
 
 The filter looks for the original LUT files first. They are not included;
 supply these files separately to use them:
 
 | Resolution | Graphics | Text |
-|---|---|---|
+| --- | --- | --- |
 | 300 dpi | `0300-G09.bin` | `0300-T09.bin` |
 | 600 dpi | `0600-G09.bin` | `0600-T09.bin` |
 | HQ1200 | `HQ1200-G09.bin` | `HQ1200-T09.bin` |
@@ -51,7 +52,7 @@ For the supplied DCP-7055W reference tables, comparing all 1,024 positions
 at all 256 input densities gives these average black/white pixel differences:
 
 | Resolution | Graphics | Text |
-|---|---:|---:|
+| --- | ---: | ---: |
 | 300 dpi | 16.30% | 7.49% |
 | 600 dpi | 7.00% | 15.10% |
 | HQ1200 | 6.28% | 7.58% |
@@ -84,7 +85,8 @@ LUT-enabled PPD, and remove old blue-noise settings.
 Input trays are defined per model in `brlaser.drv.in`; the DCP-7055W offers
 Printer Auto-Select, Tray 1 and Manual. The number of each `InputSlot` is the
 `MediaPosition` value, which the filter (`src/main.cc`) turns into both a PJL
-`SOURCETRAY` name and the PCL tray command the original Brother filters send: Auto `ESC&l7H`,
+`SOURCETRAY` name and the PCL tray command the original Brother filters send:
+Auto `ESC&l7H`,
 Manual `ESC&l2H`, and `ESC&l<n>h1001H` for the trays (Tray 1 `n=1`, MP tray 4,
 Tray 2 5, Tray 3 8, Tray 4 9, Tray 5 10). The positions are 0 Auto, 1-5
 Tray 1-5, 6 MP tray and 7 Manual; changing them requires re-adding existing
@@ -143,7 +145,8 @@ license, but never any LUTs.
 The [installer resources](installer/) provide the welcome and conclusion pages.
 
 The package installs its filter and an empty `lut` directory under
-`/Library/Printers/brlaser-screen` and its PPDs under `/Library/Printers/PPDs/Contents/Resources`. This is separate
+`/Library/Printers/brlaser-screen` and its PPDs under
+`/Library/Printers/PPDs/Contents/Resources`. This is separate
 from the ordinary brlaser installation and does not change existing queues or
 remove other drivers. After installation, add a printer in Printers & Scanners
 and select the brlaser-screen PPD; update existing queues manually if desired.
