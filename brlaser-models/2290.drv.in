@@ -492,6 +492,14 @@
     PCFileName "brl2717dw.ppd"
   }
 
+  {
+    ModelName "DCP-7095D"
+    Attribute "NickName" "" "Brother DCP-7095D, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-7095D"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7095d.ppd"
+  }
+
   // [models 2290 49a0b077]
 }
 
