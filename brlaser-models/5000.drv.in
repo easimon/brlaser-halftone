@@ -842,6 +842,14 @@
     PCFileName "brl5802dw.ppd"
   }
 
+  {
+    ModelName "MFC-L5902DW"
+    Attribute "NickName" "" "Brother MFC-L5902DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L5902DW"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl5902dw.ppd"
+  }
+
   // [models 5000 99ce273c]
 }
 
