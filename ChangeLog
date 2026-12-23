@@ -1,5 +1,6 @@
 brlaser-screen (development)
     Code Changes:
+        Add the MFC-L2690DW (rastertobrother2290; same PPD as the FAX-L2710DN; without Send Fax)
         Add the MFC-7490D (rastertobrother2290; same PPD as the FAX-L2710DN; without Send Fax)
         Add the HL-B2000D series (rastertobrother2290; same PPD as the HL-2590DN; without Sleep Time)
         Add the HL-B2080DW series (rastertobrother2290; same PPD as the HL-2590DN; without Sleep Time)
