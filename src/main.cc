@@ -31,6 +31,7 @@
 #include <vector>
 #include <array>
 #include <map>
+#include <set>
 #include "config.h"
 #include "job.h"
 #include "dither.h"
@@ -56,6 +57,17 @@ const unsigned kModeDoubled300Rows = 4;
 // 2290, 5000 and 5450 PPDs), as opposed to HQ 1200 (mode 2).
 const unsigned kModeTrue1200 = 5;
 const unsigned kMaxJobStyle = 7;
+
+// The 2290 and 5000 filters (job styles 4 and 6) print every envelope size
+// rotated by 180 degrees: the gray raster is rotated before it is dithered,
+// the padding stays where it is.
+bool rotates_page(const cups_page_header2_t &header) {
+  static const std::set<std::string> envelopes = {
+    "EnvDL", "EnvC5", "Env10", "EnvMonarch", "EnvYou4", "EnvChou3", "EnvChou4"
+  };
+  return (header.cupsInteger[9] == 4 || header.cupsInteger[9] == 6)
+         && envelopes.count(header.cupsPageSizeName) != 0;
+}
 // cupsInteger[8] flags: bit 0 = send the constant sleep settings (models of
 // styles 4-7 without a Sleep Time option).
 const unsigned kFlagAutosleep = 1;
@@ -132,41 +144,46 @@ page_params build_page_params(const cups_page_header2_t &header) {
     { "MANUAL", "\033&l2H" }
   }};
   // PPD PageSize keyword to the PJL PAPER name the original filters send, and
-  // the PCL paper size code of job styles 1 and 3 (captured for every size of
-  // the rastertobrother2130, 1110, 1110P, 1200P and 1210 PPDs; 0 = none).
+  // the PCL paper size codes of job styles 1/5, 3 and 4/6 (captured for every
+  // size of the PPDs of these filters; 0 = none).
   struct size_info {
     const char *pjl;
     int pcl_style1;
     int pcl_style3;
-    // Styles 4 and 6 (2290, 5000); only the sizes captured so far.
+    // Styles 4 and 6 (2290, 5000); captured for every size of their PPDs.
     int pcl_style46;
   };
   static const std::map<std::string, size_info> sizes = {
     { "A4", { "A4", 0, 26, 26 } },
-    { "Letter", { "LETTER", 0, 2 } },
-    { "Legal", { "LEGAL", 0, 3 } },
-    { "Executive", { "EXECUTIVE", 0, 1 } },
-    { "A5", { "A5", 0, 1025 } },
-    { "A5Rotated", { "A5L", 0, 1042 } },
-    { "A6", { "A6", 0, 0 } },
-    { "ISOB5", { "B5", 0, 100 } },
-    { "ISOB6", { "B6", 0, 0 } },
-    { "Env10", { "COM10", 0, 0 } },
-    { "EnvDL", { "DL", 0, 0 } },
-    { "EnvC5", { "C5", 0, 0 } },
-    { "EnvMonarch", { "MONARCH", 0, 0 } },
-    { "3x5", { "P3X5", 0, 0 } },
-    { "FanFoldGermanLegal", { "FOLIO", 0, 1038 } },
-    { "EnvPRC5Rotated", { "DLL", 0, 0 } },
-    { "B5", { "JISB5", 0, 45 } },
-    { "Postcard", { "POSTCARD", 0, 0 } },
-    { "EnvYou4", { "ENVYOU4", 0, 0 } },
-    { "EnvChou3", { "ENVCHOU3", 0, 0 } },
-    { "210x270mm", { "270MM", 1043, 1043 } },
-    { "195x270mm", { "SIXTEENK195X270", 0, 34 } },
-    { "184x260mm", { "SIXTEENK184X260", 0, 89 } },
-    { "197x273mm", { "ROC16K", 0, 17 } }
+    { "Letter", { "LETTER", 0, 2, 2 } },
+    { "Legal", { "LEGAL", 0, 3, 3 } },
+    { "IndiaLegal", { "", 0, 0, 1047 } },
+    { "MexicanLegal", { "", 0, 0, 1046 } },
+    { "Executive", { "EXECUTIVE", 0, 1, 1 } },
+    { "A5", { "A5", 0, 1025, 1025 } },
+    { "A5Rotated", { "A5L", 0, 1042, 1042 } },
+    { "A6", { "A6", 0, 0, 1026 } },
+    { "ISOB5", { "B5", 0, 100, 100 } },
+    { "ISOB6", { "B6", 0, 0, 0 } },
+    { "B6", { "JISB6", 0, 0, 44 } },
+    { "Env10", { "COM10", 0, 0, 81 } },
+    { "EnvDL", { "DL", 0, 0, 90 } },
+    { "EnvC5", { "C5", 0, 0, 91 } },
+    { "EnvMonarch", { "MONARCH", 0, 0, 80 } },
+    { "3x5", { "P3X5", 0, 0, 1039 } },
+    { "FanFoldGermanLegal", { "FOLIO", 0, 1038, 1038 } },
+    { "EnvPRC5Rotated", { "DLL", 0, 0, 0 } },
+    { "B5", { "JISB5", 0, 45, 45 } },
+    { "Postcard", { "POSTCARD", 0, 0, 71 } },
+    { "EnvYou4", { "ENVYOU4", 0, 0, 1040 } },
+    { "EnvChou3", { "ENVCHOU3", 0, 0, 1044 } },
+    { "EnvChou4", { "", 0, 0, 1045 } },
+    { "210x270mm", { "270MM", 1043, 1043, 1043 } },
+    { "195x270mm", { "SIXTEENK195X270", 0, 34, 34 } },
+    { "184x260mm", { "SIXTEENK184X260", 0, 89, 89 } },
+    { "197x273mm", { "ROC16K", 0, 17, 17 } }
   };
+
 
   page_params p = { };
   p.num_copies = header.NumCopies;
@@ -210,7 +227,7 @@ page_params build_page_params(const cups_page_header2_t &header) {
   if (size_it != sizes.end()) {
     p.papersize = size_it->second.pjl;
     p.paper_pcl = p.style == 3 ? size_it->second.pcl_style3
-                : p.style == 1 ? size_it->second.pcl_style1
+                : (p.style == 1 || p.style == 5) ? size_it->second.pcl_style1
                 : (p.style == 4 || p.style == 6) ? size_it->second.pcl_style46
                 : 0;
   } else {
@@ -505,11 +522,39 @@ int main(int argc, char *argv[]) {
         const int top = pad.top;
         const int height = header.cupsHeight;
         const int left = pad.left;
+        // Rotated pages are read completely first.
+        std::shared_ptr<std::vector<uint8_t>> page;
+        if (rotates_page(header)) {
+          if (static_cast<size_t>(bytes_per_line) * height > (size_t(1) << 30)) {
+            fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Page too large to "
+                            "rotate.\n", job.pages() + 1);
+            return 1;
+          }
+          page = std::make_shared<std::vector<uint8_t>>(
+              static_cast<size_t>(bytes_per_line) * height);
+          for (int y = 0; y < height; ++y) {
+            if (interrupted
+                || cupsRasterReadPixels(ras, page->data() + static_cast<size_t>(y) * bytes_per_line,
+                                        bytes_per_line) != bytes_per_line) {
+              fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Short raster data.\n",
+                      job.pages() + 1);
+              return 1;
+            }
+          }
+        }
         nextline = [&dither, raw, gray, width, invert, left, top, height,
-                    rows_read](std::vector<uint8_t> &buf) mutable -> bool {
+                    rows_read, page, bytes_per_line](std::vector<uint8_t> &buf) mutable -> bool {
           const bool in_raster = rows_read >= top && rows_read < top + height;
+          const int raster_row = rows_read - top;
           ++rows_read;
-          if (in_raster) {
+          if (in_raster && page) {
+            const uint8_t *src = page->data()
+                + static_cast<size_t>(height - 1 - raster_row) * bytes_per_line;
+            for (int x = 0; x < width; ++x) {
+              const uint8_t v = src[width - 1 - x];
+              gray[left + x] = invert ? 255 - v : v;
+            }
+          } else if (in_raster) {
             if (interrupted
                 || cupsRasterReadPixels(ras, raw.data(), raw.size()) != raw.size()) {
               return false;
