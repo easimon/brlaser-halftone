@@ -747,6 +747,13 @@
     PCFileName "brl2320d.ppd"
   }
 
+  {
+    ModelName "HL-L2340D series"
+    Attribute "NickName" "" "Brother HL-L2340D series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L2340D series"
+    PCFileName "brl2340d.ppd"
+  }
+
   // [models 2300 fa3ee866]
 }
 
