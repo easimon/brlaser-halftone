@@ -1,5 +1,6 @@
 brlaser-screen (development)
     Code Changes:
+        Add the MFC-8510DN (rastertobrother5450; compared against the original filter; without Send Fax)
         Add the HL-5585D (rastertobrother5000; same PPD as the HL-L5202DW; without Sleep Time)
         Add the HL-L5100DN series (rastertobrother5000; same PPD as the HL-L5202DW; without Sleep Time)
         Add the HL-L5200DW series (rastertobrother5000; same PPD as the HL-L5202DW; without Sleep Time)
