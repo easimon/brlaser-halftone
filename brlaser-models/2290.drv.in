@@ -1236,6 +1236,14 @@
     PCFileName "br7895dw.ppd"
   }
 
+  {
+    ModelName "MFC-L2770DW series"
+    Attribute "NickName" "" "Brother MFC-L2770DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L2770DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2770dw.ppd"
+  }
+
   // [models 2290 e3a97f1e]
 }
 
