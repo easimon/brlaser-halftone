@@ -668,6 +668,14 @@
     PCFileName "brl2550dw.ppd"
   }
 
+  {
+    ModelName "MFC-L2750DW series"
+    Attribute "NickName" "" "Brother MFC-L2750DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L2750DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2750dw.ppd"
+  }
+
   // [models 2290 49a0b077]
 }
 
