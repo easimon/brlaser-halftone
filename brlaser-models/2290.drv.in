@@ -572,6 +572,14 @@
     PCFileName "brl2551dn.ppd"
   }
 
+  {
+    ModelName "MFC-B7700D"
+    Attribute "NickName" "" "Brother MFC-B7700D, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-B7700D"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brb7700d.ppd"
+  }
+
   // [models 2290 49a0b077]
 }
 

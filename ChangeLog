@@ -1,5 +1,6 @@
 brlaser-screen (development)
     Code Changes:
+        Add the MFC-B7700D (rastertobrother2290; same PPD as the FAX-L2710DN; without Send Fax)
         Add the DCP-L2551DN series (rastertobrother2290; same PPD as the FAX-L2710DN)
         Add the DCP-L2550DN series (rastertobrother2290; same PPD as the FAX-L2710DN)
         Add the DCP-7190DN (rastertobrother2290; same PPD as the FAX-L2710DN)

@@ -94,6 +94,7 @@ models:
 | DCP-7190DN | Same PPD as the FAX-L2710DN apart from names; identical output; no jobs of its own |
 | DCP-L2550DN series | Same PPD as the FAX-L2710DN apart from names; identical output; no jobs of its own |
 | DCP-L2551DN series | Same PPD as the FAX-L2710DN apart from names; identical output; no jobs of its own |
+| MFC-B7700D | Same PPD as the FAX-L2710DN apart from names; identical output; no jobs of its own; without Send Fax |
 
 "Same PPD apart from names" means the original PPDs differ only in names,
 IDs and, for the family 12 models, in the printer icon, dialog extension and the
