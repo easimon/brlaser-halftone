@@ -276,6 +276,13 @@ MediaType 11 "TRANSPARENCY/Transparencies"
     PCFileName "br7360n.ppd"
   }
 
+  {
+    ModelName "HL-2130 series"
+    Attribute "NickName" "" "Brother HL-2130 series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-2130 series"
+    PCFileName "br2130.ppd"
+  }
+
   // [models 2130 simplex] (run-batch.py inserts new simplex models above this line)
 
   // Duplex models. The original PPD allows duplex only on A4, Letter, Legal
