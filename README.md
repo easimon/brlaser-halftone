@@ -144,6 +144,10 @@ Original driver features that brlaser-screen does not offer (yet):
 - **Send Fax** (the `BROutput` option of fax and MFC models, which
   requests a 200 dpi 1-bit raster for sending a fax; unsupported for now)
 - the HL-* and MFC-P2500 models' Sleep Time (`BRSleepTime`) option
+- **HQ 1200 together with two-sided printing on the HL-2240D**: for this model
+  the original filter sends the back side of each sheet first and adds two
+  extra PJL commands in that mode. The PPD does not allow the combination of
+  the HQ1200 resolution and Duplex (unsupported for now).
 
 A model whose original PPD has such an option is listed above without it.
 
