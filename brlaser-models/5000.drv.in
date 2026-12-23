@@ -850,6 +850,14 @@
     PCFileName "brl5902dw.ppd"
   }
 
+  {
+    ModelName "MFC-8540DN"
+    Attribute "NickName" "" "Brother MFC-8540DN, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-8540DN"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br8540dn.ppd"
+  }
+
   // [models 5000 99ce273c]
 }
 
