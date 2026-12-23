@@ -390,6 +390,14 @@
     PCFileName "brl2720dw.ppd"
   }
 
+  {
+    ModelName "MFC-7880DN"
+    Attribute "NickName" "" "Brother MFC-7880DN, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-7880DN"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7880dn.ppd"
+  }
+
   // [models 2300 4f0504bf]
 }
 
