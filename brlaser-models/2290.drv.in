@@ -604,6 +604,14 @@
     PCFileName "brb7500d.ppd"
   }
 
+  {
+    ModelName "DCP-B7520DW series"
+    Attribute "NickName" "" "Brother DCP-B7520DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-B7520DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brb7520dw.ppd"
+  }
+
   // [models 2290 49a0b077]
 }
 
