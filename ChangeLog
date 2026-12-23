@@ -1,5 +1,6 @@
 brlaser-screen (development)
     Code Changes:
+        Add the FAX-2940 (rastertobrother2130; compared against the original filter; without Send Fax)
         Add the MFC-7362N (rastertobrother2130; compared against the original filter; without Send Fax)
         Add the FAX-7860DW (rastertobrother2130; compared against the original filter; without Send Fax)
         Add the FAX-2840 (rastertobrother2130; compared against the original filter; without Send Fax)
