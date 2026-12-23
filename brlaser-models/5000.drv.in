@@ -962,6 +962,14 @@
     PCFileName "brl5602dn.ppd"
   }
 
+  {
+    ModelName "MFC-L5750DW series"
+    Attribute "NickName" "" "Brother MFC-L5750DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L5750DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl5750dw.ppd"
+  }
+
   // [models 5000 99ce273c]
 }
 
