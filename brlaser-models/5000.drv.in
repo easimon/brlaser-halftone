@@ -930,6 +930,14 @@
     PCFileName "brl6700dw.ppd"
   }
 
+  {
+    ModelName "DCP-L5500D series"
+    Attribute "NickName" "" "Brother DCP-L5500D series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-L5500D series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl5500d.ppd"
+  }
+
   // [models 5000 99ce273c]
 }
 
