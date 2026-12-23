@@ -580,6 +580,14 @@
     PCFileName "brb7700d.ppd"
   }
 
+  {
+    ModelName "MFC-B7715DW series"
+    Attribute "NickName" "" "Brother MFC-B7715DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-B7715DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brb7715dw.ppd"
+  }
+
   // [models 2290 49a0b077]
 }
 
