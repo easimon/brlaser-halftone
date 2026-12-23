@@ -1252,6 +1252,14 @@
     PCFileName "brl6902dw.ppd"
   }
 
+  {
+    ModelName "MFC-L6800DW series"
+    Attribute "NickName" "" "Brother MFC-L6800DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L6800DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl6800dw.ppd"
+  }
+
   // [models 5000 b0900be4]
 }
 
