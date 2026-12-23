@@ -163,6 +163,7 @@ models:
 | HL-L6250DW series | Same PPD as the HL-5595DN apart from names; identical output; no jobs of its own; without Sleep Time |
 | MFC-8530DN | Original and brlaser-screen jobs compared, all pages pixel-identical (67 jobs); without Send Fax |
 | MFC-L5800DW series | Same PPD as the MFC-8530DN apart from names; identical output; no jobs of its own; without Send Fax |
+| MFC-L5850DW series | Same PPD as the MFC-8530DN apart from names; identical output; no jobs of its own; without Send Fax |
 
 "Same PPD apart from names" means the original PPDs differ only in names,
 IDs and, for the family 12 models, in the printer icon, dialog extension and the
