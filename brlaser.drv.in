@@ -724,6 +724,14 @@ Filter application/vnd.cups-raster 33 rastertobrlaser
         PCFileName "br1210w.ppd"
       }
 
+      {
+        ModelName "HL-1218W"
+        Attribute "NickName" "" "Brother HL-1218W, $USING"
+        Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-1218W"
+        Attribute "APICADriver" "" "True"
+        PCFileName "br1218w.ppd"
+      }
+
       // [models 1210 hq] 
     }
   }

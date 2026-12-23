@@ -1,5 +1,6 @@
 brlaser-screen (development)
     Code Changes:
+        Add the HL-1218W (rastertobrother1210; same PPD as the DCP-1610W series)
         Add the HL-1210W series (rastertobrother1210; same PPD as the DCP-1610W series)
         Add the DCP-1618W (rastertobrother1210; same PPD as the DCP-1610W series)
         Add the DCP-1610NW series (rastertobrother1210; same PPD as the DCP-1610W series)
