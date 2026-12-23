@@ -660,6 +660,14 @@
     PCFileName "brl2395dw.ppd"
   }
 
+  {
+    ModelName "DCP-L2550DW series"
+    Attribute "NickName" "" "Brother DCP-L2550DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-L2550DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2550dw.ppd"
+  }
+
   // [models 2290 49a0b077]
 }
 
