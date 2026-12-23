@@ -500,6 +500,14 @@
     PCFileName "br7095d.ppd"
   }
 
+  {
+    ModelName "DCP-L2510D series"
+    Attribute "NickName" "" "Brother DCP-L2510D series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-L2510D series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2510d.ppd"
+  }
+
   // [models 2290 49a0b077]
 }
 
