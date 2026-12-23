@@ -191,6 +191,14 @@ MediaType 11 "TRANSPARENCY/Transparencies"
     PCFileName "br7055.ppd"
   }
 
+  {
+    ModelName "FAX-2845"
+    Attribute "NickName" "" "Brother FAX-2845, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:FAX-2845"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br2845.ppd"
+  }
+
   // [models 2130 simplex] (run-batch.py inserts new simplex models above this line)
 
   // Duplex models. The original PPD allows duplex only on A4, Letter, Legal
