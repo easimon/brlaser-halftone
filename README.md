@@ -50,6 +50,7 @@ currently generates PPDs for these models:
 | DCP-1608 | Same PPD as the DCP-1600 series apart from names; identical output; no jobs of its own |
 | DCP-1619 | Same PPD as the DCP-1600 series apart from names; identical output; no jobs of its own |
 | MFC-1906 | Same PPD as the MFC-1900 series apart from names; identical output; no jobs of its own; without Send Fax |
+| MFC-1908 | Same PPD as the MFC-1900 series apart from names; identical output; no jobs of its own; without Send Fax |
 
 The evidence is a comparison of the print data the original Brother driver and
 brlaser-screen produce for the same input. **None of these printers has been
