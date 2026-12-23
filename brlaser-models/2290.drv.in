@@ -198,6 +198,14 @@
     PCFileName "br2295d.ppd"
   }
 
+  {
+    ModelName "HL-L2310D series"
+    Attribute "NickName" "" "Brother HL-L2310D series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L2310D series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2310d.ppd"
+  }
+
   // [models 2290 25168808]
 }
 
