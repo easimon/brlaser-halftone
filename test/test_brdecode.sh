@@ -46,3 +46,17 @@ if "$BRDECODE" "$T/broken.prn" - > /dev/null 2>&1; then
   echo "broken job was accepted" >&2
   exit 1
 fi
+
+# mode 0 (plain PCL raster, the mode9 filter): a bare "w" is an empty line,
+# "<n>w" is a line of n bytes
+printf '\033*b0mw2w\252\125\f' > "$T/plain.prn"
+"$BRDECODE" "$T/plain.prn" "$T/d" 2> /dev/null
+[ "$(dump "$T/d-1.pbm")" = "P4 16 2
+00 00 aa 55" ]
+
+# HBP (the 730 filter): "@G", a 24-bit length and lines in the grammar of mode
+# 1030 (one edit with the byte 0xaa, then an empty line), "@F" ends the page
+printf '@PJL ENTER LANGUAGE = HBP\n@L\005@G\000\000\004\001\000\252\377@F@X' > "$T/hbp.prn"
+"$BRDECODE" "$T/hbp.prn" "$T/e" 2> /dev/null
+[ "$(dump "$T/e-1.pbm")" = "P4 8 2
+aa 00" ]

@@ -33,7 +33,14 @@ const size_t MAX_LINE_SIZE = 2000;
 // grammar in 16-bit units, and a two-byte line header: 0xff 0xff is an empty
 // line, otherwise a flag byte (always 0x30 in the captures) and the edit
 // count.
+// Two more formats of the older original filters: mode 0 is plain PCL raster
+// (ESC*b0m, then "<n>w" and n data bytes per line, a bare "w" is an empty
+// line; the mode9 filter), and HBP (@PJL ENTER LANGUAGE = HBP; the 730
+// filter), whose raster blocks are "@G", a 24-bit big-endian length and lines
+// in the grammar of mode 1030, the page ending with "@F".
 int raster_mode = 1030;
+bool hbp = false;
+size_t bytes_read = 0;
 
 FILE *in_file;
 std::vector<std::vector<uint8_t>> page;
@@ -60,6 +67,7 @@ uint8_t get() {
   int ch = getc(in_file);
   if (ch < 0)
     throw unexpected_eof();
+  ++bytes_read;
   return ch;
 }
 
@@ -152,6 +160,13 @@ void read_line() {
   page.push_back(line);
 }
 
+void read_line_of_mode_1030() {
+  const int saved = raster_mode;
+  raster_mode = 1030;
+  read_line();
+  raster_mode = saved;
+}
+
 void read_block() {
   unsigned count = get();
   count = count * 256 + get();
@@ -160,14 +175,49 @@ void read_block() {
   }
 }
 
+void read_hbp_block() {
+  size_t length = get();
+  length = length * 256 + get();
+  length = length * 256 + get();
+  const size_t end = bytes_read + length;
+  while (bytes_read < end) {
+    read_line_of_mode_1030();
+  }
+}
+
+void read_plain_line(unsigned length) {
+  line.resize(length);
+  for (unsigned i = 0; i < length; ++i)
+    line[i] = get();
+  page.push_back(line);
+}
+
 bool read_page() {
   bool in_esc = false;
   int ch;
   unsigned param = 0;
+  std::string tail;
 
   page.clear();
   line.clear();
   while ((ch = getc(in_file)) >= 0) {
+    ++bytes_read;
+    if (tail.size() > 40) tail.erase(0, 20);
+    tail += static_cast<char>(ch);
+    if (ch == '\n' && tail.size() >= 15
+        && tail.compare(tail.size() - 15, 15, "LANGUAGE = HBP\n") == 0) {
+      hbp = true;
+    }
+    if (hbp && ch == '@') {
+      int next = getc(in_file);
+      ++bytes_read;
+      if (next == 'G') {
+        read_hbp_block();
+      } else if (next == 'F') {
+        break;
+      }
+      continue;
+    }
     if (ch == '\f') {
       break;
     } else if (ch == 033) {
@@ -176,8 +226,11 @@ bool read_page() {
     } else if (in_esc && ch >= '0' && ch <= '9') {
       param = param * 10 + (ch - '0');
     } else if (in_esc && ch == 'm') {
-      if (param == 1030 || param == 1032)
+      if (param == 0 || param == 1030 || param == 1032)
         raster_mode = param;
+      param = 0;
+    } else if (in_esc && ch == 'w' && raster_mode == 0) {
+      read_plain_line(param);
       param = 0;
     } else if (in_esc && ch == 'w') {
       read_block();
