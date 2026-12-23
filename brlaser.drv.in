@@ -258,6 +258,14 @@ MediaType 11 "TRANSPARENCY/Transparencies"
       PCFileName "br7065dn.ppd"
     }
 
+    {
+      ModelName "DCP-7060D"
+      Attribute "NickName" "" "Brother DCP-7060D, $USING"
+      Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-7060D"
+      Attribute "APICADriver" "" "True"
+      PCFileName "br7060d.ppd"
+    }
+
     // [models 2130 duplex] (run-batch.py inserts new duplex models above this line)
   }
 }
