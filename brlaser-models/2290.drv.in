@@ -596,6 +596,14 @@
     PCFileName "brb7720dn.ppd"
   }
 
+  {
+    ModelName "DCP-B7500D series"
+    Attribute "NickName" "" "Brother DCP-B7500D series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-B7500D series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brb7500d.ppd"
+  }
+
   // [models 2290 49a0b077]
 }
 
