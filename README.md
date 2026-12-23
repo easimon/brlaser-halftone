@@ -199,6 +199,7 @@ models:
 | MFC-8510DN | Original and brlaser-screen jobs compared, all pages pixel-identical (59 jobs); without Send Fax |
 | MFC-8710DW | Same PPD as the MFC-8510DN apart from names; identical output; no jobs of its own; without Send Fax |
 | MFC-8712DW | Same PPD as the MFC-8510DN apart from names; identical output; no jobs of its own; without Send Fax |
+| MFC-8810DW | Same PPD as the MFC-8510DN apart from names; identical output; no jobs of its own; without Send Fax |
 
 "Same PPD apart from names" means the original PPDs differ only in names,
 IDs and, for the family 12 models, in the printer icon, dialog extension and the
