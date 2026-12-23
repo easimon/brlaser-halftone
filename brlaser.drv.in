@@ -519,7 +519,7 @@ Filter application/vnd.cups-raster 33 rastertobrlaser
     MediaSize FanFoldGermanLegal
     // Draft, Normal and Fine
     {
-      Option Resolution PickOne AnySetup 10
+      Option "Resolution/Print Quality" PickOne AnySetup 10
         Choice "300dpi/Draft" "$BR300_12/$BRLASER_JOB_STYLE 1>>setpagedevice"
         *Choice "300x600dpi/Normal" "$BR300X600_12/$BRLASER_JOB_STYLE 1>>setpagedevice"
         Choice "1200x600dpi/Fine" "$BRHQ_12/$BRLASER_JOB_STYLE 1>>setpagedevice"
@@ -543,7 +543,7 @@ Filter application/vnd.cups-raster 33 rastertobrlaser
     MediaSize FanFoldGermanLegal
     // Draft, Normal and Fine
     {
-      Option Resolution PickOne AnySetup 10
+      Option "Resolution/Print Quality" PickOne AnySetup 10
         Choice "300dpi/Draft" "$BR300_12/$BRLASER_JOB_STYLE 2>>setpagedevice"
         *Choice "300x600dpi/Normal" "$BR300X600_12P/$BRLASER_JOB_STYLE 2>>setpagedevice"
         Choice "600dpi/Fine" "$BR600_12/$BRLASER_JOB_STYLE 2>>setpagedevice"
@@ -575,7 +575,7 @@ Filter application/vnd.cups-raster 33 rastertobrlaser
     MediaSize 197x273mm
     // Draft, Normal and Fine
     {
-      Option Resolution PickOne AnySetup 10
+      Option "Resolution/Print Quality" PickOne AnySetup 10
         Choice "300dpi/Draft" "$BR300_12/$BRLASER_JOB_STYLE 3>>setpagedevice"
         *Choice "300x600dpi/Normal" "$BR300X600_12P/$BRLASER_JOB_STYLE 3>>setpagedevice"
         Choice "1200x600dpi/Fine" "$BRHQ_12/$BRLASER_JOB_STYLE 3>>setpagedevice"
@@ -608,7 +608,7 @@ Filter application/vnd.cups-raster 33 rastertobrlaser
     MediaSize 197x273mm
     // Draft, Normal and Fine
     {
-      Option Resolution PickOne AnySetup 10
+      Option "Resolution/Print Quality" PickOne AnySetup 10
         Choice "300dpi/Draft" "$BR300_12/$BRLASER_JOB_STYLE 1>>setpagedevice"
         *Choice "300x600dpi/Normal" "$BR300X600_12/$BRLASER_JOB_STYLE 1>>setpagedevice"
         Choice "1200x600dpi/Fine" "$BRHQ_12/$BRLASER_JOB_STYLE 1>>setpagedevice"
