@@ -112,6 +112,14 @@
     PCFileName "brl2680w.ppd"
   }
 
+  {
+    ModelName "DCP-7080"
+    Attribute "NickName" "" "Brother DCP-7080, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-7080"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7080.ppd"
+  }
+
   // [models 2300 2098017f]
 }
 
