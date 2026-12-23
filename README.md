@@ -114,6 +114,7 @@ models:
 | HL-2290 | Original and brlaser-screen jobs compared, all pages pixel-identical (50 jobs); without Sleep Time |
 | MFC-7895DW | Original and brlaser-screen jobs compared, all pages pixel-identical (61 jobs); without Send Fax |
 | MFC-L2770DW series | Same PPD as the MFC-7895DW apart from names; identical output; no jobs of its own; without Send Fax |
+| DCP-7195DW | Same PPD as the MFC-7895DW apart from names; identical output; no jobs of its own |
 
 "Same PPD apart from names" means the original PPDs differ only in names,
 IDs and, for the family 12 models, in the printer icon, dialog extension and the

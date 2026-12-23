@@ -1,5 +1,6 @@
 brlaser-screen (development)
     Code Changes:
+        Add the DCP-7195DW (rastertobrother2290; same PPD as the MFC-7895DW)
         Add the MFC-L2770DW series (rastertobrother2290; same PPD as the MFC-7895DW; without Send Fax)
         Add the MFC-7895DW (rastertobrother2290; compared against the original filter; without Send Fax)
         Add the HL-2290 (rastertobrother2290; compared against the original filter; without Sleep Time)

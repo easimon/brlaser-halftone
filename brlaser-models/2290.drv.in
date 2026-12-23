@@ -1244,6 +1244,14 @@
     PCFileName "brl2770dw.ppd"
   }
 
+  {
+    ModelName "DCP-7195DW"
+    Attribute "NickName" "" "Brother DCP-7195DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-7195DW"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7195dw.ppd"
+  }
+
   // [models 2290 e3a97f1e]
 }
 
