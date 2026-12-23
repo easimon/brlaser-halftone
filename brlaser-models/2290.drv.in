@@ -620,6 +620,14 @@
     PCFileName "brl2730dn.ppd"
   }
 
+  {
+    ModelName "MFC-L2730DW series"
+    Attribute "NickName" "" "Brother MFC-L2730DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L2730DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2730dw.ppd"
+  }
+
   // [models 2290 49a0b077]
 }
 
