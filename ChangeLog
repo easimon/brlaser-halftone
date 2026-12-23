@@ -1,5 +1,6 @@
 brlaser-screen (development)
     Code Changes:
+        Add the HL-1200 series (rastertobrother1200P; compared against the original filter)
         Add the HL-1110 series (rastertobrother1110P; compared against the original filter)
         Add the MFC-1810 series (rastertobrother1110; compared against the original filter; without Send Fax)
         Add the DCP-1510 series (rastertobrother1110; compared against the original filter)
