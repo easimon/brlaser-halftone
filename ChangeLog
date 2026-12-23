@@ -19,7 +19,7 @@ brlaser-screen (development)
         Add the HL-1110 series (rastertobrother1110P; compared against the original filter)
         Add the MFC-1810 series (rastertobrother1110; compared against the original filter; without Send Fax)
         Add the DCP-1510 series (rastertobrother1110; compared against the original filter)
-        Add the 300x600dpi raster mode of the original filters (resolution mode 3 and 4 in cupsInteger12): every 300 dpi pixel is doubled to 2x2 pixels, the original's edge smoothing fills half pixels at the steps of vertical edges, and the tile rows can be indexed at 300 dpi; no PPD uses it yet
+        Add the 300x600dpi raster mode of the original filters (resolution mode 3 and 4 in cupsInteger12): every 300 dpi pixel is doubled to 2x2 pixels, the original's edge smoothing fills half pixels at the steps of vertical edges, and the tile rows can be indexed at 300 dpi; used by the family 12 models
         Add the HL-2240D series (rastertobrother2130; compared against the original filter; without Sleep Time, HQ 1200 two-sided printing)
         Add the HL-2220 series (rastertobrother2130; compared against the original filter; without Sleep Time)
         Add the HL-2240 series (rastertobrother2130; compared against the original filter; without Sleep Time)

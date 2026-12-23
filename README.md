@@ -1,8 +1,11 @@
 # brlaser-screen
 
 This is a local fork of the open-source brlaser CUPS driver, focused on Brother
-monochrome laser printers that use Brother's `rastertobrother2130` filter. It
-currently generates PPDs for these models:
+monochrome laser printers that use Brother's `rastertobrother2130` filter, and
+the smaller family of the `rastertobrother1110`, `1110P`, `1200P` and `1210`
+filters (DCP-1510, HL-1110, HL-1200, DCP-1600 and later models; see
+[Family 12 models](#family-12-models)). It currently generates PPDs for these
+models:
 
 | Model | Evidence |
 | --- | --- |
@@ -57,6 +60,10 @@ currently generates PPDs for these models:
 | HL-1218W | Same PPD as the DCP-1610W series apart from names; identical output; no jobs of its own |
 | MFC-1910W series | Same PPD as the MFC-1910NW series apart from names; identical output; no jobs of its own; without Send Fax |
 | MFC-1919NW | Same PPD as the MFC-1910NW series apart from names; identical output; no jobs of its own; without Send Fax |
+
+"Same PPD apart from names" means the original PPDs differ only in names,
+IDs and, for the family 12 models, in the printer icon, dialog extension and the
+labels of the resolution option.
 
 The evidence is a comparison of the print data the original Brother driver and
 brlaser-screen produce for the same input. **None of these printers has been
@@ -137,6 +144,33 @@ The DCP-7055W 600-dpi modes have been compared against the original filter for
 all gray levels; its HQ Graphics mode has been compared on one test page.
 Update existing printer queues to the new PPD when upgrading from an earlier
 LUT-enabled PPD, and remove old blue-noise settings.
+
+## Family 12 models
+
+The DCP-1510, MFC-1810, HL-1110, HL-1200, HL-1208, DCP-1600, DCP-1608,
+DCP-1610W, DCP-1610NW, DCP-1618W, DCP-1619, HL-1210W, HL-1218W, MFC-1900,
+MFC-1906, MFC-1908, MFC-1910NW, MFC-1910W and MFC-1919NW models (rastertobrother1110,
+1110P, 1200P, 1210) differ from the first family:
+
+- They have no paper trays and no two-sided printing, only Plain and Recycled
+  paper, and a **Density Adjustment** option (Default, or -6 to +6; the
+  original's Custom value).
+- The default resolution is **300x600dpi**. The raster is 300 dpi and the
+  filter doubles it to 600 dpi, including the original's smoothing of vertical
+  edges, then halftones at 600 dpi. 300 dpi and HQ 1200 (the HL-1110 has a true
+  600 dpi mode instead) are also offered. The resolution option is titled
+  "Print Quality" (Draft, Normal, Fine) or "Resolution" (300 dpi, 600 dpi,
+  HQ 1200) as in the original PPD of the model.
+- The page sizes are those of the original PPD of the filter (4 for the DCP-1510,
+  MFC-1810 and HL-1110, 13 for the others, with margins of 12 pt).
+- **The original LUT files are required** (`0300-G12.bin`, `0300-T12.bin`,
+  `0600-G12.bin`, `0600-T12.bin`, `0300x0600-G12.bin`, `0300x0600-T12.bin`,
+  `HQ1200-G12.bin` and `HQ1200-T12.bin`, whichever the model uses). Unlike the
+  first family, no tables are generated for this family (unsupported for
+  now); without the files the filter reports an error. They are
+  looked up in the same directory as the others.
+- Not supported, as for the first family: Send Fax (`BROutput`, on the MFC-1810
+  and all MFC-19xx models), skipping blank pages and custom page sizes.
 
 ## Page sizes
 
