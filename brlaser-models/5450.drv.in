@@ -155,6 +155,14 @@
     PCFileName "br8810dw.ppd"
   }
 
+  {
+    ModelName "MFC-8910DW"
+    Attribute "NickName" "" "Brother MFC-8910DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-8910DW"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br8910dw.ppd"
+  }
+
   // [models 5450 5d33666b]
 }
 

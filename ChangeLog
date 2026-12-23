@@ -1,5 +1,6 @@
 brlaser-screen (development)
     Code Changes:
+        Add the MFC-8910DW (rastertobrother5450; same PPD as the MFC-8510DN; without Send Fax)
         Add the MFC-8810DW (rastertobrother5450; same PPD as the MFC-8510DN; without Send Fax)
         Add the MFC-8712DW (rastertobrother5450; same PPD as the MFC-8510DN; without Send Fax)
         Add the MFC-8710DW (rastertobrother5450; same PPD as the MFC-8510DN; without Send Fax)
