@@ -52,6 +52,13 @@ namespace {
 // mode 4 its rows are indexed on the 300 dpi grid.
 const unsigned kModeDoubled600 = 3;
 const unsigned kModeDoubled300Rows = 4;
+// Mode 5: true 1200 dpi (the "1200dpi" / "1200dpiFullSpeed" choices of the
+// 2290, 5000 and 5450 PPDs), as opposed to HQ 1200 (mode 2).
+const unsigned kModeTrue1200 = 5;
+const unsigned kMaxJobStyle = 7;
+// cupsInteger[8] flags: bit 0 = send the constant sleep settings (models of
+// styles 4-7 without a Sleep Time option).
+const unsigned kFlagAutosleep = 1;
 
 bool is_doubled_mode(unsigned mode) {
   return mode == kModeDoubled600 || mode == kModeDoubled300Rows;
@@ -131,9 +138,11 @@ page_params build_page_params(const cups_page_header2_t &header) {
     const char *pjl;
     int pcl_style1;
     int pcl_style3;
+    // Styles 4 and 6 (2290, 5000); only the sizes captured so far.
+    int pcl_style46;
   };
   static const std::map<std::string, size_info> sizes = {
-    { "A4", { "A4", 0, 26 } },
+    { "A4", { "A4", 0, 26, 26 } },
     { "Letter", { "LETTER", 0, 2 } },
     { "Legal", { "LEGAL", 0, 3 } },
     { "Executive", { "EXECUTIVE", 0, 1 } },
@@ -171,7 +180,20 @@ page_params build_page_params(const cups_page_header2_t &header) {
   // option or "Default" is chosen, and no density lines are sent.
   p.density_set = header.cupsInteger[11] != 0;
   p.density_adjust = p.density_set ? int(header.cupsInteger[11]) - 100 : 0;
-  p.style = header.cupsInteger[9] <= 3 ? int(header.cupsInteger[9]) : 0;
+  p.style = header.cupsInteger[9] <= kMaxJobStyle ? int(header.cupsInteger[9]) : 0;
+  p.true_1200 = header.cupsInteger[12] == kModeTrue1200;
+  p.quiet_mode = header.cupsInteger[1] != 0;
+  p.avoid_mailbox_full = header.cupsInteger[2] != 0;
+  p.autosleep = (header.cupsInteger[8] & kFlagAutosleep) != 0;
+  {
+    // Indexed by cupsInteger[3]: the PJL OUTBIN names the original filters
+    // send for the output bin option of the 5000 filter.
+    static const std::array<const char *, 8> bins = {{
+      "AUTO", "UPPER", "OPTIONALOUTPUTBIN1", "OPTIONALOUTPUTBIN2",
+      "OPTIONALOUTPUTBIN3", "OPTIONALOUTPUTBIN4", "ALLSTACKER", "ALLSORTER"
+    }};
+    p.outbin = bins[header.cupsInteger[3] < bins.size() ? header.cupsInteger[3] : 0];
+  }
   p.less_paper_curl = (header.cupsInteger[14] == 1);
   p.fix_intensity_up = (header.cupsInteger[14] == 2);
   p.transfer_level_up = header.cupsInteger[15] != 0;
@@ -188,7 +210,9 @@ page_params build_page_params(const cups_page_header2_t &header) {
   if (size_it != sizes.end()) {
     p.papersize = size_it->second.pjl;
     p.paper_pcl = p.style == 3 ? size_it->second.pcl_style3
-                : p.style == 1 ? size_it->second.pcl_style1 : 0;
+                : p.style == 1 ? size_it->second.pcl_style1
+                : (p.style == 4 || p.style == 6) ? size_it->second.pcl_style46
+                : 0;
   } else {
     fprintf(stderr, "WARNING: " PACKAGE ": Unknown page size \"%s\"; "
                     "sending PAPER = A4.\n", header.cupsPageSizeName);
@@ -323,7 +347,7 @@ int main(int argc, char *argv[]) {
         dump_page_header(header);
         return 1;
       }
-      if (header.cupsInteger[9] > 3) {
+      if (header.cupsInteger[9] > kMaxJobStyle) {
         fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Invalid job style in "
                         "raster header: %u.\n", job.pages() + 1,
                 header.cupsInteger[9]);
@@ -462,11 +486,15 @@ int main(int argc, char *argv[]) {
         const int width = header.cupsWidth;
         const int bytes_per_line = header.cupsBytesPerLine;
         const bool invert = (header.cupsColorSpace == CUPS_CSPACE_W);
-        const int padded_width = pad.left + width + pad.right;
+        int padded_width = pad.left + width + pad.right;
         if (padded_width > 80000) {
           fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Padded line too wide.\n",
                   job.pages() + 1);
           return 1;
+        }
+        if (header.cupsInteger[9] >= 4 && header.HWResolution[0] == 1200) {
+          // Mode 1032 lines are a whole number of 16-bit words.
+          padded_width = (padded_width + 15) & ~15;
         }
         linesize = (padded_width + 7) / 8;
         dither->start_page(pad.left, pad.top);

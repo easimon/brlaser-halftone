@@ -136,6 +136,13 @@ add_test(test_job test_job)
 add_test(test_dither test_dither)
 add_test(test_smooth test_smooth)
 
+add_test(NAME build_brdecode
+  COMMAND "${CMAKE_COMMAND}" --build "${PROJECT_BINARY_DIR}" --target brdecode)
+set_tests_properties(build_brdecode PROPERTIES FIXTURES_SETUP brdecode)
+add_test(NAME test_brdecode
+  COMMAND sh "${PROJECT_SOURCE_DIR}/test/test_brdecode.sh" "$<TARGET_FILE:brdecode>")
+set_tests_properties(test_brdecode PROPERTIES FIXTURES_REQUIRED brdecode)
+
 find_program(PYTHON3_EXECUTABLE NAMES python3)
 if(PYTHON3_EXECUTABLE)
   add_test(NAME test_lut_to_png COMMAND "${PYTHON3_EXECUTABLE}"

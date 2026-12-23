@@ -119,6 +119,86 @@ const lest::test specification[] = {
     EXPECT(has(s3, "\033&l0S\033&l26A\033&u1200D\033*t1200R\033&l7H\033&l1X"));
   },
 
+  "Job styles 4 to 7 write the headers of the 2290, 2300, 5000 and 5450 filters",
+  [] {
+    auto header = [](int style, int resolution, bool true_1200,
+                     const std::function<void(page_params &)> &tweak) {
+      tempfile f;
+      page_params p = { };
+      p.resolution = resolution;
+      p.style = style;
+      p.true_1200 = true_1200;
+      p.paper_pcl = style == 4 || style == 6 ? 26 : 0;
+      p.sourcetray = "AUTO";
+      p.sourcetray_pcl = "\033&l7H";
+      p.mediatype = "REGULAR";
+      p.papersize = "A4";
+      p.outbin = "AUTO";
+      p.num_copies = 1;
+      tweak(p);
+      {
+        job j(f.file(), "name");
+        j.encode_page(p, 1, resolution == 1200 ? 8 : 4,
+                      [](std::vector<uint8_t> &) { return true; });
+      }
+      std::vector<uint8_t> d = f.data();
+      return std::string(d.begin(), d.end());
+    };
+    auto none = [](page_params &) { };
+    auto has = [](const std::string &s, const char *text) {
+      return s.find(text) != std::string::npos;
+    };
+    // 2290: resolution names, constant transfer level, MEDIATYPECHECK OFF,
+    // OUTBIN, no PJL PAPER; ESC&u ESC*t then the paper code.
+    std::string s4 = header(4, 600, false, none);
+    EXPECT(has(s4, "@PJL SET RESOLUTION = 600\n@PJL SET ECONOMODE = OFF\n"
+                   "@PJL SET LESSPAPERCURL=OFF\n@PJL SET FIXINTENSITYUP=OFF\n"
+                   "@PJL SET TRANSFERLEVELUP=ON\n@PJL TRANSFERLEVEL=0\n"
+                   "@PJL SET MEDIATYPECHECK = OFF\n@PJL SET MEDIATYPE = REGULAR\n"
+                   "@PJL SET OUTBIN = AUTO\n@PJL SET ORIENTATION = PORTRAIT\n"
+                   "@PJL SET PAGEPROTECT = AUTO\n"));
+    EXPECT(!has(s4, "SET PAPER ="));
+    EXPECT(!has(s4, "AUTOSLEEP"));
+    EXPECT(has(s4, "\033E\033&l0S\033&u600D\033*t600R\033&l26A\033&l7H\033&l1X\033*b1030m"));
+    EXPECT(has(header(4, 600, false, [](page_params &p) { p.quiet_mode = true; }),
+               "@PJL SET ECONOMODE = OFF\n@PJL SET QUIETMODE = ON\n@PJL SET LESSPAPERCURL=OFF\n"));
+    EXPECT(has(header(4, 600, false, [](page_params &p) { p.autosleep = true; }),
+               "@PJL SET MEDIATYPE = REGULAR\n@PJL DEFAULT AUTOSLEEP = ON\n"
+               "@PJL DEFAULT TIMEOUTSLEEP = 1\n@PJL SET AUTOSLEEP = ON\n"
+               "@PJL SET TIMEOUTSLEEP = 1\n@PJL SET OUTBIN"));
+    // The 1200 dpi modes use mode 1032 and the names HQ1200 / TR1200.
+    std::string hq = header(4, 1200, false, none);
+    EXPECT(has(hq, "@PJL SET RESOLUTION = HQ1200\n@PJL SET PAPERFEEDSPEED = FULL\n"));
+    EXPECT(has(hq, "\033*b1032m"));
+    EXPECT(has(header(4, 1200, true, none), "@PJL SET RESOLUTION = TR1200\n"));
+    // 2300: numeric resolution, PJL PAPER, nothing extra in PCL.
+    std::string s5 = header(5, 1200, false, none);
+    EXPECT(has(s5, "@PJL SET RESOLUTION = 1200\n@PJL SET PAPERFEEDSPEED = FULL\n"));
+    EXPECT(has(s5, "@PJL SET ORIENTATION = PORTRAIT\n@PJL SET PAPER = A4\n"));
+    EXPECT(has(s5, "\033E\033&l0S\033&l7H\033&l1X\033*b1032m"));
+    EXPECT(!has(s5, "MEDIATYPECHECK"));
+    // 5000: MEDIATYPECHECK ON, mailbox and output bin, ESC&l26A only.
+    std::string s6 = header(6, 600, false, [](page_params &p) {
+      p.avoid_mailbox_full = true;
+      p.outbin = "OPTIONALOUTPUTBIN2";
+    });
+    EXPECT(has(s6, "@PJL SET MEDIATYPECHECK = ON\n@PJL SET MEDIATYPE = REGULAR\n"
+                   "@PJL SET AVOIDMAILBOXFULL = ON\n@PJL SET OUTBIN = OPTIONALOUTPUTBIN2\n"));
+    EXPECT(has(s6, "\033E\033&l0S\033&l26A\033&l7H\033&l1X"));
+    EXPECT(!has(s6, "&u600D"));
+    // 5450: PAPERFEEDSPEED at every resolution, HALF at true 1200 dpi, the
+    // transfer level follows "Reduce Ghosting", PJL PAPER.
+    std::string s7 = header(7, 600, false, none);
+    EXPECT(has(s7, "@PJL SET RESOLUTION = 600\n@PJL SET PAPERFEEDSPEED = FULL\n"
+                   "@PJL SET ECONOMODE = OFF\n@PJL SET LESSPAPERCURL=OFF\n"
+                   "@PJL SET FIXINTENSITYUP=OFF\n@PJL SET TRANSFERLEVELUP=OFF\n"
+                   "@PJL SET MEDIATYPE = REGULAR\n"));
+    EXPECT(!has(s7, "TRANSFERLEVEL=0"));
+    EXPECT(has(header(7, 1200, true, none), "@PJL SET PAPERFEEDSPEED = HALF\n"));
+    EXPECT(has(header(7, 600, false, [](page_params &p) { p.transfer_level_up = true; }),
+               "@PJL SET TRANSFERLEVELUP=ON\n@PJL SET MEDIATYPE"));
+  },
+
   "Family 12 styles repeat the resolution and copies commands per page",
   [] {
     auto two_pages = [](int style) {
@@ -146,6 +226,9 @@ const lest::test specification[] = {
     EXPECT(!has(two_pages(1), "&u"));
     EXPECT(has(two_pages(2), "\f\033&u600D\033*t600R\033&l1X\033*b1030m"));
     EXPECT(!has(two_pages(0), "\f\033&l1X"));
+    // Styles 4-7 repeat only the copies command.
+    EXPECT(has(two_pages(4), "\f\033&l1X\033*b1030m"));
+    EXPECT(!has(two_pages(4), "\f\033&u"));
   },
 
   "Density lines are sent only when a density is set",

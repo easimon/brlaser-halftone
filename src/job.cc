@@ -17,6 +17,7 @@
 
 #include "job.h"
 #include <assert.h>
+#include <assert.h>
 #include <algorithm>
 #include <vector>
 #include "line.h"
@@ -64,11 +65,33 @@ void job::end_job() {
 //   style 2 (1110P): like style 1 without PJL RESOLUTION; PCL ESC&u<res>D and
 //           ESC*t<res>R after the duplex command.
 //   style 3 (1200P): like style 2 without PJL PAPER; PCL paper size ESC&l<n>A.
+//   style 4 (2290): like style 1 with the resolution names HQ1200/TR1200,
+//           QUIETMODE, MEDIATYPECHECK = OFF, OUTBIN, no PJL PAPER, and in PCL
+//           ESC&u<res>D ESC*t<res>R followed by ESC&l<n>A.
+//   style 5 (2300): like style 1 (numeric resolution) with QUIETMODE and
+//           PJL PAPER only.
+//   style 6 (5000): like style 4 with MEDIATYPECHECK = ON, AVOIDMAILBOXFULL,
+//           the selected OUTBIN and no ESC&u/ESC*t.
+//   style 7 (5450): numeric resolution, PAPERFEEDSPEED at every resolution
+//           (HALF at true 1200 dpi), TRANSFERLEVELUP from "Reduce Ghosting",
+//           PJL PAPER only.
 void job::write_page_header() {
   const int style = page_params_.style;
+  const bool named_resolution = style == 4 || style == 6;
+  const bool constant_transfer = style >= 1 && style <= 6;
+  const bool has_sleep_lines = (style >= 1 && style <= 3)
+                               || (style >= 4 && page_params_.autosleep);
+  const bool has_pjl_paper = style == 0 || style == 1 || style == 2
+                             || style == 5 || style == 7;
+  const bool has_pjl_resolution = style == 0 || style == 1 || style >= 4;
   fprintf(out_, "\033%%-12345X@PJL\n");
-  if (style == 0 || style == 1) {
-    fprintf(out_, "@PJL SET RESOLUTION = %d\n", page_params_.resolution);
+  if (has_pjl_resolution) {
+    if (named_resolution && page_params_.resolution == 1200) {
+      fprintf(out_, "@PJL SET RESOLUTION = %s\n",
+              page_params_.true_1200 ? "TR1200" : "HQ1200");
+    } else {
+      fprintf(out_, "@PJL SET RESOLUTION = %d\n", page_params_.resolution);
+    }
   }
   if (style == 0) {
     // The original driver sends FULL at every resolution; HALF is only
@@ -76,23 +99,34 @@ void job::write_page_header() {
     fprintf(out_, "@PJL SET PAPERFEEDSPEED = %s\n",
             (page_params_.resolution == 1200 && !page_params_.page_speed)
                 ? "HALF" : "FULL");
-  } else if (style == 1 && page_params_.resolution == 1200) {
+  } else if (style == 7) {
+    fprintf(out_, "@PJL SET PAPERFEEDSPEED = %s\n",
+            page_params_.true_1200 ? "HALF" : "FULL");
+  } else if ((style == 1 || style >= 4) && page_params_.resolution == 1200) {
     fprintf(out_, "@PJL SET PAPERFEEDSPEED = FULL\n");
   }
   fprintf(out_, "@PJL SET ECONOMODE = %s\n",
           page_params_.economode ? "ON" : "OFF");
+  if ((style == 4 || style == 5 || style == 6) && page_params_.quiet_mode) {
+    fprintf(out_, "@PJL SET QUIETMODE = ON\n");
+  }
   fprintf(out_, "@PJL SET LESSPAPERCURL=%s\n",
           page_params_.less_paper_curl ? "ON" : "OFF");
   fprintf(out_, "@PJL SET FIXINTENSITYUP=%s\n",
           page_params_.fix_intensity_up ? "ON" : "OFF");
-  if (style == 0) {
+  if (style == 0 || style == 7) {
     fprintf(out_, "@PJL SET TRANSFERLEVELUP=%s\n",
             page_params_.transfer_level_up ? "ON" : "OFF");
+  }
+  if (style == 0) {
     fprintf(out_, "@PJL SET SOURCETRAY = %s\n",
             page_params_.sourcetray.c_str());
-  } else {
+  } else if (constant_transfer) {
     fprintf(out_, "@PJL SET TRANSFERLEVELUP=ON\n");
     fprintf(out_, "@PJL TRANSFERLEVEL=0\n");
+  }
+  if (style == 4 || style == 6) {
+    fprintf(out_, "@PJL SET MEDIATYPECHECK = %s\n", style == 4 ? "OFF" : "ON");
   }
   fprintf(out_, "@PJL SET MEDIATYPE = %s\n",
           page_params_.mediatype.c_str());
@@ -100,14 +134,21 @@ void job::write_page_header() {
     fprintf(out_, "@PJL SET DENSITY = %d\n", page_params_.density_adjust);
     fprintf(out_, "@PJL SET DEVBIASADJUST = %d\n", page_params_.density_adjust);
   }
-  if (style != 0) {
+  if (has_sleep_lines) {
     fprintf(out_, "@PJL DEFAULT AUTOSLEEP = ON\n");
     fprintf(out_, "@PJL DEFAULT TIMEOUTSLEEP = 1\n");
     fprintf(out_, "@PJL SET AUTOSLEEP = ON\n");
     fprintf(out_, "@PJL SET TIMEOUTSLEEP = 1\n");
   }
+  if (style == 6) {
+    fprintf(out_, "@PJL SET AVOIDMAILBOXFULL = %s\n",
+            page_params_.avoid_mailbox_full ? "ON" : "OFF");
+  }
+  if (style == 4 || style == 6) {
+    fprintf(out_, "@PJL SET OUTBIN = %s\n", page_params_.outbin.c_str());
+  }
   fprintf(out_, "@PJL SET ORIENTATION = PORTRAIT\n");
-  if (style != 3) {
+  if (has_pjl_paper) {
     fprintf(out_, "@PJL SET PAPER = %s\n", page_params_.papersize.c_str());
   }
   fprintf(out_, "@PJL SET PAGEPROTECT = AUTO\n");
@@ -120,6 +161,10 @@ void job::write_page_header() {
     fputs(page_params_.tumble ? "\033&l2S" : "\033&l1S", out_);
   } else {
     fputs("\033&l0S", out_);
+  }
+  if (style == 4) {
+    fprintf(out_, "\033&u%dD\033*t%dR", page_params_.resolution,
+            page_params_.resolution);
   }
   if (page_params_.paper_pcl) {
     fprintf(out_, "\033&l%dA", page_params_.paper_pcl);
@@ -153,12 +198,23 @@ void job::encode_page(const page_params &page_params,
   } else if (pages_ > 1 && page_params_.style != 0) {
     // The 1110/1110P/1200P/1210 filters repeat the resolution and copies
     // commands in front of every further page.
-    if (page_params_.style >= 2) {
+    if (page_params_.style == 2 || page_params_.style == 3) {
       fprintf(out_, "\033&u%dD\033*t%dR", page_params_.resolution,
               page_params_.resolution);
     }
     fprintf(out_, "\033&l%dX", std::max(1, page_params_.num_copies));
   }
+
+  // The 1200 dpi modes of styles 4-7 use mode 1032 (16-bit units).
+  const bool words = page_params_.style >= 4 && page_params_.resolution == 1200;
+  assert(!words || linesize % 2 == 0);
+  auto absolute = [words](const std::vector<uint8_t> &l) {
+    return words ? encode_line_words(l) : encode_line(l);
+  };
+  auto delta = [words](const std::vector<uint8_t> &l,
+                       const std::vector<uint8_t> &r) {
+    return words ? encode_line_words(l, r) : encode_line(l, r);
+  };
 
   std::vector<uint8_t> line(linesize);
   std::vector<uint8_t> reference(linesize);
@@ -167,10 +223,10 @@ void job::encode_page(const page_params &page_params,
   if (!nextline(line)) {
     return;
   }
-  block.add_line(encode_line(line));
+  block.add_line(absolute(line));
   std::swap(line, reference);
 
-  fputs("\033*b1030m", out_);
+  fputs(words ? "\033*b1032m" : "\033*b1030m", out_);
 
   // XXX brother driver uses 128 lines per band
   const int lines_per_band = 64;
@@ -179,12 +235,12 @@ void job::encode_page(const page_params &page_params,
     std::vector<uint8_t> encoded;
     if (i % lines_per_band == 0) {
       block.flush(out_);
-      encoded = encode_line(line);
+      encoded = absolute(line);
     } else {
-      encoded = encode_line(line, reference);
+      encoded = delta(line, reference);
       if (!block.line_fits(encoded.size())) {
         block.flush(out_);
-        encoded = encode_line(line);
+        encoded = absolute(line);
       }
     }
     block.add_line(std::move(encoded));

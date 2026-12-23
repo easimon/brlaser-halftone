@@ -40,8 +40,16 @@ struct page_params {
   bool density_set;
   // Job style, see write_page_header: 0 is the style of the
   // rastertobrother2130 family, 1-3 those of rastertobrother1110/1210, 1110P
-  // and 1200P.
+  // and 1200P, 4-7 those of rastertobrother2290, 2300, 5000 and 5450.
   int style;
+  // True 1200 dpi (not HQ 1200); only styles 4-7.
+  bool true_1200;
+  // Styles 4-7: QUIETMODE, AVOIDMAILBOXFULL, the constant sleep lines of
+  // models without a Sleep Time option, and the PJL OUTBIN name.
+  bool quiet_mode;
+  bool avoid_mailbox_full;
+  bool autosleep;
+  std::string outbin;
   // PCL paper size code (ESC&l<n>A) sent by some styles, 0 for none.
   int paper_pcl;
   std::string sourcetray;
@@ -62,6 +70,11 @@ struct page_params {
       && density_adjust == o.density_adjust
       && density_set == o.density_set
       && style == o.style
+      && true_1200 == o.true_1200
+      && quiet_mode == o.quiet_mode
+      && avoid_mailbox_full == o.avoid_mailbox_full
+      && autosleep == o.autosleep
+      && outbin == o.outbin
       && paper_pcl == o.paper_pcl
       && sourcetray == o.sourcetray
       && sourcetray_pcl == o.sourcetray_pcl

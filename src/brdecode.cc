@@ -27,6 +27,14 @@ namespace {
 
 const size_t MAX_LINE_SIZE = 2000;
 
+// Raster mode of the current page, from ESC*b<mode>m. Mode 1030 has 8-bit
+// units and a one-byte edit count per line. Mode 1032 (the 1200 dpi modes of
+// the rastertobrother2290, 2300, 5000 and 5450 filters) has the same edit
+// grammar in 16-bit units, and a two-byte line header: 0xff 0xff is an empty
+// line, otherwise a flag byte (always 0x30 in the captures) and the edit
+// count.
+int raster_mode = 1030;
+
 FILE *in_file;
 std::vector<std::vector<uint8_t>> page;
 std::vector<uint8_t> line;
@@ -65,6 +73,10 @@ unsigned read_overflow() {
   return sum;
 }
 
+size_t unit() {
+  return raster_mode == 1032 ? 2 : 1;
+}
+
 void read_repeat(uint8_t cmd) {
   uint16_t offset = (cmd >> 5) & 3;
   if (offset == 3)
@@ -73,16 +85,19 @@ void read_repeat(uint8_t cmd) {
   if (count == 31)
     count += read_overflow();
   count += 2;
-  uint8_t data = get();
+  uint8_t data[2];
+  for (size_t i = 0; i < unit(); ++i)
+    data[i] = get();
 
-  size_t end = line_offset + offset + count;
+  size_t end = (line_offset + offset + count) * unit();
   if (end > line.size()) {
     if (end > MAX_LINE_SIZE)
       throw line_overflow();
     line.resize(end);
   }
   line_offset += offset;
-  std::fill_n(line.begin() + line_offset, count, data);
+  for (size_t i = 0; i < count; ++i)
+    std::copy_n(data, unit(), line.begin() + (line_offset + i) * unit());
   line_offset += count;
 }
 
@@ -95,14 +110,14 @@ void read_substitute(uint8_t cmd) {
     count += read_overflow();
   count += 1;
 
-  size_t end = line_offset + offset + count;
+  size_t end = (line_offset + offset + count) * unit();
   if (end > line.size()) {
     if (end > MAX_LINE_SIZE)
       throw line_overflow();
     line.resize(end);
   }
   line_offset += offset;
-  std::generate_n(line.begin() + line_offset, count, get);
+  std::generate_n(line.begin() + line_offset * unit(), count * unit(), get);
   line_offset += count;
 }
 
@@ -116,8 +131,17 @@ void read_edit() {
 }
 
 void read_line() {
-  uint8_t num_edits = get();
-  if (num_edits == 255) {
+  bool empty;
+  uint8_t num_edits;
+  if (raster_mode == 1032) {
+    uint8_t flags = get();
+    num_edits = get();
+    empty = flags == 255 && num_edits == 255;
+  } else {
+    num_edits = get();
+    empty = num_edits == 255;
+  }
+  if (empty) {
     line.clear();
   } else {
     line_offset = 0;
@@ -139,6 +163,7 @@ void read_block() {
 bool read_page() {
   bool in_esc = false;
   int ch;
+  unsigned param = 0;
 
   page.clear();
   line.clear();
@@ -147,8 +172,16 @@ bool read_page() {
       break;
     } else if (ch == 033) {
       in_esc = true;
+      param = 0;
+    } else if (in_esc && ch >= '0' && ch <= '9') {
+      param = param * 10 + (ch - '0');
+    } else if (in_esc && ch == 'm') {
+      if (param == 1030 || param == 1032)
+        raster_mode = param;
+      param = 0;
     } else if (in_esc && ch == 'w') {
       read_block();
+      param = 0;
     } else if (in_esc && (ch >= 'A' && ch <= 'Z')) {
       in_esc = false;
     }

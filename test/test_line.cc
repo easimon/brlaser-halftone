@@ -142,6 +142,24 @@ const lest::test specification[] = {
     vec ref(line.size(), 0);
     EXPECT(encode_line(line, ref) == expected);
   },
+  "Mode 1032 lines have a two-byte header and 16-bit units",
+  [] {
+    // An empty line is ff ff.
+    EXPECT(( encode_line_words(vec{0,0,0,0}) == (vec{0xFF, 0xFF}) ));
+    EXPECT(( encode_line_words(vec{0,0,0,0}, vec{0,0,0,0}) == (vec{0xFF, 0xFF}) ));
+    // An absolute line is one substitute of two words.
+    EXPECT(( encode_line_words(vec{0x12,0x34,0x56,0x78})
+             == (vec{0x30, 1, sub(0, 1), 0x12, 0x34, 0x56, 0x78}) ));
+    // Only the changed word is sent: skip one word, substitute one.
+    EXPECT(( encode_line_words(vec{0xaa,0xbb,0xcc,0xdd}, vec{0xaa,0xbb,0,0})
+             == (vec{0x30, 1, sub(1, 0), 0xcc, 0xdd}) ));
+    // A repeated word is one repeat with a two-byte value.
+    EXPECT(( encode_line_words(vec{0xab,0xcd,0xab,0xcd,0xab,0xcd,0xab,0xcd}, vec(8, 0))
+             == (vec{0x30, 1, rep(0, 2), 0xab, 0xcd}) ));
+    // A word that differs in one byte only is a whole-word difference.
+    EXPECT(( encode_line_words(vec{0x00,0x01}, vec{0x00,0x00})
+             == (vec{0x30, 1, sub(0, 0), 0x00, 0x01}) ));
+  },
 };
 
 

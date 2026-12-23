@@ -33,6 +33,17 @@ void write_overflow(int value, vector<uint8_t> *out) {
   }
 }
 
+// Data items of an edit: one byte in mode 1030, a big-endian 16-bit word in
+// mode 1032.
+void put_unit(uint8_t value, vector<uint8_t> *out) {
+  out->push_back(value);
+}
+
+void put_unit(uint16_t value, vector<uint8_t> *out) {
+  out->push_back(value >> 8);
+  out->push_back(value & 255);
+}
+
 template <typename Iterator>
 void write_substitute(int offset,
                       Iterator first,
@@ -51,10 +62,13 @@ void write_substitute(int offset,
   out->push_back((offset_low << 3) | count_low);
   write_overflow(offset - offset_max, out);
   write_overflow(count - count_max, out);
-  out->insert(out->end(), first, last);
+  for (; first != last; ++first) {
+    put_unit(*first, out);
+  }
 }
 
-void write_repeat(int offset, int count, int value, vector<uint8_t> *out) {
+template <typename Unit>
+void write_repeat(int offset, int count, Unit value, vector<uint8_t> *out) {
   assert(offset >= 0);
   assert(offset < 10000);
   assert(count >= 2);
@@ -69,12 +83,13 @@ void write_repeat(int offset, int count, int value, vector<uint8_t> *out) {
   out->push_back(128 | (offset_low << 5) | count_low);
   write_overflow(offset - offset_max, out);
   write_overflow(count - count_max, out);
-  out->push_back(value);
+  put_unit(value, out);
 }
 
 
-bool all_zeros(const vector<uint8_t> &buf) {
-  return std::none_of(buf.begin(), buf.end(), [](uint8_t b) { return b; });
+template <typename Unit>
+bool all_zeros(const vector<Unit> &buf) {
+  return std::none_of(buf.begin(), buf.end(), [](Unit b) { return b; });
 }
 
 template <typename Iterator1, typename Iterator2>
@@ -122,24 +137,52 @@ int substitute_length(Iterator1 first1, Iterator1 last1, Iterator2 first2) {
   return std::distance(first1, last1);
 }
 
-size_t reserve_size(const vector<uint8_t> &line) {
+template <typename Unit>
+size_t reserve_size(const vector<Unit> &line) {
   // Big enough to store the line uncompressed together with an Substitute
   // command with many overflow bytes.
-  return line.size() + 16;
+  return line.size() * sizeof(Unit) + 16;
 }
 
-}  // namespace
+// Mode 1030 lines start with the edit count; an empty line is 0xFF. Mode 1032
+// lines have a two-byte header: 0x30 and the edit count, or 0xFF 0xFF for an
+// empty line.
+void start_line(const vector<uint8_t> &, vector<uint8_t> *out) {
+  out->push_back(0);
+}
 
-vector<uint8_t> encode_line(const vector<uint8_t> &line,
-                            const vector<uint8_t> &reference) {
+void start_line(const vector<uint16_t> &, vector<uint8_t> *out) {
+  out->push_back(0x30);
+  out->push_back(0);
+}
+
+void set_edit_count(const vector<uint8_t> &, int count, vector<uint8_t> *out) {
+  (*out)[0] = count;
+}
+
+void set_edit_count(const vector<uint16_t> &, int count, vector<uint8_t> *out) {
+  (*out)[1] = count;
+}
+
+vector<uint8_t> empty_line(const vector<uint8_t> &) {
+  return vector<uint8_t>(1, 0xFF);
+}
+
+vector<uint8_t> empty_line(const vector<uint16_t> &) {
+  return vector<uint8_t>(2, 0xFF);
+}
+
+template <typename Unit>
+vector<uint8_t> encode_delta(const vector<Unit> &line,
+                             const vector<Unit> &reference) {
   assert(line.size() == reference.size());
   if (all_zeros(line)) {
-    return vector<uint8_t>(1, 0xFF);
+    return empty_line(line);
   }
 
   vector<uint8_t> output;
   output.reserve(reserve_size(line));
-  output.push_back(0);  // first byte is the edit count
+  start_line(line, &output);
 
   const uint8_t max_edits = 254;
   int num_edits = 0;
@@ -177,17 +220,48 @@ vector<uint8_t> encode_line(const vector<uint8_t> &line,
   }
 
   assert(num_edits <= max_edits);
-  output[0] = num_edits;
+  set_edit_count(line, num_edits, &output);
   return output;
 }
 
-vector<uint8_t> encode_line(const vector<uint8_t> &line) {
+template <typename Unit>
+vector<uint8_t> encode_absolute(const vector<Unit> &line) {
   if (all_zeros(line)) {
-    return vector<uint8_t>(1, 0xFF);
+    return empty_line(line);
   }
   vector<uint8_t> buf;
   buf.reserve(reserve_size(line));
-  buf.push_back(1);
+  start_line(line, &buf);
+  set_edit_count(line, 1, &buf);
   write_substitute(0, line.begin(), line.end(), &buf);
   return buf;
+}
+
+vector<uint16_t> to_words(const vector<uint8_t> &bytes) {
+  assert(bytes.size() % 2 == 0);
+  vector<uint16_t> words(bytes.size() / 2);
+  for (size_t i = 0; i < words.size(); ++i) {
+    words[i] = (bytes[2 * i] << 8) | bytes[2 * i + 1];
+  }
+  return words;
+}
+
+}  // namespace
+
+vector<uint8_t> encode_line(const vector<uint8_t> &line,
+                            const vector<uint8_t> &reference) {
+  return encode_delta(line, reference);
+}
+
+vector<uint8_t> encode_line(const vector<uint8_t> &line) {
+  return encode_absolute(line);
+}
+
+vector<uint8_t> encode_line_words(const vector<uint8_t> &line,
+                                  const vector<uint8_t> &reference) {
+  return encode_delta(to_words(line), to_words(reference));
+}
+
+vector<uint8_t> encode_line_words(const vector<uint8_t> &line) {
+  return encode_absolute(to_words(line));
 }
