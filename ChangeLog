@@ -1,5 +1,6 @@
 brlaser-screen (development)
     Code Changes:
+        Add the MFC-L5700DW series (rastertobrother5000; same PPD as the MFC-8530DN; without Send Fax)
         Add the MFC-L5750DW series (rastertobrother5000; same PPD as the MFC-8530DN; without Send Fax)
         Add the DCP-L5602DN (rastertobrother5000; same PPD as the MFC-8530DN)
         Add the DCP-L5650DN series (rastertobrother5000; same PPD as the MFC-8530DN)
