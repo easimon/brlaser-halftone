@@ -30,6 +30,7 @@ currently generates PPDs for these models:
 | MFC-7360 | Original and brlaser-screen jobs compared, all pages pixel-identical (20 jobs) |
 | MFC-7365DN | Original and brlaser-screen jobs compared, all pages pixel-identical (30 jobs) |
 | MFC-7460DN | Original and brlaser-screen jobs compared, all pages pixel-identical (30 jobs) |
+| MFC-7360N | Original and brlaser-screen jobs compared, all pages pixel-identical (20 jobs) |
 
 The evidence is a comparison of the print data the original Brother driver and
 brlaser-screen produce for the same input. **None of these printers has been

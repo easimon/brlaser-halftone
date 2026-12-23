@@ -268,6 +268,14 @@ MediaType 11 "TRANSPARENCY/Transparencies"
     PCFileName "br7360.ppd"
   }
 
+  {
+    ModelName "MFC-7360N"
+    Attribute "NickName" "" "Brother MFC-7360N, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-7360N"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7360n.ppd"
+  }
+
   // [models 2130 simplex] (run-batch.py inserts new simplex models above this line)
 
   // Duplex models. The original PPD allows duplex only on A4, Letter, Legal
