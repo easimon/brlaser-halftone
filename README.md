@@ -39,6 +39,7 @@ currently generates PPDs for these models:
 | HL-2220 series | Original and brlaser-screen jobs compared, all pages pixel-identical (20 jobs); without Sleep Time |
 | HL-2240D series | Original and brlaser-screen jobs compared, all pages pixel-identical (29 jobs); without Sleep Time, HQ 1200 two-sided printing |
 | DCP-1510 series | Original and brlaser-screen jobs compared, all pages pixel-identical (16 jobs) |
+| MFC-1810 series | Original and brlaser-screen jobs compared, all pages pixel-identical (16 jobs); without Send Fax |
 
 The evidence is a comparison of the print data the original Brother driver and
 brlaser-screen produce for the same input. **None of these printers has been
