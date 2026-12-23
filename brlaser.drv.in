@@ -128,12 +128,9 @@ MediaType 11 "TRANSPARENCY/Transparencies"
 // MediaSize EnvYou4
 // MediaSize EnvChou3
 
+// rastertobrother2130 family (LUT family 09). Options shared by all its models.
+// Settings made in an outer block apply to the models nested in it.
 {
-  ModelName "DCP-7055W"
-  Attribute "NickName" "" "Brother DCP-7055W, $USING"
-  Attribute "1284DeviceID" "" "MFG:Brother;CMD:PJL,HBP;MDL:DCP-7055W;CLS:PRINTER;CID:Brother Laser Type1;"
-  Attribute "APICADriver" "" "True"
-
   // Input trays are model specific. The number is the MediaPosition value and
   // selects the PJL SOURCETRAY name and the PCL tray command in src/main.cc
   // (0 AUTO, 1-5 T1-T5, 6 MP, 7 MANUAL). macOS adds its own "Auto Select"
@@ -166,5 +163,46 @@ MediaType 11 "TRANSPARENCY/Transparencies"
     *Choice False/Off "<</$BRLASER_REDUCE_GHOSTING 0>>setpagedevice"
     Choice True/On "<</$BRLASER_REDUCE_GHOSTING 1>>setpagedevice"
 
-  PCFileName "br7055w.ppd"
+  // Simplex models.
+  {
+    ModelName "DCP-7055W"
+    Attribute "NickName" "" "Brother DCP-7055W, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;CMD:PJL,HBP;MDL:DCP-7055W;CLS:PRINTER;CID:Brother Laser Type1;"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7055w.ppd"
+  }
+
+  // Duplex models. The original PPD allows duplex only on A4, Letter, Legal
+  // and Folio; the other sizes it offers are constrained against Duplex.
+  {
+    Option "Duplex/Two-Sided Printing" PickOne AnySetup 25
+      Choice "DuplexTumble/Short-Edge Binding" "<</Duplex true/Tumble true>>setpagedevice"
+      Choice "DuplexNoTumble/Long-Edge Binding" "<</Duplex true/Tumble false>>setpagedevice"
+      *Choice "None/Off" "<</Duplex false/Tumble false>>setpagedevice"
+
+    UIConstraints "*PageSize A5 *Duplex"
+    UIConstraints "*PageRegion A5 *Duplex"
+    UIConstraints "*PageSize A6 *Duplex"
+    UIConstraints "*PageRegion A6 *Duplex"
+    UIConstraints "*PageSize B5 *Duplex"
+    UIConstraints "*PageRegion B5 *Duplex"
+    UIConstraints "*PageSize B6 *Duplex"
+    UIConstraints "*PageRegion B6 *Duplex"
+    UIConstraints "*PageSize EnvC5 *Duplex"
+    UIConstraints "*PageRegion EnvC5 *Duplex"
+    UIConstraints "*PageSize EnvDL *Duplex"
+    UIConstraints "*PageRegion EnvDL *Duplex"
+    UIConstraints "*PageSize EnvMonarch *Duplex"
+    UIConstraints "*PageRegion EnvMonarch *Duplex"
+    UIConstraints "*PageSize Executive *Duplex"
+    UIConstraints "*PageRegion Executive *Duplex"
+
+    {
+      ModelName "DCP-7070DW"
+      Attribute "NickName" "" "Brother DCP-7070DW, $USING"
+      Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-7070DW"
+      Attribute "APICADriver" "" "True"
+      PCFileName "br7070dw.ppd"
+    }
+  }
 }
