@@ -510,8 +510,9 @@ int main(int argc, char *argv[]) {
           return 1;
         }
         if (header.cupsInteger[9] >= 4 && header.HWResolution[0] == 1200) {
-          // Mode 1032 lines are a whole number of 16-bit words.
-          padded_width = (padded_width + 15) & ~15;
+          // Mode 1032 lines are a whole number of 16-bit words; the original
+          // filters add one more (empty) word.
+          padded_width = ((padded_width + 15) & ~15) + 16;
         }
         linesize = (padded_width + 7) / 8;
         dither->start_page(pad.left, pad.top);
