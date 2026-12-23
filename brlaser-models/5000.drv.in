@@ -575,6 +575,13 @@
     PCFileName "brl6202dw.ppd"
   }
 
+  {
+    ModelName "HL-L6250DW series"
+    Attribute "NickName" "" "Brother HL-L6250DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L6250DW series"
+    PCFileName "brl6250dw.ppd"
+  }
+
   // [models 5000 91ae2266]
 }
 
