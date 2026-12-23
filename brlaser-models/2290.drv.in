@@ -166,6 +166,14 @@
     PCFileName "brl2370dn.ppd"
   }
 
+  {
+    ModelName "HL-L2370DW series"
+    Attribute "NickName" "" "Brother HL-L2370DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L2370DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2370dw.ppd"
+  }
+
   // [models 2290 25168808]
 }
 
