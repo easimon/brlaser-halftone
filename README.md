@@ -11,6 +11,7 @@ currently generates PPDs for these models:
 | HL-2280DW | Same PPD as the DCP-7070DW apart from names; no jobs of its own |
 | DCP-7057 | Original and brlaser-screen jobs compared, all pages pixel-identical (20 jobs) |
 | DCP-7057W | Same PPD as the DCP-7057 apart from names; identical output; no jobs of its own |
+| DCP-7055 | Same PPD as the DCP-7055W apart from names; identical output; no jobs of its own |
 
 The evidence is a comparison of the print data the original Brother driver and
 brlaser-screen produce for the same input. **None of these printers has been
