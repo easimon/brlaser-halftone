@@ -270,6 +270,14 @@
     PCFileName "brl2700dn.ppd"
   }
 
+  {
+    ModelName "MFC-7480D"
+    Attribute "NickName" "" "Brother MFC-7480D, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-7480D"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7480d.ppd"
+  }
+
   // [models 2300 4f0504bf]
 }
 
