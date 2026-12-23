@@ -1,0 +1,432 @@
+// This file is part of the brlaser printer driver.
+//
+// Copyright 2013 Peter De Wachter
+//
+// brlaser is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 2 of the License, or
+// (at your option) any later version.
+//
+// brlaser is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with brlaser.  If not, see <http://www.gnu.org/licenses/>.
+
+// Models of Brother's rastertobrother2130 filter (LUT family 09); included by brlaser.drv.
+
+// Resolution definitions. LUT families are inferred from original filter references.
+// BRLASER_PADDING is "left,top,right,bottom" in pixels: the original filter shifts each
+// line right by 4, 9 or 18 bytes at 300, 600 and 1200 dpi, measured from its output.
+#define BR300_9 "<</HWResolution[300 300]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 0/$BRLASER_GRAPHICS_LUT (0300-G09.bin)/$BRLASER_TEXT_LUT (0300-T09.bin)/$BRLASER_PADDING (32,0,0,0)>>setpagedevice"
+#define BR600_9 "<</HWResolution[600 600]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 0/$BRLASER_GRAPHICS_LUT (0600-G09.bin)/$BRLASER_TEXT_LUT (0600-T09.bin)/$BRLASER_PADDING (72,0,0,0)>>setpagedevice"
+#define BRHQ_9 "<</HWResolution[1200 1200]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 2/$BRLASER_GRAPHICS_LUT (HQ1200-G09.bin)/$BRLASER_TEXT_LUT (HQ1200-T09.bin)/$BRLASER_PADDING (144,0,0,0)>>setpagedevice"
+
+// Reference for new models: choices the DCP-7055W does not offer. Copy what a
+// model supports into its { } block below. Remove the leading "// ".
+//
+// Trays. The number is the MediaPosition value; src/main.cc turns it into the
+// PJL SOURCETRAY name and the PCL tray command of the original filters:
+//   position  PJL     PCL
+//   0         AUTO    ESC&l7H
+//   1-5       T1-T5   ESC&l1h1001H, &l5h1001H, &l8h1001H, &l9h1001H, &l10h1001H
+//   6         MP      ESC&l4h1001H
+//   7         MANUAL  ESC&l2H
+// The effect of "Auto" might be model specific. And it is different from the useless
+// "Auto" option added by MacOS, which just picks the default option, marked with a *.
+//
+// *InputSlot 0 "Auto/Printer Auto-Select"
+// InputSlot 1 "Tray1/Tray 1"
+// InputSlot 2 "Tray2/Tray 2"
+// InputSlot 3 "Tray3/Tray 3"
+// InputSlot 4 "Tray4/Tray 4"
+// InputSlot 5 "Tray5/Tray 5"
+// InputSlot 6 "MPTray/MP Tray"
+// InputSlot 7 "Manual/Manual"
+//
+// Toner density, -6 to +6. The filter sends it as @PJL SET DENSITY and
+// DEVBIASADJUST; without this option it sends 0 (an unset value is read as 100).
+// Option "BRLaserDensityAdjust/Toner Density" PickOne AnySetup 10
+//   Choice "94/-6 (lighter)" "<</$BRLASER_TONER_DENSITY 94>>setpagedevice"
+//   Choice "95/-5 (lighter)" "<</$BRLASER_TONER_DENSITY 95>>setpagedevice"
+//   Choice "96/-4 (lighter)" "<</$BRLASER_TONER_DENSITY 96>>setpagedevice"
+//   Choice "97/-3 (lighter)" "<</$BRLASER_TONER_DENSITY 97>>setpagedevice"
+//   Choice "98/-2 (lighter)" "<</$BRLASER_TONER_DENSITY 98>>setpagedevice"
+//   Choice "99/-1 (lighter)" "<</$BRLASER_TONER_DENSITY 99>>setpagedevice"
+//   *Choice "100/0 (default)" "<</$BRLASER_TONER_DENSITY 100>>setpagedevice"
+//   Choice "101/+1 (darker)" "<</$BRLASER_TONER_DENSITY 101>>setpagedevice"
+//   Choice "102/+2 (darker)" "<</$BRLASER_TONER_DENSITY 102>>setpagedevice"
+//   Choice "103/+3 (darker)" "<</$BRLASER_TONER_DENSITY 103>>setpagedevice"
+//   Choice "104/+4 (darker)" "<</$BRLASER_TONER_DENSITY 104>>setpagedevice"
+//   Choice "105/+5 (darker)" "<</$BRLASER_TONER_DENSITY 105>>setpagedevice"
+//   Choice "106/+6 (darker)" "<</$BRLASER_TONER_DENSITY 106>>setpagedevice"
+
+// rastertobrother2130 family (LUT family 09). Options shared by all its models.
+// Settings made in an outer block apply to the models nested in it.
+{
+  // Supported page sizes.
+  HWMargins 18 12 18 12
+  *MediaSize A4
+  MediaSize Letter
+  MediaSize Legal
+  MediaSize Executive
+  MediaSize A5
+  MediaSize A5Rotated
+  MediaSize A6
+  MediaSize ISOB5
+  MediaSize ISOB6
+  MediaSize Env10
+  MediaSize EnvDL
+  MediaSize EnvC5
+  MediaSize EnvMonarch
+  MediaSize 3x5
+  MediaSize FanFoldGermanLegal
+  MediaSize EnvPRC5Rotated
+  MediaSize B5
+  MediaSize Postcard
+  MediaSize EnvYou4
+  MediaSize EnvChou3
+
+  // Media types.
+  *MediaType 0 "REGULAR/Plain Paper"
+  MediaType 1 "THIN/Thin Paper"
+  MediaType 2 "THICK/Thick Paper"
+  MediaType 3 "THICK2/Thicker Paper"
+  MediaType 4 "BOND/Bond Paper"
+  MediaType 5 "ENVELOPES/Envelopes"
+  MediaType 6 "ENVTHICK/Env. Thick"
+  MediaType 7 "ENVTHIN/Env. Thin"
+  MediaType 8 "RECYCLED/Recycled Paper"
+  MediaType 9 "LABEL/Label"
+  MediaType 10 "POSTCARD/Postcard"
+  MediaType 11 "TRANSPARENCY/Transparencies"
+
+  // Input trays are model specific. The number is the MediaPosition value and
+  // selects the PJL SOURCETRAY name and the PCL tray command in src/main.cc
+  // (0 AUTO, 1-5 T1-T5, 6 MP, 7 MANUAL). macOS adds its own "Auto Select"
+  // entry, which means "no tray chosen" and resolves to the default (starred)
+  // choice. It cannot be merged with a PPD choice, so ours has a different
+  // label: the printer picks the tray (SOURCETRAY = AUTO, ESC&l7H).
+  *InputSlot 0 "Auto/Printer Auto-Select"
+  InputSlot 1 "Tray1/Tray 1"
+  InputSlot 7 "Manual/Manual"
+
+  Option Resolution PickOne AnySetup 10
+    *Choice "600dpi/600 DPI" "$BR600_9"
+    Choice "1200x600dpi/HQ1200 (1200x600dpi)" "$BRHQ_9"
+    Choice "300dpi/300 DPI" "$BR300_9"
+
+  Option "BRHalfTonePattern/Graphics Quality" PickOne AnySetup 22
+    *Choice "Brother/Graphics" "<</$BRLASER_HALFTONE_MODE 0>>setpagedevice"
+    Choice "Brother4/Text" "<</$BRLASER_HALFTONE_MODE 1>>setpagedevice"
+
+  Option "BRImproveOutput/Improvement Settings" PickOne AnySetup 30
+    *Choice "OFF/Off" "<</$BRLASER_IMPROVE_OUTPUT 0>>setpagedevice"
+    Choice "BRLessPaperCurl/Reduce Paper Curl" "<</$BRLASER_IMPROVE_OUTPUT 1>>setpagedevice"
+    Choice "BRFixIntensity/Improve Toner Fixing" "<</$BRLASER_IMPROVE_OUTPUT 2>>setpagedevice"
+
+  Option "TonerSaveMode/Save toner" Boolean AnySetup 10
+    *Choice False/Off "<</$BRLASER_ECONOMODE 0>>setpagedevice"
+    Choice True/On "<</$BRLASER_ECONOMODE 1>>setpagedevice"
+
+  Option "BRReduceGhost/Reduce ghosting" Boolean AnySetup 32
+    *Choice False/Off "<</$BRLASER_REDUCE_GHOSTING 0>>setpagedevice"
+    Choice True/On "<</$BRLASER_REDUCE_GHOSTING 1>>setpagedevice"
+
+  // Simplex models.
+  {
+    ModelName "DCP-7055W"
+    Attribute "NickName" "" "Brother DCP-7055W, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;CMD:PJL,HBP;MDL:DCP-7055W;CLS:PRINTER;CID:Brother Laser Type1;"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7055w.ppd"
+  }
+
+  {
+    ModelName "DCP-7057"
+    Attribute "NickName" "" "Brother DCP-7057, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-7057"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7057.ppd"
+  }
+
+  {
+    ModelName "DCP-7057W"
+    Attribute "NickName" "" "Brother DCP-7057W, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-7057W"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7057w.ppd"
+  }
+
+  {
+    ModelName "DCP-7055"
+    Attribute "NickName" "" "Brother DCP-7055, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-7055"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7055.ppd"
+  }
+
+  {
+    ModelName "FAX-2845"
+    Attribute "NickName" "" "Brother FAX-2845, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:FAX-2845"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br2845.ppd"
+  }
+
+  {
+    ModelName "MFC-7240"
+    Attribute "NickName" "" "Brother MFC-7240, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-7240"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7240.ppd"
+  }
+
+  {
+    ModelName "MFC-7290"
+    Attribute "NickName" "" "Brother MFC-7290, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-7290"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7290.ppd"
+  }
+
+  {
+    ModelName "FAX-2890"
+    Attribute "NickName" "" "Brother FAX-2890, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:FAX-2890"
+    PCFileName "br2890.ppd"
+  }
+
+  {
+    ModelName "FAX-2990"
+    Attribute "NickName" "" "Brother FAX-2990, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:FAX-2990"
+    PCFileName "br2990.ppd"
+  }
+
+  {
+    ModelName "FAX-2950"
+    Attribute "NickName" "" "Brother FAX-2950, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:FAX-2950"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br2950.ppd"
+  }
+
+  {
+    ModelName "FAX-2840"
+    Attribute "NickName" "" "Brother FAX-2840, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:FAX-2840"
+    PCFileName "br2840.ppd"
+  }
+
+  {
+    ModelName "MFC-7362N"
+    Attribute "NickName" "" "Brother MFC-7362N, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-7362N"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7362n.ppd"
+  }
+
+  {
+    ModelName "FAX-2940"
+    Attribute "NickName" "" "Brother FAX-2940, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:FAX-2940"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br2940.ppd"
+  }
+
+  {
+    ModelName "MFC-7360"
+    Attribute "NickName" "" "Brother MFC-7360, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-7360"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7360.ppd"
+  }
+
+  {
+    ModelName "MFC-7360N"
+    Attribute "NickName" "" "Brother MFC-7360N, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-7360N"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7360n.ppd"
+  }
+
+  {
+    ModelName "HL-2130 series"
+    Attribute "NickName" "" "Brother HL-2130 series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-2130 series"
+    PCFileName "br2130.ppd"
+  }
+
+  {
+    ModelName "HL-2230 series"
+    Attribute "NickName" "" "Brother HL-2230 series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-2230 series"
+    PCFileName "br2230.ppd"
+  }
+
+  {
+    ModelName "HL-2240 series"
+    Attribute "NickName" "" "Brother HL-2240 series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-2240 series"
+    PCFileName "br2240.ppd"
+  }
+
+  {
+    ModelName "HL-2220 series"
+    Attribute "NickName" "" "Brother HL-2220 series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-2220 series"
+    PCFileName "br2220.ppd"
+  }
+
+  // [models 2130 simplex] (run-batch.py inserts new simplex models above this line)
+
+  // Duplex models. The original PPD allows duplex only on A4, Letter, Legal
+  // and Folio; every other size it offers is constrained against Duplex.
+  {
+    Option "Duplex/Two-Sided Printing" PickOne AnySetup 25
+      Choice "DuplexTumble/Short-Edge Binding" "<</Duplex true/Tumble true>>setpagedevice"
+      Choice "DuplexNoTumble/Long-Edge Binding" "<</Duplex true/Tumble false>>setpagedevice"
+      *Choice "None/Off" "<</Duplex false/Tumble false>>setpagedevice"
+
+    UIConstraints "*PageSize A5 *Duplex"
+    UIConstraints "*PageRegion A5 *Duplex"
+    UIConstraints "*PageSize A5Rotated *Duplex"
+    UIConstraints "*PageRegion A5Rotated *Duplex"
+    UIConstraints "*PageSize A6 *Duplex"
+    UIConstraints "*PageRegion A6 *Duplex"
+    UIConstraints "*PageSize ISOB5 *Duplex"
+    UIConstraints "*PageRegion ISOB5 *Duplex"
+    UIConstraints "*PageSize ISOB6 *Duplex"
+    UIConstraints "*PageRegion ISOB6 *Duplex"
+    UIConstraints "*PageSize Env10 *Duplex"
+    UIConstraints "*PageRegion Env10 *Duplex"
+    UIConstraints "*PageSize EnvDL *Duplex"
+    UIConstraints "*PageRegion EnvDL *Duplex"
+    UIConstraints "*PageSize EnvC5 *Duplex"
+    UIConstraints "*PageRegion EnvC5 *Duplex"
+    UIConstraints "*PageSize EnvMonarch *Duplex"
+    UIConstraints "*PageRegion EnvMonarch *Duplex"
+    UIConstraints "*PageSize 3x5 *Duplex"
+    UIConstraints "*PageRegion 3x5 *Duplex"
+    UIConstraints "*PageSize EnvPRC5Rotated *Duplex"
+    UIConstraints "*PageRegion EnvPRC5Rotated *Duplex"
+    UIConstraints "*PageSize B5 *Duplex"
+    UIConstraints "*PageRegion B5 *Duplex"
+    UIConstraints "*PageSize Postcard *Duplex"
+    UIConstraints "*PageRegion Postcard *Duplex"
+    UIConstraints "*PageSize EnvYou4 *Duplex"
+    UIConstraints "*PageRegion EnvYou4 *Duplex"
+    UIConstraints "*PageSize EnvChou3 *Duplex"
+    UIConstraints "*PageRegion EnvChou3 *Duplex"
+    UIConstraints "*PageSize Executive *Duplex"
+    UIConstraints "*PageRegion Executive *Duplex"
+
+    {
+      ModelName "DCP-7070DW"
+      Attribute "NickName" "" "Brother DCP-7070DW, $USING"
+      Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-7070DW"
+      Attribute "APICADriver" "" "True"
+      PCFileName "br7070dw.ppd"
+    }
+
+    {
+      ModelName "HL-2280DW"
+      Attribute "NickName" "" "Brother HL-2280DW, $USING"
+      Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-2280DW"
+      Attribute "APICADriver" "" "True"
+      PCFileName "br2280dw.ppd"
+    }
+
+    {
+      ModelName "DCP-7065DN"
+      Attribute "NickName" "" "Brother DCP-7065DN, $USING"
+      Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-7065DN"
+      Attribute "APICADriver" "" "True"
+      PCFileName "br7065dn.ppd"
+    }
+
+    {
+      ModelName "DCP-7060D"
+      Attribute "NickName" "" "Brother DCP-7060D, $USING"
+      Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-7060D"
+      Attribute "APICADriver" "" "True"
+      PCFileName "br7060d.ppd"
+    }
+
+    {
+      ModelName "MFC-7860DN"
+      Attribute "NickName" "" "Brother MFC-7860DN, $USING"
+      Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-7860DN"
+      Attribute "APICADriver" "" "True"
+      PCFileName "br7860dn.ppd"
+    }
+
+    {
+      ModelName "MFC-7860DW"
+      Attribute "NickName" "" "Brother MFC-7860DW, $USING"
+      Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-7860DW"
+      Attribute "APICADriver" "" "True"
+      PCFileName "br7860dw.ppd"
+    }
+
+    {
+      ModelName "MFC-7470D"
+      Attribute "NickName" "" "Brother MFC-7470D, $USING"
+      Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-7470D"
+      Attribute "APICADriver" "" "True"
+      PCFileName "br7470d.ppd"
+    }
+
+    {
+      ModelName "FAX-7860DW"
+      Attribute "NickName" "" "Brother FAX-7860DW, $USING"
+      Attribute "1284DeviceID" "" "MFG:Brother;MDL:FAX-7860DW"
+      Attribute "APICADriver" "" "True"
+      PCFileName "brfax7860dw.ppd"
+    }
+
+    {
+      ModelName "MFC-7365DN"
+      Attribute "NickName" "" "Brother MFC-7365DN, $USING"
+      Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-7365DN"
+      Attribute "APICADriver" "" "True"
+      PCFileName "br7365dn.ppd"
+    }
+
+    {
+      ModelName "MFC-7460DN"
+      Attribute "NickName" "" "Brother MFC-7460DN, $USING"
+      Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-7460DN"
+      Attribute "APICADriver" "" "True"
+      PCFileName "br7460dn.ppd"
+    }
+
+    {
+      ModelName "HL-2250DN series"
+      Attribute "NickName" "" "Brother HL-2250DN series, $USING"
+      Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-2250DN series"
+      PCFileName "br2250dn.ppd"
+    }
+
+    {
+      ModelName "HL-2270DW series"
+      Attribute "NickName" "" "Brother HL-2270DW series, $USING"
+      Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-2270DW series"
+      PCFileName "br2270dw.ppd"
+    }
+
+    {
+      ModelName "HL-2240D series"
+      Attribute "NickName" "" "Brother HL-2240D series, $USING"
+      Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-2240D series"
+      PCFileName "br2240d.ppd"
+      UIConstraints "*Resolution 1200x600dpi *Duplex DuplexTumble"
+      UIConstraints "*Resolution 1200x600dpi *Duplex DuplexNoTumble"
+    }
+
+    // [models 2130 duplex] (run-batch.py inserts new duplex models above this line)
+  }
+}

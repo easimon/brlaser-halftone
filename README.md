@@ -406,7 +406,7 @@ does.
 
 ## Paper source
 
-Input trays are defined per model in `brlaser.drv.in`; these models offer
+Input trays are defined per model in `brlaser-models/`; these models offer
 Printer Auto-Select, Tray 1 and Manual. The number of each `InputSlot` is the
 `MediaPosition` value, which the filter (`src/main.cc`) turns into both a PJL
 `SOURCETRAY` name and the PCL tray command the original Brother filters send:

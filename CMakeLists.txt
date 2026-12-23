@@ -108,9 +108,9 @@ configure_file(
   "${PROJECT_SOURCE_DIR}/brlaser.drv.in"
   "${PROJECT_BINARY_DIR}/brlaser.drv")
 
-# Models of the 2290, 2300, 5000 and 5450 filters live in their own include
-# files, which brlaser.drv includes (see brlaser-models/).
-set(BRLASER_MODEL_FILTERS 2290 2300 5000 5450)
+# The models live in include files, one per filter (family), which brlaser.drv includes (see
+# brlaser-models/).
+set(BRLASER_MODEL_FILTERS 2130 1110-1210 2290 2300 5000 5450)
 foreach(filter ${BRLASER_MODEL_FILTERS})
   configure_file(
     "${PROJECT_SOURCE_DIR}/brlaser-models/${filter}.drv.in"

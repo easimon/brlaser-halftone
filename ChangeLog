@@ -1,5 +1,6 @@
 brlaser-screen (development)
     Code Changes:
+        Move all models into include files, one per filter or family, in brlaser-models/ (2130, 1110-1210, 2290, 2300, 5000, 5450); brlaser.drv keeps only the shared definitions; the generated PPDs are unchanged
         Add the DCP-8250DN (rastertobrother5450; same PPD as the MFC-8510DN)
         Add the HL-6180DW series (rastertobrother5450; same PPD as the MFC-8510DN; without Sleep Time)
         Add the HL-5470DW series (rastertobrother5450; same PPD as the MFC-8510DN; without Sleep Time)
