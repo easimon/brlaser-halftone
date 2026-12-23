@@ -235,6 +235,14 @@
     PCFileName "br8110d.ppd"
   }
 
+  {
+    ModelName "DCP-8110DN"
+    Attribute "NickName" "" "Brother DCP-8110DN, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-8110DN"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br8110dn.ppd"
+  }
+
   // [models 5450 5d33666b]
 }
 
