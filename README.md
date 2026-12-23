@@ -122,6 +122,7 @@ models:
 | MFC-7480D | Same PPD as the FAX-L2700DN series apart from names; identical output; no jobs of its own; without Send Fax |
 | MFC-7889DW | Same PPD as the FAX-L2700DN series apart from names; identical output; no jobs of its own; without Send Fax |
 | MFC-L2685DW | Same PPD as the FAX-L2700DN series apart from names; identical output; no jobs of its own; without Send Fax |
+| MFC-L2700D series | Same PPD as the FAX-L2700DN series apart from names; identical output; no jobs of its own; without Send Fax |
 
 "Same PPD apart from names" means the original PPDs differ only in names,
 IDs and, for the family 12 models, in the printer icon, dialog extension and the
