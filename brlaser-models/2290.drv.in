@@ -548,6 +548,14 @@
     PCFileName "brl2390dw.ppd"
   }
 
+  {
+    ModelName "DCP-7190DN"
+    Attribute "NickName" "" "Brother DCP-7190DN, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-7190DN"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7190dn.ppd"
+  }
+
   // [models 2290 49a0b077]
 }
 
