@@ -318,6 +318,14 @@
     PCFileName "brl2700dw.ppd"
   }
 
+  {
+    ModelName "MFC-L2705DW"
+    Attribute "NickName" "" "Brother MFC-L2705DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L2705DW"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2705dw.ppd"
+  }
+
   // [models 2300 4f0504bf]
 }
 
