@@ -422,6 +422,14 @@
     PCFileName "brl2540dn.ppd"
   }
 
+  {
+    ModelName "DCP-L2520DW series"
+    Attribute "NickName" "" "Brother DCP-L2520DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-L2520DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2520dw.ppd"
+  }
+
   // [models 2300 4f0504bf]
 }
 
