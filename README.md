@@ -1,11 +1,13 @@
 # brlaser-screen
 
 This is a local fork of the open-source brlaser CUPS driver, focused on Brother
-monochrome laser printers that use Brother's `rastertobrother2130` filter, and
-the smaller family of the `rastertobrother1110`, `1110P`, `1200P` and `1210`
+monochrome laser printers that use Brother's `rastertobrother2130` filter, the
+smaller family of the `rastertobrother1110`, `1110P`, `1200P` and `1210`
 filters (DCP-1510, HL-1110, HL-1200, DCP-1600 and later models; see
-[Family 12 models](#family-12-models)). It currently generates PPDs for these
-models:
+[Family 12 models](#family-12-models)), and the four filters
+`rastertobrother2290`, `2300`, `5000` and `5450` (see
+[The 2290, 2300, 5000 and 5450 filters](#the-2290-2300-5000-and-5450-filters)).
+It currently generates PPDs for these models:
 
 | Model | Evidence |
 | --- | --- |
@@ -330,6 +332,36 @@ MFC-1906, MFC-1908, MFC-1910NW, MFC-1910W and MFC-1919NW models (rastertobrother
   looked up in the same directory as the others.
 - Not supported, as for the first family: Send Fax (`BROutput`, on the MFC-1810
   and all MFC-19xx models), skipping blank pages and custom page sizes.
+
+## The 2290, 2300, 5000 and 5450 filters
+
+159 models (for example HL-2290, HL-L2370DW, MFC-L2750DW, DCP-L2550DN,
+HL-2260, HL-L6300DW, MFC-8530DN, DCP-L5500DN, HL-5440D) belong to the filters
+`rastertobrother2290`, `2300`, `5000` and `5450`. Their PPDs are generated into
+[brlaser-models/](brlaser-models/) from the original PPDs of the models: page
+sizes (23 to 26) with the original margins, the media types, up to five trays
+plus the MP tray and manual feed, Two-Sided Printing and every constraint of the
+original (page size against Duplex and against the trays, media type against
+Duplex), Quiet Mode (2290 and 5000 only), Density
+Adjustment, Reduce Ghosting (5450), and, on the HL-L6300DW series, the output
+bins and the mailbox option. The 1200 dpi modes of these filters use Brother's
+stream format 1032, which the filter writes and `brdecode` reads.
+
+- Resolutions: 300 dpi, 600 dpi, HQ 1200, and true 1200 dpi where the original
+  offers it (`1200x1200dpi` in the PPD). The 300x600 mode of family 12 does not
+  exist here.
+- Envelope sizes are printed rotated by 180 degrees on the 2290 and 5000
+  filters, as the original filters do.
+- **The original LUT files are required** (family 17 for the 2290, 13 for the
+  2300, 15 for the 5000 and 11 for the 5450: `0300-`, `0600-`, `HQ1200-` and,
+  where offered, `1200-` followed by `G` or `T` and the family number); no
+  tables are generated for these filters (unsupported for now).
+- Not supported, as for the other families: Send Fax (`BROutput`, 64 models),
+  Sleep Time (`BRSleepTime`, 50 models), skipping blank pages and custom page
+  sizes.
+- Each group of models with the same generated PPD block was compared against
+  the original filter with one model (955 jobs for 16 groups); the other models
+  of a group have a generated PPD identical to theirs apart from names.
 
 ## Page sizes
 
