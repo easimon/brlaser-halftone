@@ -47,6 +47,7 @@ currently generates PPDs for these models:
 | DCP-1610W series | Original and brlaser-screen jobs compared, all pages pixel-identical (25 jobs) |
 | MFC-1910NW series | Original and brlaser-screen jobs compared, all pages pixel-identical (25 jobs); without Send Fax |
 | HL-1208 | Same PPD as the HL-1200 series apart from names; identical output; no jobs of its own |
+| DCP-1608 | Same PPD as the DCP-1600 series apart from names; identical output; no jobs of its own |
 
 The evidence is a comparison of the print data the original Brother driver and
 brlaser-screen produce for the same input. **None of these printers has been

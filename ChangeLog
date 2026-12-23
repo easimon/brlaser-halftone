@@ -1,5 +1,6 @@
 brlaser-screen (development)
     Code Changes:
+        Add the DCP-1608 (rastertobrother1210; same PPD as the DCP-1600 series)
         Add the HL-1208 (rastertobrother1200P; same PPD as the HL-1200 series)
         Add the MFC-1910NW series (rastertobrother1210; compared against the original filter; without Send Fax)
         Add the DCP-1610W series (rastertobrother1210; compared against the original filter)
