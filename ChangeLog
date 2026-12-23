@@ -1,5 +1,6 @@
 brlaser-screen (development)
     Code Changes:
+        Add the HL-L2305 series (rastertobrother2300; same PPD as the HL-2260; without Sleep Time)
         Add the HL-2260 (rastertobrother2300; compared against the original filter; without Sleep Time)
         Add the MFC-L2707DW (rastertobrother2300; same PPD as the FAX-L2700DN series; without Send Fax)
         Add the MFC-L2740DW series (rastertobrother2300; same PPD as the FAX-L2700DN series; without Send Fax)
