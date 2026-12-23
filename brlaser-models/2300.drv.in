@@ -712,6 +712,13 @@
     PCFileName "br2560dn.ppd"
   }
 
+  {
+    ModelName "HL-2569DW"
+    Attribute "NickName" "" "Brother HL-2569DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-2569DW"
+    PCFileName "br2569dw.ppd"
+  }
+
   // [models 2300 fa3ee866]
 }
 
