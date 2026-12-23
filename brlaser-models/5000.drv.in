@@ -946,6 +946,14 @@
     PCFileName "brl5600dn.ppd"
   }
 
+  {
+    ModelName "DCP-L5650DN series"
+    Attribute "NickName" "" "Brother DCP-L5650DN series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-L5650DN series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl5650dn.ppd"
+  }
+
   // [models 5000 99ce273c]
 }
 
