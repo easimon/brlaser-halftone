@@ -652,6 +652,14 @@ Filter application/vnd.cups-raster 33 rastertobrlaser
         PCFileName "br1608.ppd"
       }
 
+      {
+        ModelName "DCP-1619"
+        Attribute "NickName" "" "Brother DCP-1619, $USING"
+        Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-1619"
+        Attribute "APICADriver" "" "True"
+        PCFileName "br1619.ppd"
+      }
+
       // [models 1210 draft]
     }
     // 300 dpi, 600 dpi and HQ 1200
