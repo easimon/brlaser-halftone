@@ -56,6 +56,7 @@ currently generates PPDs for these models:
 | HL-1210W series | Same PPD as the DCP-1610W series apart from names; identical output; no jobs of its own |
 | HL-1218W | Same PPD as the DCP-1610W series apart from names; identical output; no jobs of its own |
 | MFC-1910W series | Same PPD as the MFC-1910NW series apart from names; identical output; no jobs of its own; without Send Fax |
+| MFC-1919NW | Same PPD as the MFC-1910NW series apart from names; identical output; no jobs of its own; without Send Fax |
 
 The evidence is a comparison of the print data the original Brother driver and
 brlaser-screen produce for the same input. **None of these printers has been
