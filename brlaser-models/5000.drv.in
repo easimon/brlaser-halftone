@@ -1502,6 +1502,13 @@
     PCFileName "brl5102dw.ppd"
   }
 
+  {
+    ModelName "HL-L5000D series"
+    Attribute "NickName" "" "Brother HL-L5000D series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L5000D series"
+    PCFileName "brl5000d.ppd"
+  }
+
   // [models 5000 d8dc3601]
 }
 
