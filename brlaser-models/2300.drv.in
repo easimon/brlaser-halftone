@@ -414,6 +414,14 @@
     PCFileName "brl2380dw.ppd"
   }
 
+  {
+    ModelName "DCP-L2540DN series"
+    Attribute "NickName" "" "Brother DCP-L2540DN series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-L2540DN series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2540dn.ppd"
+  }
+
   // [models 2300 4f0504bf]
 }
 
