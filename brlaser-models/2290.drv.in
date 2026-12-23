@@ -190,6 +190,14 @@
     PCFileName "brl2375dw.ppd"
   }
 
+  {
+    ModelName "HL-2295D"
+    Attribute "NickName" "" "Brother HL-2295D, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-2295D"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br2295d.ppd"
+  }
+
   // [models 2290 25168808]
 }
 
