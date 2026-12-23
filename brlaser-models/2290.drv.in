@@ -532,6 +532,14 @@
     PCFileName "brl2535dw.ppd"
   }
 
+  {
+    ModelName "DCP-L2537DW"
+    Attribute "NickName" "" "Brother DCP-L2537DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-L2537DW"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2537dw.ppd"
+  }
+
   // [models 2290 49a0b077]
 }
 
