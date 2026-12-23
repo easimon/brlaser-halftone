@@ -20,6 +20,7 @@ currently generates PPDs for these models:
 | FAX-2890 | Original and brlaser-screen jobs compared, all pages pixel-identical (20 jobs) |
 | FAX-2990 | Same PPD as the FAX-2890 apart from names; identical output; no jobs of its own |
 | MFC-7860DN | Original and brlaser-screen jobs compared, all pages pixel-identical (30 jobs) |
+| MFC-7860DW | Same PPD as the MFC-7860DN apart from names; identical output; no jobs of its own |
 
 The evidence is a comparison of the print data the original Brother driver and
 brlaser-screen produce for the same input. **None of these printers has been
