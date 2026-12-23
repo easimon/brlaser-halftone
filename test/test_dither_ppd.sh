@@ -66,21 +66,43 @@ for ppd in "$T"/ppds/*.ppd; do
   cupstestppd -q -I filters "$ppd"
   if grep -q '^\*OpenUI \*BRHalfTonePattern/' "$ppd"; then
     grep -q '^\*DefaultBRHalfTonePattern: Brother$' "$ppd"
-    if grep -q 'BRLUTSource\|cupsInteger9' "$ppd"; then
+    if grep -q 'BRLUTSource' "$ppd"; then
       echo "Unexpected LUT source option in $ppd" >&2
       exit 1
     fi
     grep -q '^\*BRHalfTonePattern Brother4/.*cupsInteger13 1' "$ppd"
     grep -q '^\*BRImproveOutput BRLessPaperCurl/.*cupsInteger14 1' "$ppd"
     grep -q '^\*BRImproveOutput BRFixIntensity/.*cupsInteger14 2' "$ppd"
-    grep -q '^\*BRReduceGhost True/.*cupsInteger15 1' "$ppd"
-    grep '^\*Resolution 600dpi/.*cupsBitsPerColor 8' "$ppd" |
-      grep -Eq 'cupsString0 \(0600-G([0-9][0-9])\.bin\)/cupsString1 \(0600-T\1\.bin\)'
-    grep '^\*Resolution 1200x600dpi/.*cupsBitsPerColor 8' "$ppd" |
-      grep -Eq 'cupsString0 \(HQ1200-G([0-9][0-9])\.bin\)/cupsString1 \(HQ1200-T\1\.bin\)'
-    if grep -q '^\*Resolution 300dpi/' "$ppd"; then
+    if grep -q 'cupsInteger9' "$ppd"; then
+      # Family 12: job style in cupsInteger9, no ghost option and no trays, a
+      # density option, the 300 dpi, 300x600dpi and a 600 dpi or HQ choice.
+      ! grep -q '^\*OpenUI \*BRReduceGhost' "$ppd"
+      ! grep -q '^\*OpenUI \*InputSlot' "$ppd"
+      grep -q '^\*BRDensityAdjustment Default/.*cupsInteger11 0' "$ppd"
+      grep -q '^\*BRDensityAdjustment Minus6/.*cupsInteger11 94' "$ppd"
+      grep -q '^\*BRDensityAdjustment Plus6/.*cupsInteger11 106' "$ppd"
       grep '^\*Resolution 300dpi/.*cupsBitsPerColor 8' "$ppd" |
-        grep -Eq 'cupsString0 \(0300-G([0-9][0-9])\.bin\)/cupsString1 \(0300-T\1\.bin\)'
+        grep -q 'cupsInteger12 0/cupsString0 (0300-G12.bin)/cupsString1 (0300-T12.bin)/cupsString2 (16,0,0,0)'
+      grep '^\*Resolution 300x600dpi/.*cupsBitsPerColor 8' "$ppd" |
+        grep -Eq 'cupsInteger12 3/cupsString0 \(0600-G12.bin\)/cupsString1 \(0600-T12.bin\)/cupsString2 \(24,0,0,0\)|cupsInteger12 4/cupsString0 \(0300x0600-G12.bin\)/cupsString1 \(0300x0600-T12.bin\)/cupsString2 \(24,0,0,0\)'
+      if grep -q '^\*Resolution 1200x600dpi/' "$ppd"; then
+        grep '^\*Resolution 1200x600dpi/' "$ppd" |
+          grep -q 'cupsInteger12 2/cupsString0 (HQ1200-G12.bin)/cupsString1 (HQ1200-T12.bin)/cupsString2 (40,0,0,0)'
+      fi
+      if grep -q '^\*Resolution 600dpi/' "$ppd"; then
+        grep '^\*Resolution 600dpi/' "$ppd" |
+          grep -q 'cupsInteger12 0/cupsString0 (0600-G12.bin)/cupsString1 (0600-T12.bin)/cupsString2 (24,0,0,0)'
+      fi
+    else
+      grep -q '^\*BRReduceGhost True/.*cupsInteger15 1' "$ppd"
+      grep '^\*Resolution 600dpi/.*cupsBitsPerColor 8' "$ppd" |
+        grep -Eq 'cupsString0 \(0600-G([0-9][0-9])\.bin\)/cupsString1 \(0600-T\1\.bin\)'
+      grep '^\*Resolution 1200x600dpi/.*cupsBitsPerColor 8' "$ppd" |
+        grep -Eq 'cupsString0 \(HQ1200-G([0-9][0-9])\.bin\)/cupsString1 \(HQ1200-T\1\.bin\)'
+      if grep -q '^\*Resolution 300dpi/' "$ppd"; then
+        grep '^\*Resolution 300dpi/.*cupsBitsPerColor 8' "$ppd" |
+          grep -Eq 'cupsString0 \(0300-G([0-9][0-9])\.bin\)/cupsString1 \(0300-T\1\.bin\)'
+      fi
     fi
   else
     grep -q '^\*Resolution 600dpi/.*cupsBitsPerColor 1' "$ppd"

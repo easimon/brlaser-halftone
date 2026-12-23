@@ -69,12 +69,16 @@ std::vector<uint8_t> smooth_edges(const std::vector<uint8_t> &density,
       if (runs[x].empty()) continue;
       // The pixel on the other side of the white pixel.
       const int far_x = side == 0 ? x - 2 : x + 1;
-      auto closed = [&](int y) {
-        return y == 0 || (far_x >= 0 && far_x < width && px(y, far_x) == 255);
+      auto closed = [&](int y, bool first_row) {
+        return (first_row && y == 0) ||
+               (far_x >= 0 && far_x < width && px(y, far_x) == 255);
       };
-      auto trim = [&](run r) {
-        while (r.start < r.end && closed(r.start)) ++r.start;
-        while (r.end > r.start && closed(r.end - 1)) --r.end;
+      // The first page row never counts as the neighbouring run. It counts
+      // towards the run being filled only if the neighbour is shorter than
+      // the run including that row.
+      auto trim = [&](run r, bool first_row) {
+        while (r.start < r.end && closed(r.start, first_row)) ++r.start;
+        while (r.end > r.start && closed(r.end - 1, first_row)) --r.end;
         return r;
       };
       const int other_x = x + step;
@@ -85,29 +89,37 @@ std::vector<uint8_t> smooth_edges(const std::vector<uint8_t> &density,
       const uint8_t bit = side == 0 ? 2 : 1;
 
       for (const run &original : runs[x]) {
-        const run s = trim(original);
-        const int length = s.end - s.start;
+        const run trimmed = trim(original, true);
+        const run full = trim(original, false);
         // A neighbour ending where this run starts lies above it, one
         // starting where it ends lies below it.
+        auto fill = [&](const run &neighbour, bool from_start) {
+          const run o = trim(neighbour, true);
+          const int other_length = o.end - o.start;
+          if (other_length == 0) return;
+          const run s = other_length < full.end - full.start ? full : trimmed;
+          const int n = smooth_rows_filled(s.end - s.start, other_length);
+          if (from_start) {
+            for (int y = s.start; y < std::min(s.start + n, s.end); ++y) {
+              flags[static_cast<size_t>(y) * width + white_x] |= bit;
+            }
+          } else {
+            for (int y = std::max(s.end - n, s.start); y < s.end; ++y) {
+              flags[static_cast<size_t>(y) * width + white_x] |= bit;
+            }
+          }
+        };
         auto above = std::lower_bound(
             others.begin(), others.end(), original.start,
             [](const run &r, int row) { return r.end < row; });
         if (above != others.end() && above->end == original.start) {
-          const run o = trim(*above);
-          const int n = smooth_rows_filled(length, o.end - o.start);
-          for (int y = s.start; y < std::min(s.start + n, s.end); ++y) {
-            flags[static_cast<size_t>(y) * width + white_x] |= bit;
-          }
+          fill(*above, true);
         }
         auto below = std::lower_bound(
             others.begin(), others.end(), original.end,
             [](const run &r, int row) { return r.start < row; });
         if (below != others.end() && below->start == original.end) {
-          const run o = trim(*below);
-          const int n = smooth_rows_filled(length, o.end - o.start);
-          for (int y = std::max(s.end - n, s.start); y < s.end; ++y) {
-            flags[static_cast<size_t>(y) * width + white_x] |= bit;
-          }
+          fill(*below, false);
         }
       }
     }

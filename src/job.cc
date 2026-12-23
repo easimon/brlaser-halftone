@@ -150,6 +150,14 @@ void job::encode_page(const page_params &page_params,
   if (!(page_params_ == page_params)) {
     page_params_ = page_params;
     write_page_header();
+  } else if (pages_ > 1 && page_params_.style != 0) {
+    // The 1110/1110P/1200P/1210 filters repeat the resolution and copies
+    // commands in front of every further page.
+    if (page_params_.style >= 2) {
+      fprintf(out_, "\033&u%dD\033*t%dR", page_params_.resolution,
+              page_params_.resolution);
+    }
+    fprintf(out_, "\033&l%dX", std::max(1, page_params_.num_copies));
   }
 
   std::vector<uint8_t> line(linesize);
@@ -184,6 +192,8 @@ void job::encode_page(const page_params &page_params,
   }
 
   block.flush(out_);
-  fputs("1030M\f", out_);
+  // The original rastertobrother1110/1110P/1200P/1210 filters end the page
+  // with a form feed only.
+  fputs(page_params_.style == 0 ? "1030M\f" : "\f", out_);
   fflush(out_);
 }

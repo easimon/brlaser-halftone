@@ -132,6 +132,30 @@ const lest::test specification[] = {
     EXPECT(flag(f, 1, 5) == 0);
   },
 
+  "The first row counts for the run being filled if the neighbour is shorter",
+  [] {
+    // Rows 0-1 have the edge at 6, row 2 at 5, rows 3.. at 4. The top run has
+    // 2 rows including row 0 and its neighbour 1 row, so row 1 is filled.
+    const int height = 12;
+    vec d = staircase(height, [](int y) { return y < 2 ? 6 : y < 3 ? 5 : 4; },
+                      true);
+    vec f = smooth_edges(d, kWidth, height);
+    EXPECT(flag(f, 0, 5) == 0);
+    EXPECT(flag(f, 1, 5) == 2);
+  },
+
+  "The first row never counts as the neighbouring run",
+  [] {
+    // Row 0 has the edge at 5, rows 1-3 at 6, rows 4.. at 7. Row 0 would be
+    // a one-row neighbour above the run of rows 1-3; as it does not count,
+    // nothing is filled next to it.
+    const int height = 12;
+    vec d = staircase(height, [](int y) { return y < 1 ? 5 : y < 4 ? 6 : 7; },
+                      true);
+    vec f = smooth_edges(d, kWidth, height);
+    EXPECT(flag(f, 1, 5) == 0);
+  },
+
   "A row where the white pixel is closed in does not count at the end of a run",
   [] {
     // O: rows 1-6, edge 5. S: rows 7-12, edge 6 (less black). In the last row

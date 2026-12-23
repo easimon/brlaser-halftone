@@ -119,6 +119,35 @@ const lest::test specification[] = {
     EXPECT(has(s3, "\033&l0S\033&l26A\033&u1200D\033*t1200R\033&l7H\033&l1X"));
   },
 
+  "Family 12 styles repeat the resolution and copies commands per page",
+  [] {
+    auto two_pages = [](int style) {
+      tempfile f;
+      page_params p = { };
+      p.resolution = 600;
+      p.style = style;
+      p.sourcetray_pcl = "\033&l7H";
+      p.mediatype = "REGULAR";
+      p.papersize = "A4";
+      p.num_copies = 1;
+      {
+        job j(f.file(), "name");
+        for (int i = 0; i < 2; ++i) {
+          j.encode_page(p, 1, 8, [](std::vector<uint8_t> &) { return true; });
+        }
+      }
+      std::vector<uint8_t> d = f.data();
+      return std::string(d.begin(), d.end());
+    };
+    auto has = [](const std::string &s, const char *text) {
+      return s.find(text) != std::string::npos;
+    };
+    EXPECT(has(two_pages(1), "\f\033&l1X\033*b1030m"));
+    EXPECT(!has(two_pages(1), "&u"));
+    EXPECT(has(two_pages(2), "\f\033&u600D\033*t600R\033&l1X\033*b1030m"));
+    EXPECT(!has(two_pages(0), "\f\033&l1X"));
+  },
+
   "Density lines are sent only when a density is set",
   [] {
     auto out = [](bool set, int value) {
