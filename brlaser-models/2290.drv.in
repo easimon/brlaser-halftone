@@ -476,6 +476,14 @@
     PCFileName "brl2715d.ppd"
   }
 
+  {
+    ModelName "MFC-L2715DW series"
+    Attribute "NickName" "" "Brother MFC-L2715DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L2715DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2715dw.ppd"
+  }
+
   // [models 2290 49a0b077]
 }
 
