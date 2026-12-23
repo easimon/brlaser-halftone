@@ -33,6 +33,7 @@ currently generates PPDs for these models:
 | MFC-7360N | Original and brlaser-screen jobs compared, all pages pixel-identical (20 jobs); without Send Fax |
 | HL-2130 series | Original and brlaser-screen jobs compared, all pages pixel-identical (20 jobs); without Sleep Time |
 | HL-2250DN series | Original and brlaser-screen jobs compared, all pages pixel-identical (30 jobs); without Sleep Time |
+| HL-2230 series | Original and brlaser-screen jobs compared, all pages pixel-identical (20 jobs); without Sleep Time |
 
 The evidence is a comparison of the print data the original Brother driver and
 brlaser-screen produce for the same input. **None of these printers has been

@@ -1,5 +1,6 @@
 brlaser-screen (development)
     Code Changes:
+        Add the HL-2230 series (rastertobrother2130; compared against the original filter; without Sleep Time)
         Add the HL-2250DN series (rastertobrother2130; compared against the original filter; without Sleep Time)
         Add the HL-2130 series (rastertobrother2130; compared against the original filter; without Sleep Time)
         Add the MFC-7360N (rastertobrother2130; compared against the original filter; without Send Fax)
