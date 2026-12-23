@@ -304,6 +304,14 @@ MediaType 11 "TRANSPARENCY/Transparencies"
       PCFileName "br7060d.ppd"
     }
 
+    {
+      ModelName "MFC-7860DN"
+      Attribute "NickName" "" "Brother MFC-7860DN, $USING"
+      Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-7860DN"
+      Attribute "APICADriver" "" "True"
+      PCFileName "br7860dn.ppd"
+    }
+
     // [models 2130 duplex] (run-batch.py inserts new duplex models above this line)
   }
 }
