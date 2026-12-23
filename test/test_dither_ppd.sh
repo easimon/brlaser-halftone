@@ -75,7 +75,21 @@ for ppd in "$T"/ppds/*.ppd; do
     grep -q '^\*BRHalfTonePattern Brother4/.*cupsInteger13 1' "$ppd"
     grep -q '^\*BRImproveOutput BRLessPaperCurl/.*cupsInteger14 1' "$ppd"
     grep -q '^\*BRImproveOutput BRFixIntensity/.*cupsInteger14 2' "$ppd"
-    if grep -q 'cupsInteger9' "$ppd"; then
+    if grep -q 'cupsInteger9 [4567]/' "$ppd"; then
+      # 2290, 2300, 5000, 5450 (job styles 4-7): LUT family in all tables of a
+      # mode, the 1200 dpi modes 2 (HQ) and 5 (true 1200), no padding on the right.
+      ! grep -q '^\*OpenUI \*BRReduceGhost' "$ppd" || grep -q 'cupsInteger9 7/' "$ppd"
+      grep '^\*Resolution 300dpi/.*cupsBitsPerColor 8' "$ppd" |
+        grep -Eq 'cupsInteger12 0/cupsString0 \(0300-G([0-9][0-9])\.bin\)/cupsString1 \(0300-T\1\.bin\)/cupsString2 \([0-9]+,0,0,0\)'
+      grep '^\*Resolution 600dpi/.*cupsBitsPerColor 8' "$ppd" |
+        grep -Eq 'cupsInteger12 0/cupsString0 \(0600-G([0-9][0-9])\.bin\)/cupsString1 \(0600-T\1\.bin\)/cupsString2 \([0-9]+,0,0,0\)'
+      grep '^\*Resolution 1200x600dpi/.*cupsBitsPerColor 8' "$ppd" |
+        grep -Eq 'cupsInteger12 2/cupsString0 \(HQ1200-G([0-9][0-9])\.bin\)/cupsString1 \(HQ1200-T\1\.bin\)/cupsString2 \([0-9]+,0,0,0\)'
+      if grep -q '^\*Resolution 1200x1200dpi' "$ppd"; then
+        grep '^\*Resolution 1200x1200dpi' "$ppd" |
+          grep -Eq 'cupsInteger12 5/cupsString0 \(1200-G([0-9][0-9])\.bin\)/cupsString1 \(1200-T\1\.bin\)/cupsString2 \([0-9]+,0,0,0\)'
+      fi
+    elif grep -q 'cupsInteger9' "$ppd"; then
       # Family 12: job style in cupsInteger9, no ghost option and no trays, a
       # density option, the 300 dpi, 300x600dpi and a 600 dpi or HQ choice.
       ! grep -q '^\*OpenUI \*BRReduceGhost' "$ppd"

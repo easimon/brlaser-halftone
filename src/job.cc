@@ -140,7 +140,7 @@ void job::write_page_header() {
     fprintf(out_, "@PJL SET AUTOSLEEP = ON\n");
     fprintf(out_, "@PJL SET TIMEOUTSLEEP = 1\n");
   }
-  if (style == 6) {
+  if (style == 6 && page_params_.mailbox_line) {
     fprintf(out_, "@PJL SET AVOIDMAILBOXFULL = %s\n",
             page_params_.avoid_mailbox_full ? "ON" : "OFF");
   }

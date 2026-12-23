@@ -18,6 +18,10 @@
 #define USING "using @CMAKE_PROJECT_NAME@ v@BRLASER_VERSION@"
 #define BRLASER_ECONOMODE cupsInteger10
 #define BRLASER_TONER_DENSITY cupsInteger11
+#define BRLASER_QUIET_MODE cupsInteger1
+#define BRLASER_AVOID_MAILBOX_FULL cupsInteger2
+#define BRLASER_OUTPUT_BIN cupsInteger3
+#define BRLASER_FLAGS cupsInteger8
 #define BRLASER_JOB_STYLE cupsInteger9
 #define BRLASER_RESOLUTION_MODE cupsInteger12
 #define BRLASER_HALFTONE_MODE cupsInteger13
@@ -59,6 +63,30 @@ Filter application/vnd.cups-raster 33 rastertobrlaser
 #define BR300X600_12P "<</HWResolution[300 300]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 4/$BRLASER_GRAPHICS_LUT (0300x0600-G12.bin)/$BRLASER_TEXT_LUT (0300x0600-T12.bin)/$BRLASER_PADDING (24,0,0,0)"
 #define BR600_12 "<</HWResolution[600 600]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 0/$BRLASER_GRAPHICS_LUT (0600-G12.bin)/$BRLASER_TEXT_LUT (0600-T12.bin)/$BRLASER_PADDING (24,0,0,0)"
 #define BRHQ_12 "<</HWResolution[1200 1200]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 2/$BRLASER_GRAPHICS_LUT (HQ1200-G12.bin)/$BRLASER_TEXT_LUT (HQ1200-T12.bin)/$BRLASER_PADDING (40,0,0,0)"
+
+// Resolution macros of the filters in brlaser-models/ (LUT families 17, 13, 15,
+// 11 for rastertobrother2290, 2300, 5000, 5450; left padding as captured).
+// Mode 2 is HQ1200, mode 5 true 1200 dpi (the plain 1200-* tables). Each use
+// appends the job style, the flags and ">>setpagedevice".
+#define BR300_2290 "<</HWResolution[300 300]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 0/$BRLASER_GRAPHICS_LUT (0300-G17.bin)/$BRLASER_TEXT_LUT (0300-T17.bin)/$BRLASER_PADDING (16,0,0,0)"
+#define BR600_2290 "<</HWResolution[600 600]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 0/$BRLASER_GRAPHICS_LUT (0600-G17.bin)/$BRLASER_TEXT_LUT (0600-T17.bin)/$BRLASER_PADDING (24,0,0,0)"
+#define BRHQ_2290 "<</HWResolution[1200 1200]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 2/$BRLASER_GRAPHICS_LUT (HQ1200-G17.bin)/$BRLASER_TEXT_LUT (HQ1200-T17.bin)/$BRLASER_PADDING (48,0,0,0)"
+#define BRFULL_2290 "<</HWResolution[1200 1200]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 5/$BRLASER_GRAPHICS_LUT (1200-G17.bin)/$BRLASER_TEXT_LUT (1200-T17.bin)/$BRLASER_PADDING (48,0,0,0)"
+#define BR300_2300 "<</HWResolution[300 300]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 0/$BRLASER_GRAPHICS_LUT (0300-G13.bin)/$BRLASER_TEXT_LUT (0300-T13.bin)/$BRLASER_PADDING (16,0,0,0)"
+#define BR600_2300 "<</HWResolution[600 600]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 0/$BRLASER_GRAPHICS_LUT (0600-G13.bin)/$BRLASER_TEXT_LUT (0600-T13.bin)/$BRLASER_PADDING (24,0,0,0)"
+#define BRHQ_2300 "<</HWResolution[1200 1200]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 2/$BRLASER_GRAPHICS_LUT (HQ1200-G13.bin)/$BRLASER_TEXT_LUT (HQ1200-T13.bin)/$BRLASER_PADDING (48,0,0,0)"
+#define BR300_5000 "<</HWResolution[300 300]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 0/$BRLASER_GRAPHICS_LUT (0300-G15.bin)/$BRLASER_TEXT_LUT (0300-T15.bin)/$BRLASER_PADDING (16,0,0,0)"
+#define BR600_5000 "<</HWResolution[600 600]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 0/$BRLASER_GRAPHICS_LUT (0600-G15.bin)/$BRLASER_TEXT_LUT (0600-T15.bin)/$BRLASER_PADDING (24,0,0,0)"
+#define BRHQ_5000 "<</HWResolution[1200 1200]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 2/$BRLASER_GRAPHICS_LUT (HQ1200-G15.bin)/$BRLASER_TEXT_LUT (HQ1200-T15.bin)/$BRLASER_PADDING (48,0,0,0)"
+#define BRFULL_5000 "<</HWResolution[1200 1200]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 5/$BRLASER_GRAPHICS_LUT (1200-G15.bin)/$BRLASER_TEXT_LUT (1200-T15.bin)/$BRLASER_PADDING (48,0,0,0)"
+#define BR300_5450 "<</HWResolution[300 300]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 0/$BRLASER_GRAPHICS_LUT (0300-G11.bin)/$BRLASER_TEXT_LUT (0300-T11.bin)/$BRLASER_PADDING (32,0,0,0)"
+#define BR600_5450 "<</HWResolution[600 600]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 0/$BRLASER_GRAPHICS_LUT (0600-G11.bin)/$BRLASER_TEXT_LUT (0600-T11.bin)/$BRLASER_PADDING (72,0,0,0)"
+#define BRHQ_5450 "<</HWResolution[1200 1200]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 2/$BRLASER_GRAPHICS_LUT (HQ1200-G11.bin)/$BRLASER_TEXT_LUT (HQ1200-T11.bin)/$BRLASER_PADDING (144,0,0,0)"
+#define BRFULL_5450 "<</HWResolution[1200 1200]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 5/$BRLASER_GRAPHICS_LUT (1200-G11.bin)/$BRLASER_TEXT_LUT (1200-T11.bin)/$BRLASER_PADDING (144,0,0,0)"
+
+// Page sizes of the models in brlaser-models/ that CUPS does not define.
+#media "IndiaLegal/India Legal" 609 978
+#media "MexicanLegal/Mexican Legal" 612 963
 
 // Page sizes only the 1200P and 1210 PPDs offer (name, label, width and height in points).
 #media "210x270mm/270mm Paper" 595 765

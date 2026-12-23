@@ -48,6 +48,8 @@ struct page_params {
   // models without a Sleep Time option, and the PJL OUTBIN name.
   bool quiet_mode;
   bool avoid_mailbox_full;
+  // Style 6: send AVOIDMAILBOXFULL at all (only models with that option).
+  bool mailbox_line;
   bool autosleep;
   std::string outbin;
   // PCL paper size code (ESC&l<n>A) sent by some styles, 0 for none.
@@ -73,6 +75,7 @@ struct page_params {
       && true_1200 == o.true_1200
       && quiet_mode == o.quiet_mode
       && avoid_mailbox_full == o.avoid_mailbox_full
+      && mailbox_line == o.mailbox_line
       && autosleep == o.autosleep
       && outbin == o.outbin
       && paper_pcl == o.paper_pcl

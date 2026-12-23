@@ -179,11 +179,13 @@ const lest::test specification[] = {
     EXPECT(!has(s5, "MEDIATYPECHECK"));
     // 5000: MEDIATYPECHECK ON, mailbox and output bin, ESC&l26A only.
     std::string s6 = header(6, 600, false, [](page_params &p) {
+      p.mailbox_line = true;
       p.avoid_mailbox_full = true;
       p.outbin = "OPTIONALOUTPUTBIN2";
     });
     EXPECT(has(s6, "@PJL SET MEDIATYPECHECK = ON\n@PJL SET MEDIATYPE = REGULAR\n"
                    "@PJL SET AVOIDMAILBOXFULL = ON\n@PJL SET OUTBIN = OPTIONALOUTPUTBIN2\n"));
+    EXPECT(!has(header(6, 600, false, none), "AVOIDMAILBOXFULL"));
     EXPECT(has(s6, "\033E\033&l0S\033&l26A\033&l7H\033&l1X"));
     EXPECT(!has(s6, "&u600D"));
     // 5450: PAPERFEEDSPEED at every resolution, HALF at true 1200 dpi, the

@@ -69,8 +69,10 @@ bool rotates_page(const cups_page_header2_t &header) {
          && envelopes.count(header.cupsPageSizeName) != 0;
 }
 // cupsInteger[8] flags: bit 0 = send the constant sleep settings (models of
-// styles 4-7 without a Sleep Time option).
+// styles 4-7 without a Sleep Time option), bit 1 = send AVOIDMAILBOXFULL
+// (style 6 models that have the option).
 const unsigned kFlagAutosleep = 1;
+const unsigned kFlagMailbox = 2;
 
 bool is_doubled_mode(unsigned mode) {
   return mode == kModeDoubled600 || mode == kModeDoubled300Rows;
@@ -202,6 +204,7 @@ page_params build_page_params(const cups_page_header2_t &header) {
   p.quiet_mode = header.cupsInteger[1] != 0;
   p.avoid_mailbox_full = header.cupsInteger[2] != 0;
   p.autosleep = (header.cupsInteger[8] & kFlagAutosleep) != 0;
+  p.mailbox_line = (header.cupsInteger[8] & kFlagMailbox) != 0;
   {
     // Indexed by cupsInteger[3]: the PJL OUTBIN names the original filters
     // send for the output bin option of the 5000 filter.
