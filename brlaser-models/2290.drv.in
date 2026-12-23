@@ -222,6 +222,14 @@
     PCFileName "brl2335d.ppd"
   }
 
+  {
+    ModelName "HL-L2325DW"
+    Attribute "NickName" "" "Brother HL-L2325DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L2325DW"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2325dw.ppd"
+  }
+
   // [models 2290 25168808]
 }
 
