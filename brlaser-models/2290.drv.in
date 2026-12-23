@@ -644,6 +644,14 @@
     PCFileName "brb7535dw.ppd"
   }
 
+  {
+    ModelName "MFC-7890DN"
+    Attribute "NickName" "" "Brother MFC-7890DN, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-7890DN"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7890dn.ppd"
+  }
+
   // [models 2290 49a0b077]
 }
 

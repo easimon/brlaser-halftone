@@ -103,6 +103,7 @@ models:
 | MFC-L2730DW series | Same PPD as the FAX-L2710DN apart from names; identical output; no jobs of its own; without Send Fax |
 | DCP-B7530DN series | Same PPD as the FAX-L2710DN apart from names; identical output; no jobs of its own |
 | DCP-B7535DW series | Same PPD as the FAX-L2710DN apart from names; identical output; no jobs of its own |
+| MFC-7890DN | Same PPD as the FAX-L2710DN apart from names; identical output; no jobs of its own; without Send Fax |
 
 "Same PPD apart from names" means the original PPDs differ only in names,
 IDs and, for the family 12 models, in the printer icon, dialog extension and the
