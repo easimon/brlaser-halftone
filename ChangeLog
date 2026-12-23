@@ -1,5 +1,6 @@
 brlaser-screen (development)
     Code Changes:
+        Add the HL-L5202DW (rastertobrother5000; compared against the original filter; without Sleep Time)
         Add the DCP-L6600DW series (rastertobrother5000; same PPD as the MFC-L6902DW)
         Add the MFC-L6900DW series (rastertobrother5000; same PPD as the MFC-L6902DW; without Send Fax)
         Add the MFC-L6800DW series (rastertobrother5000; same PPD as the MFC-L6902DW; without Send Fax)
