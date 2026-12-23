@@ -375,6 +375,14 @@ MediaType 11 "TRANSPARENCY/Transparencies"
       PCFileName "brfax7860dw.ppd"
     }
 
+    {
+      ModelName "MFC-7365DN"
+      Attribute "NickName" "" "Brother MFC-7365DN, $USING"
+      Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-7365DN"
+      Attribute "APICADriver" "" "True"
+      PCFileName "br7365dn.ppd"
+    }
+
     // [models 2130 duplex] (run-batch.py inserts new duplex models above this line)
   }
 }
