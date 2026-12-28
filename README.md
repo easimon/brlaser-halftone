@@ -596,15 +596,19 @@ Apple Silicon and macOS 12 or later. It includes the corresponding source and
 license, never any of Brother's LUT files.
 The [installer resources](installer/) provide the welcome and conclusion pages.
 
-The package installs its filter and an empty `lut` directory under
+The package installs its filter, an empty `lut` directory and the LUT
+extraction script (`share/lut-extraction/`) under
 `/Library/Printers/brlaser-screen` and its PPDs under
 `/Library/Printers/PPDs/Contents/Resources`. This is separate
 from the ordinary brlaser installation and does not change existing queues or
 remove other drivers. After installation, add a printer in Printers & Scanners
 and select the brlaser-screen PPD; update existing queues manually if desired.
-The six LUT files listed above are not installed, so the filter uses the
-generated approximations. Copy the original files into
-`/Library/Printers/brlaser-screen/lut`, readable by CUPS, to use them instead.
+Brother's LUT files are not installed. Without them the DCP-7055W family uses
+the generated approximations and the other models cannot print. Run
+`sudo /Library/Printers/brlaser-screen/share/lut-extraction/extract-luts.sh`
+with the two Brother driver packages (see the README in that folder): it
+writes the tables to `/Library/Printers/brlaser-screen/lut` with the right
+permissions.
 
 The build automatically looks for valid signing identities in your Keychain:
 **Developer ID Application** for the filter and **Developer ID Installer** for

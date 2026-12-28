@@ -51,6 +51,13 @@ for p in "$W"/all/*.ppd; do
   gzip -n -c "$BUILD_PPD_DIR/brlaser-screen-$ID.ppd" > "$PPD_DIR/brlaser-screen-$ID.ppd.gz"
 done
 
+# The extraction script and its data file, to get Brother's LUTs from the driver
+# packages (extract-luts.sh writes into ../../lut when run from here).
+mkdir -p "$OUT/share/lut-extraction"
+install -m 755 "$ROOT/scripts/lut-extraction/extract-luts.sh" "$OUT/share/lut-extraction/"
+install -m 644 "$ROOT/scripts/lut-extraction/lut-locations.txt" "$ROOT/scripts/lut-extraction/README.md" \
+  "$OUT/share/lut-extraction/"
+
 # Ship the exact corresponding source and license with the binary.
 cp "$ROOT/COPYING" "$OUT/share/COPYING"
 tar -czf "$OUT/share/brlaser-screen-source.tar.gz" -C "$ROOT" \

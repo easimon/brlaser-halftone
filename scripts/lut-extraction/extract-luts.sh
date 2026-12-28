@@ -49,7 +49,10 @@ Give one SOURCE for each driver package you have (.dmg, .pkg or an unpacked
 folder). The families are tried in every source in turn: the package versions
 1.0.0 and 1.5.0 together contain all of them, each one alone does not.
 
-  -o DIR  write the files to DIR (default: ./lut, created if needed)
+  -o DIR  write the files to DIR (default: the lut directory of the installed
+          driver, /Library/Printers/brlaser-screen/lut, if this script is the
+          installed copy in its share/lut-extraction folder, otherwise ./lut;
+          created if needed)
   -f      overwrite files in DIR that differ from the extracted ones
   -h      show this help
 
@@ -329,7 +332,12 @@ try_binary() {
   return 0
 }
 
-OUT="./lut"
+# The installed copy lives in <driver>/share/lut-extraction, the tables go to <driver>/lut.
+HERE="$(cd "$(dirname "$0")" && pwd)"
+case "$HERE" in
+  */share/lut-extraction) if [ -d "$HERE/../../lut" ]; then OUT="$(cd "$HERE/../../lut" && pwd)"; else OUT="./lut"; fi ;;
+  *) OUT="./lut" ;;
+esac
 FORCE=0
 while getopts "o:fh" opt; do
   case "$opt" in

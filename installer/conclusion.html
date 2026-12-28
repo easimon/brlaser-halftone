@@ -11,11 +11,15 @@
     Brother printer. Under <strong>Use</strong>, choose <strong>Select
     Software</strong> and select the entry for your model marked
     <strong>brlaser-screen</strong>. Existing queues still use their current driver.</p>
-  <p>Brother's halftone tables (LUTs) are not included. Most models need them:
-    extract them from Brother's driver package with
-    <code>scripts/lut-extraction/extract-luts.sh</code>, place them in
-    <code>/Library/Printers/brlaser-screen/lut</code> and make them readable by
-    CUPS. Without them, models of the DCP-7055W family use generated
-    approximations and the other models cannot print.</p>
+  <p>Brother's halftone tables (LUTs) are not included. Most models need them.
+    Download the two Brother driver packages (see
+    <code>/Library/Printers/brlaser-screen/share/lut-extraction/README.md</code>)
+    and run in Terminal:</p>
+  <pre>sudo /Library/Printers/brlaser-screen/share/lut-extraction/extract-luts.sh \
+  Brother_PrinterDrivers_MonochromeLaser_1_0_0.dmg \
+  Brother_PrinterDrivers_MonochromeLaser_1_5_0.dmg</pre>
+  <p>The tables are written to <code>/Library/Printers/brlaser-screen/lut</code>.
+    Without them, models of the DCP-7055W family use generated approximations
+    and the other models cannot print.</p>
 </body>
 </html>

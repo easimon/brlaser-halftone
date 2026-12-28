@@ -26,8 +26,18 @@ cd scripts/lut-extraction
     ~/Downloads/Brother_PrinterDrivers_MonochromeLaser_1_5_0.dmg
 ```
 
-The files are written to the folder given with `-o`. Copy them to the LUT
-directory of the filter and make sure CUPS can read them:
+The files are written to the folder given with `-o`. The copy that the
+installer puts into `/Library/Printers/brlaser-screen/share/lut-extraction/`
+writes to the LUT directory of the installed driver by default:
+
+```sh
+sudo /Library/Printers/brlaser-screen/share/lut-extraction/extract-luts.sh \
+    ~/Downloads/Brother_PrinterDrivers_MonochromeLaser_1_0_0.dmg \
+    ~/Downloads/Brother_PrinterDrivers_MonochromeLaser_1_5_0.dmg
+```
+
+From a source tree, copy the files to the LUT directory of the filter and make
+sure CUPS can read them:
 
 ```sh
 sudo cp /tmp/lut/*.bin /Library/Printers/brlaser-screen/lut/
