@@ -37,7 +37,8 @@ cleanup() {
     rm -f "$LUTDIR/0600-G09.bin" "$LUTDIR/0600-T09.bin" \
       "$LUTDIR/HQ1200-G09.bin" "$LUTDIR/HQ1200-T09.bin" \
       "$LUTDIR/custom-graphics.bin" "$LUTDIR/custom-text.bin" \
-      "$LUTDIR/generated-graphics.bin" "$LUTDIR/generated-text.bin"
+      "$LUTDIR/generated-graphics.bin" "$LUTDIR/generated-text.bin" \
+      "$LUTDIR/0600-Brother2-5240.bin" "$LUTDIR/0600-Brother-1030-x600.bin"
     rmdir "$LUTDIR"
   fi
   find "$T" -type f -delete
@@ -66,6 +67,27 @@ if [ ! -f "$1" ]; then
 fi
 for ppd in "$T"/ppds/*.ppd; do
   cupstestppd -q -I filters "$ppd"
+  if grep -q 'cupsInteger9 \(8\|9\|1[012]\)/' "$ppd"; then
+    # 2140, 2030, 1030, 5240, 5340 (job styles 8-12): the table name parts, the
+    # job style and the flags come with the halftone choice.
+    grep -q '^\*DefaultBRHalfTonePattern: Brother$' "$ppd"
+    grep -q '^\*BRHalfTonePattern Brother/.*cupsBitsPerColor 8/cupsString1 (Brother)/cupsInteger9 [89]/cupsInteger8 [0-9]*>>\|^\*BRHalfTonePattern Brother/.*cupsBitsPerColor 8/cupsString1 (Brother)/cupsInteger9 1[012]/cupsInteger8 [0-9]*>>' "$ppd"
+    if grep -q '^\*BRHalfTonePattern Generic/' "$ppd"; then
+      grep -q '^\*BRHalfTonePattern Generic/.*cupsBitsPerColor 1/cupsInteger9' "$ppd"
+    fi
+    grep -q '^\*OpenUI \*Resolution/' "$ppd"
+    for dpi in 300:32 600:72; do
+      grep "^\*Resolution ${dpi%%:*}dpi/" "$ppd" |
+        grep -Eq "cupsString0 \(0${dpi%%:*}\).*cupsString2 \(${dpi#*:},0,0,0\)"
+    done
+    ! grep -q '^\*OpenUI \*BRImproveOutput' "$ppd" || grep -q '^\*BRImproveOutput BRFixIntensity/.*cupsInteger14 2' "$ppd"
+    # the 2140 offers Reduce Paper Curl and Improve Toner Fixing separately
+    ! grep -q '^\*OpenUI \*BRFixIntensity' "$ppd" || {
+      grep -q '^\*BRLessPaperCurl ON/.*cupsInteger14 1' "$ppd"
+      grep -q '^\*BRFixIntensity ON/.*cupsInteger4 1' "$ppd"
+    }
+    continue
+  fi
   if grep -q '^\*OpenUI \*BRHalfTonePattern/' "$ppd"; then
     grep -q '^\*DefaultBRHalfTonePattern: Brother$' "$ppd"
     if grep -q 'BRLUTSource' "$ppd"; then
@@ -252,6 +274,35 @@ printf 'P4 16 2\n\076\200\006\000' > "$T/expected-graphics.pbm"
 printf 'P4 16 2\n\006\000\006\000' > "$T/expected-text.pbm"
 cmp "$T/expected-graphics.pbm" "$T/switch-1.pbm"
 cmp "$T/expected-text.pbm" "$T/switch-2.pbm"
+
+# The older filters (job styles 8-12) compose the table name from cupsString0,
+# cupsString1 and cupsString3 and need the table file (no table is generated for
+# them): an existing 0600-Brother2-5240.bin is used, a missing table is an error
+# that names the extraction script.
+cp "$LUTDIR/0600-T09.bin" "$LUTDIR/0600-Brother2-5240.bin"
+cp "$LUTDIR/0600-T09.bin" "$LUTDIR/0600-Brother-1030-x600.bin"
+FIXTURE_STYLE=11 "$FIXTURE" K 0600 Brother2 > "$T/legacy.ras"
+"$FILTER" 1 user test 1 '' "$T/legacy.ras" > "$T/legacy.prn" 2> "$T/legacy.log"
+! grep -q 'not found' "$T/legacy.log"
+FIXTURE_STYLE=10 FIXTURE_VARIANT=-x600 "$FIXTURE" K 0600 Brother > "$T/legacy-variant.ras"
+"$FILTER" 1 user test 1 '' "$T/legacy-variant.ras" > "$T/legacy-variant.prn" 2> "$T/legacy-variant.log"
+! grep -q 'not found' "$T/legacy-variant.log"
+FIXTURE_STYLE=11 "$FIXTURE" K 0600 Brother9 > "$T/legacy-bad.ras"
+if "$FILTER" 1 user test 1 '' "$T/legacy-bad.ras" > "$T/legacy-bad.prn" 2> "$T/legacy-bad.log"; then
+  echo "A missing table of an older filter was accepted" >&2
+  exit 1
+fi
+grep -q 'no generated LUT is available for 0600-Brother9-5240.bin. Extract Brother.s tables with scripts/lut-extraction/extract-luts.sh' "$T/legacy-bad.log"
+
+# Flag 4 of cupsInteger[8] rounds the raster width up to 32 pixels (10 -> 32).
+FIXTURE_FLAGS=4 "$FIXTURE" K custom-graphics.bin custom-text.bin > "$T/width32.ras"
+"$FILTER" 1 user test 1 '' "$T/width32.ras" > "$T/width32.prn" 2> "$T/width32.log"
+"$DECODER" "$T/width32.prn" "$T/width32" 2> "$T/width32-decode.log"
+head -c 7 "$T/width32-1.pbm" | grep -q '^P4 32 2'
+"$FIXTURE" K custom-graphics.bin custom-text.bin > "$T/width10.ras"
+"$FILTER" 1 user test 1 '' "$T/width10.ras" > "$T/width10.prn" 2> "$T/width10.log"
+"$DECODER" "$T/width10.prn" "$T/width10" 2> "$T/width10-decode.log"
+head -c 7 "$T/width10-1.pbm" | grep -q '^P4 16 2'
 
 # A missing LUT file falls back to the generated approximation of the same name.
 for resolution in 0300 0600 HQ1200; do

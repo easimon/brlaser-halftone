@@ -221,6 +221,85 @@ It currently generates PPDs for these models:
 | HL-5470DW series | Same PPD as the MFC-8510DN apart from names; identical output; no jobs of its own; without Sleep Time |
 | HL-6180DW series | Same PPD as the MFC-8510DN apart from names; identical output; no jobs of its own; without Sleep Time |
 | DCP-8250DN | Same PPD as the MFC-8510DN apart from names; identical output; no jobs of its own |
+| DCP-7030 | Original and brlaser-screen jobs compared, all pages pixel-identical (50 jobs) |
+| HL-2150N series | Same PPD as the DCP-7030 apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-2170W series | Same PPD as the DCP-7030 apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-2140 series | Same PPD as the DCP-7030 apart from names; identical output; no jobs of its own; without Sleep Time |
+| MFC-7320 | Same PPD as the DCP-7030 apart from names; identical output; no jobs of its own; without Send Fax |
+| MFC-7340 | Same PPD as the DCP-7030 apart from names; identical output; no jobs of its own; without Send Fax |
+| MFC-7345N | Same PPD as the DCP-7030 apart from names; identical output; no jobs of its own; without Send Fax |
+| MFC-7440N | Same PPD as the DCP-7030 apart from names; identical output; no jobs of its own; without Send Fax |
+| MFC-7450 | Same PPD as the DCP-7030 apart from names; identical output; no jobs of its own; without Send Fax |
+| MFC-7840N | Same PPD as the DCP-7030 apart from names; identical output; no jobs of its own; without Send Fax |
+| MFC-7840W | Same PPD as the DCP-7030 apart from names; identical output; no jobs of its own; without Send Fax |
+| DCP-7040 | Same PPD as the DCP-7030 apart from names; identical output; no jobs of its own |
+| DCP-7045N | Same PPD as the DCP-7030 apart from names; identical output; no jobs of its own |
+| DCP-7010 | Original and brlaser-screen jobs compared, all pages pixel-identical (79 jobs) |
+| HL-5270DN series | Original and brlaser-screen jobs compared, all pages pixel-identical (115 jobs); without Sleep Time |
+| HL-5340D series | Original and brlaser-screen jobs compared, all pages pixel-identical (121 jobs); without Sleep Time |
+| FAX-2810 | Original and brlaser-screen jobs compared, all pages pixel-identical (79 jobs); without Send Fax |
+| HL-6050DN series | Original and brlaser-screen jobs compared, all pages pixel-identical (82 jobs); without Sleep Time |
+| HL-5070DN series | Original and brlaser-screen jobs compared, all pages pixel-identical (85 jobs); without Sleep Time |
+| HL-1250 series | Original and brlaser-screen jobs compared, all pages pixel-identical (76 jobs); without Sleep Time |
+| HL-P2500 series | Original and brlaser-screen jobs compared, all pages pixel-identical (53 jobs); without Sleep Time |
+| HL-5030 series | Original and brlaser-screen jobs compared, all pages pixel-identical (55 jobs); without Sleep Time |
+| FAX-2810N | Original and brlaser-screen jobs compared, all pages pixel-identical (28 jobs); without Send Fax |
+| FAX-2820 | Same PPD as the FAX-2810 apart from names; identical output; no jobs of its own; without Send Fax |
+| FAX-2920 | Same PPD as the FAX-2810 apart from names; identical output; no jobs of its own; without Send Fax |
+| FAX-2930 | Same PPD as the FAX-2810 apart from names; identical output; no jobs of its own; without Send Fax |
+| MFC-7220 | Same PPD as the FAX-2810 apart from names; identical output; no jobs of its own; without Send Fax |
+| DCP-7020 | Same PPD as the DCP-7010 apart from names; identical output; no jobs of its own |
+| DCP-7025 | Same PPD as the DCP-7010 apart from names; identical output; no jobs of its own |
+| MFC-7420 | Same PPD as the DCP-7010 apart from names; identical output; no jobs of its own; without Send Fax |
+| MFC-7820N | Same PPD as the DCP-7010 apart from names; identical output; no jobs of its own; without Send Fax |
+| MFC-7225N | Same PPD as the DCP-7010 apart from names; identical output; no jobs of its own; without Send Fax |
+| MFC-8660DN | Same PPD as the HL-5270DN series apart from names; identical output; no jobs of its own; without Send Fax |
+| MFC-8670DN | Same PPD as the HL-5270DN series apart from names; identical output; no jobs of its own; without Send Fax |
+| MFC-8860DN | Same PPD as the HL-5270DN series apart from names; identical output; no jobs of its own; without Send Fax |
+| MFC-8870DW | Same PPD as the HL-5270DN series apart from names; identical output; no jobs of its own; without Send Fax |
+| DCP-8065DN | Same PPD as the HL-5270DN series apart from names; identical output; no jobs of its own |
+| MFC-8460N | Same PPD as the HL-5270DN series apart from names; identical output; no jobs of its own; without Send Fax |
+| DCP-8060 | Same PPD as the HL-5270DN series apart from names; identical output; no jobs of its own |
+| MFC-8680DN | Same PPD as the HL-5340D series apart from names; identical output; no jobs of its own; without Send Fax |
+| MFC-8690DW | Same PPD as the HL-5340D series apart from names; identical output; no jobs of its own; without Send Fax |
+| MFC-8880DN | Same PPD as the HL-5340D series apart from names; identical output; no jobs of its own; without Send Fax |
+| MFC-8890DW | Same PPD as the HL-5340D series apart from names; identical output; no jobs of its own; without Send Fax |
+| DCP-8080DN | Same PPD as the HL-5340D series apart from names; identical output; no jobs of its own |
+| DCP-8085DN | Same PPD as the HL-5340D series apart from names; identical output; no jobs of its own |
+| HL-5130 series | Same PPD as the HL-5070DN series apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-2030 series | Same PPD as the DCP-7010 apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-2040 series | Same PPD as the DCP-7010 apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-2045 series | Same PPD as the DCP-7010 apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-2070N series | Same PPD as the DCP-7010 apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-2075N series | Same PPD as the DCP-7010 apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-6050D_DN series | Same PPD as the HL-6050DN series apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-5280DW series | Same PPD as the HL-5270DN series apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-5240 series | Same PPD as the HL-5270DN series apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-6050 series | Same PPD as the HL-6050DN series apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-5250DN series | Same PPD as the HL-5270DN series apart from names; identical output; no jobs of its own; without Sleep Time |
+| DCP-8085DN | Same PPD as the HL-5340D series apart from names; identical output; no jobs of its own |
+| MFC-8370DN | Same PPD as the HL-5340D series apart from names; identical output; no jobs of its own; without Send Fax |
+| MFC-8480DN | Same PPD as the HL-5340D series apart from names; identical output; no jobs of its own; without Send Fax |
+| HL-5370DW series | Same PPD as the HL-5340D series apart from names; identical output; no jobs of its own; without Sleep Time |
+| DCP-8070D | Same PPD as the HL-5340D series apart from names; identical output; no jobs of its own |
+| HL-5380DN series | Same PPD as the HL-5340D series apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-5350DN series | Same PPD as the HL-5340D series apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-1270N series | Same PPD as the HL-1250 series apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-1450 series | Same PPD as the HL-1250 series apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-1470N series | Same PPD as the HL-1250 series apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-5150D series | Same PPD as the HL-5070DN series apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-5170DN series | Same PPD as the HL-5070DN series apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-5040 series | Same PPD as the HL-5070DN series apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-5140 series | Same PPD as the HL-5070DN series apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-1435 series | Same PPD as the HL-1250 series apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-1440 series | Same PPD as the HL-1250 series apart from names; identical output; no jobs of its own; without Sleep Time |
+| MFC-P2500 series | Same PPD as the HL-P2500 series apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-1240 series | Same PPD as the HL-P2500 series apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-1430 series | Same PPD as the HL-P2500 series apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-5050 series | Same PPD as the HL-5070DN series apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-5070N series | Same PPD as the HL-5070DN series apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-1850_1870N series | Same PPD as the HL-5070DN series apart from names; identical output; no jobs of its own; without Sleep Time |
+| HL-1650_1670N series | Same PPD as the HL-5070DN series apart from names; identical output; no jobs of its own; without Sleep Time |
 
 "Same PPD apart from names" means the original PPDs differ only in names,
 IDs and, for the family 12 models, in the printer icon, dialog extension and the
@@ -252,7 +331,10 @@ Paper Curl, Improve Toner Fixing) and **Reduce Ghosting** (`BRImproveOutput`,
 `TRANSPARENCY` is kept from upstream brlaser; the original PPD does not offer it.
 
 The filter looks for the original LUT files first. They are not included;
-supply these files separately to use them:
+supply these files separately to use them. The scripts in
+[scripts/lut-extraction/](scripts/lut-extraction/README.md) take them out of
+Brother's driver package on your own computer (the LUT files of every family
+and the built-in tables of the older filters):
 
 | Resolution | Graphics | Text |
 | --- | --- | --- |
@@ -363,6 +445,52 @@ stream format 1032, which the filter writes and `brdecode` reads.
   the original filter with one model (955 jobs for 16 groups); the other models
   of a group have a generated PPD identical to theirs apart from names.
 
+## The 2140, 2030, 1030, 5240 and 5340 filters
+
+The models of `rastertobrother2140` (13), `2030` (17), `1030` (21), `5240` (14)
+and `5340` (14) are in [brlaser-models/](brlaser-models/), generated from their
+original PPDs: the page sizes of the original with its margins, the media
+types, the trays, the resolutions (300 and 600 dpi and the 1200 dpi mode, on
+the 5240 and 5340 HQ 1200 and 1200 dpi), the halftone patterns with the
+original's names (Photo, Graphics, Chart/Graph, Text; "Generic" is the 1-bit
+raster macOS dithers), Toner Save Mode, Reduce Paper Curl and Improve Toner
+Fixing (2140, 5340) and Two-Sided Printing where the original has it (the
+filters send no duplex command: a job with an odd number of pages gets an
+empty last page, as the originals do).
+
+- **Verification.** Every generated PPD equals its original PPD. Models whose
+  options and behavior class are the same were compared with the original
+  filter through one representative per class (11 in all, about 800 jobs: all
+  page sizes at every resolution, media types, trays, halftone patterns at
+  every resolution, improve options, Generic, Duplex): all pixel for pixel
+  with the same PJL and PCL setup, except 8 pixels of the test page on one
+  envelope size of the 1030 (a known deviation, see below). The other models
+  offer a subset of their representative's options, and their PPDs reproduce
+  its saved jobs. The 48 probe jobs of the table measurement are reproduced
+  identically as well.
+- **Behavior classes.** The original filters treat the models of a filter
+  differently in ways the PPD shows (tray commands, the "1200 x 600 dpi" mode
+  of the older models, whose 1030 variant prints every other line, the paper
+  list of the FAX-2810N). The generated PPDs carry the class as flags and table
+  variants (the suffix `-x600` marks the tables of the older models).
+- **Halftone tables.** These filters have no LUT files in Brother's package;
+  their tables are in the filter programs, and
+  [scripts/lut-extraction/](scripts/lut-extraction/README.md) cuts them out
+  (they equal the tables measured from print jobs of the original filters,
+  byte for byte). The files are named `<resolution>-<halftone>-<filter>.bin`
+  (for example `0600-Brother2-2140.bin`, and `0600-Brother-1030-x600.bin` for
+  the older 1030 models) and go into the LUT directory like the other tables;
+  without them the filter refuses to print for these models and says so. The
+  730 and mode9 filters are not offered.
+- **Known deviation.** On the envelope Choukei 3 the original 1030 filter
+  leaves out 8 black pixels at the last two columns of the test page; it is
+  not understood and not reproduced.
+- Not supported, as for the other families: Send Fax (`BROutput`), Sleep Time
+  (`BRSleepTime`) and custom page sizes.
+- Page sizes of these filters that the 2130 family lacks (2.75 x 5, 3.75 x
+  6.75, Statement, A4 Long) and their PJL names come from the original jobs;
+  narrow sizes are printed centered on the wider paper the original names.
+
 ## Page sizes
 
 The PPDs offer the 20 page sizes of the original `rastertobrother2130` PPDs
@@ -465,7 +593,7 @@ uncompressed in `build/ppd/` for inspection. Use `--output /path/to/name.pkg`
 to choose another output. A successful build replaces any existing package
 at that path. The package targets
 Apple Silicon and macOS 12 or later. It includes the corresponding source and
-license, but never any LUTs.
+license, never any of Brother's LUT files.
 The [installer resources](installer/) provide the welcome and conclusion pages.
 
 The package installs its filter and an empty `lut` directory under

@@ -1,0 +1,200 @@
+// This file is part of the brlaser printer driver.
+//
+// Copyright 2013 Peter De Wachter
+//
+// brlaser is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 2 of the License, or
+// (at your option) any later version.
+//
+// brlaser is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with brlaser.  If not, see <http://www.gnu.org/licenses/>.
+
+// Models of Brother's rastertobrother2140 filter; included by brlaser.drv.
+// The macros ending in X are for the models whose tables differ (suffix -x600).
+// This filter has no LUT files in Brother's package: its halftone tables are in the
+// filter program and are cut out by scripts/lut-extraction/extract-luts.sh. The
+// filter names the table <cupsString0>-<cupsString1>-<filter><cupsString3>.bin (the
+// Resolution choice sets the first part, the halftone choice the second, for example
+// 0600-Brother2-5240.bin, or 0600-Brother-1030-x600.bin for the older models).
+// The left padding is the shift the original adds in front of every line (32, 72
+// and 144 pixels). Each use appends ">>setpagedevice".
+#define BR300_2140 "<</HWResolution[300 300]/$BRLASER_GRAPHICS_LUT (0300)/$BRLASER_PADDING (32,0,0,0)"
+#define BR600_2140 "<</HWResolution[600 600]/$BRLASER_GRAPHICS_LUT (0600)/$BRLASER_PADDING (72,0,0,0)"
+#define BR1200_2140 "<</HWResolution[1200 1200]/$BRLASER_GRAPHICS_LUT (1200)/$BRLASER_PADDING (144,0,0,0)"
+
+// Models of Brother's rastertobrother2140 filter (job style 8).
+// This file is written by analysis/model-expansion/run-batch.py: one block per
+// group of models with the same PPD content, then the models of the group.
+// Do not edit by hand; see analysis/model-expansion/INSTRUCTIONS.md.
+
+// Group d6d68b1a of rastertobrother2140
+{
+  // behavior class: plain tray commands, 1200 dpi: HQ 1200
+  HWMargins 18 12 18 12
+  *MediaSize A4
+  MediaSize Letter
+  MediaSize Legal
+  MediaSize Executive
+  MediaSize A5
+  MediaSize A5Rotated
+  MediaSize A6
+  MediaSize ISOB5
+  MediaSize ISOB6
+  MediaSize Env10
+  MediaSize EnvDL
+  MediaSize EnvC5
+  MediaSize EnvMonarch
+  MediaSize 3x5
+  MediaSize 210x405mm
+  MediaSize EnvPRC5Rotated
+  MediaSize B5
+  MediaSize Postcard
+  MediaSize EnvYou4
+  MediaSize EnvChou3
+
+  *MediaType 0 "REGULAR/Plain Paper"
+  MediaType 1 "THIN/Thin Paper"
+  MediaType 2 "THICK/Thick Paper"
+  MediaType 3 "THICK2/Thicker Paper"
+  MediaType 4 "BOND/Bond Paper"
+  MediaType 5 "TRANSPARENCY/Transparencies"
+  MediaType 6 "ENVELOPES/Envelopes"
+  MediaType 7 "ENVTHICK/Env. Thick"
+  MediaType 8 "ENVTHIN/Env. Thin"
+  MediaType 9 "RECYCLED/Recycled Paper"
+
+  *InputSlot 1 "Tray1/Tray"
+  InputSlot 7 "Manual/Manual"
+
+  Option "Resolution/Resolution" PickOne AnySetup 11
+    Choice "300dpi/300 dpi" "$BR300_2140>>setpagedevice"
+    *Choice "600dpi/600 dpi" "$BR600_2140>>setpagedevice"
+    Choice "1200dpi/HQ 1200" "$BR1200_2140>>setpagedevice"
+
+  Option "BRHalfTonePattern/Print Quality" PickOne AnySetup 22
+    *Choice "Brother/Photo" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (Brother)/$BRLASER_JOB_STYLE 8/$BRLASER_FLAGS 4>>setpagedevice"
+    Choice "Brother2/Graphics" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (Brother2)/$BRLASER_JOB_STYLE 8/$BRLASER_FLAGS 4>>setpagedevice"
+    Choice "Brother3/Chart/Graph" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (Brother3)/$BRLASER_JOB_STYLE 8/$BRLASER_FLAGS 4>>setpagedevice"
+
+  Option "TonerSaveMode/Toner Save Mode" Boolean AnySetup 10
+    *Choice False/Off "<</$BRLASER_ECONOMODE 0>>setpagedevice"
+    Choice True/On "<</$BRLASER_ECONOMODE 1>>setpagedevice"
+
+  Option "BRLessPaperCurl/Reduce Paper Curl" PickOne AnySetup 30
+    *Choice "OFF/Off" "<</$BRLASER_IMPROVE_OUTPUT 0>>setpagedevice"
+    Choice "ON/On" "<</$BRLASER_IMPROVE_OUTPUT 1>>setpagedevice"
+
+  Option "BRFixIntensity/Improve Toner Fixing" PickOne AnySetup 31
+    *Choice "OFF/Off" "<</$BRLASER_FIX_INTENSITY 0>>setpagedevice"
+    Choice "ON/On" "<</$BRLASER_FIX_INTENSITY 1>>setpagedevice"
+  {
+    ModelName "HL-2150N series"
+    Attribute "NickName" "" "Brother HL-2150N series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-2150N series"
+    PCFileName "br2150n.ppd"
+  }
+
+  {
+    ModelName "HL-2170W series"
+    Attribute "NickName" "" "Brother HL-2170W series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-2170W series"
+    PCFileName "br2170w.ppd"
+  }
+
+  {
+    ModelName "MFC-7320"
+    Attribute "NickName" "" "Brother MFC-7320, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-7320"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7320.ppd"
+  }
+
+  {
+    ModelName "MFC-7340"
+    Attribute "NickName" "" "Brother MFC-7340, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-7340"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7340.ppd"
+  }
+
+  {
+    ModelName "DCP-7040"
+    Attribute "NickName" "" "Brother DCP-7040, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-7040"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7040.ppd"
+  }
+
+  {
+    ModelName "DCP-7045N"
+    Attribute "NickName" "" "Brother DCP-7045N, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-7045N"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7045n.ppd"
+  }
+
+  {
+    ModelName "MFC-7345N"
+    Attribute "NickName" "" "Brother MFC-7345N, $USING"
+    Attribute "1284DeviceID" "" "MFG: Brother;MDL: MFC-7345N"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7345n.ppd"
+  }
+
+  {
+    ModelName "MFC-7440N"
+    Attribute "NickName" "" "Brother MFC-7440N, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-7440N"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7440n.ppd"
+  }
+
+  {
+    ModelName "MFC-7840N"
+    Attribute "NickName" "" "Brother MFC-7840N, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-7840N"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7840n.ppd"
+  }
+
+  {
+    ModelName "MFC-7840W"
+    Attribute "NickName" "" "Brother MFC-7840W, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-7840W"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7840w.ppd"
+  }
+
+  {
+    ModelName "MFC-7450"
+    Attribute "NickName" "" "Brother MFC-7450, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-7450"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7450.ppd"
+  }
+
+  {
+    ModelName "HL-2140 series"
+    Attribute "NickName" "" "Brother HL-2140 series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-2140 series"
+    PCFileName "br2140.ppd"
+  }
+
+  {
+    ModelName "DCP-7030"
+    Attribute "NickName" "" "Brother DCP-7030, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-7030"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7030.ppd"
+  }
+
+  // [models 2140 d6d68b1a]
+}
+
+// [generated groups]

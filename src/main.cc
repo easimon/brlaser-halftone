@@ -56,7 +56,16 @@ const unsigned kModeDoubled300Rows = 4;
 // Mode 5: true 1200 dpi (the "1200dpi" / "1200dpiFullSpeed" choices of the
 // 2290, 5000 and 5450 PPDs), as opposed to HQ 1200 (mode 2).
 const unsigned kModeTrue1200 = 5;
-const unsigned kMaxJobStyle = 7;
+const unsigned kMaxJobStyle = 12;
+// The older filters (job styles 8-12): the table is named
+// from the pieces in the header, <cupsString0>-<cupsString1>-<filter><cupsString3>.bin
+// (resolution and halftone pattern, for example 0600-Brother2-5240.bin, and an
+// optional variant such as -x600 for the models whose tables differ), which
+// keeps the PPD lines short.
+const char *legacy_filter_name(unsigned style) {
+  static const char *names[] = { "2140", "2030", "1030", "5240", "5340" };
+  return style >= 8 && style <= 12 ? names[style - 8] : nullptr;
+}
 
 // The 2290 and 5000 filters (job styles 4 and 6) print every envelope size
 // rotated by 180 degrees: the gray raster is rotated before it is dithered,
@@ -70,9 +79,20 @@ bool rotates_page(const cups_page_header2_t &header) {
 }
 // cupsInteger[8] flags: bit 0 = send the constant sleep settings (models of
 // styles 4-7 without a Sleep Time option), bit 1 = send AVOIDMAILBOXFULL
-// (style 6 models that have the option).
+// (style 6 models that have the option), bits 2-5 = see kFlagWidth32,
+// kFlagShortTray, kFlagHalfRows and kFlagSmallPaperSet.
 const unsigned kFlagAutosleep = 1;
 const unsigned kFlagMailbox = 2;
+// Bit 2: the original filter rounds the raster width up to a multiple of 32
+// pixels before adding the padding (2140).
+const unsigned kFlagWidth32 = 4;
+// Bit 3: the 1030 filter's older models send the short tray commands
+// (ESC&l1H); bit 4: they print the 1200 dpi mode with every other line only.
+const unsigned kFlagShortTray = 8;
+const unsigned kFlagHalfRows = 16;
+// Bit 5: the model offers only the eight sizes of the FAX-2810N; its filter
+// names the envelopes after JIS B5.
+const unsigned kFlagSmallPaperSet = 32;
 
 bool is_doubled_mode(unsigned mode) {
   return mode == kModeDoubled600 || mode == kModeDoubled300Rows;
@@ -125,6 +145,60 @@ std::string ascii_job_name(const char *job_id, const char *job_user, const char 
     result.resize(max_size);
   }
   return result;
+}
+
+// The older filters (styles 8-12) have no paper name for some sizes and send
+// the name of another size (captured for every size of their PPDs). Some also
+// print a narrower page centered on the paper they name, which moves every
+// line right by the number of bytes measured at 300, 600 and 1200 dpi (the
+// rounding is not understood well enough to calculate it).
+struct legacy_paper {
+  const char *name;
+  int shift_bytes[3];
+};
+typedef std::map<std::string, legacy_paper> legacy_paper_map;
+
+const legacy_paper_map &legacy_papers(unsigned style, bool small_set) {
+  static const legacy_paper_map none;
+  static const legacy_paper_map small = {
+    { "EnvYou4", { "JISB5", { 57, 113, 226 } } },
+    { "EnvChou3", { "JISB5", { 46, 92, 184 } } }
+  };
+  if (style == 9 && small_set) {
+    return small;
+  }
+  // Identical for the 2140, 2030, 1030, 5240 and 5340 filters (captured for
+  // every size of their PPDs); the sizes a PPD does not offer never occur.
+  static const legacy_paper_map common = {
+    { "A5Rotated", { "A4", { 0, 0, 0 } } },
+    { "ISOB6", { "A5", { 17, 34, 69 } } },
+    { "3x5", { "MONARCH", { 17, 33, 66 } } },
+    { "EnvYou4", { "B5", { 53, 105, 210 } } },
+    { "EnvChou3", { "B5", { 42, 83, 166 } } },
+    { "210x405mm", { "A4LONG", { 0, 0, 0 } } },
+    { "2.75x5", { "MONARCH", { 21, 42, 85 } } },
+    { "3.75x6.75", { "MONARCH", { 3, 5, 10 } } },
+    { "Statement", { "C5", { 17, 33, 66 } } }
+  };
+  // The 1030 filter also prints Postcard on a wider paper.
+  static const legacy_paper_map s10 = [] {
+    legacy_paper_map map = common;
+    map["Postcard"] = { "A6", { 4, 7, 14 } };
+    return map;
+  }();
+  return style == 10 ? s10 : style >= 8 && style <= 12 ? common : none;
+}
+
+// Extra pixels in front of every line (a whole number of bytes).
+int legacy_centering(const cups_page_header2_t &header) {
+  const legacy_paper_map &papers = legacy_papers(
+      header.cupsInteger[9], (header.cupsInteger[8] & kFlagSmallPaperSet) != 0);
+  auto it = papers.find(header.cupsPageSizeName);
+  if (it == papers.end()) {
+    return 0;
+  }
+  const unsigned dpi = header.HWResolution[0];
+  return 8 * it->second.shift_bytes[dpi == 300 ? 0 : dpi == 600 ? 1 : 2];
 }
 
 page_params build_page_params(const cups_page_header2_t &header) {
@@ -183,7 +257,14 @@ page_params build_page_params(const cups_page_header2_t &header) {
     { "210x270mm", { "270MM", 1043, 1043, 1043 } },
     { "195x270mm", { "SIXTEENK195X270", 0, 34, 34 } },
     { "184x260mm", { "SIXTEENK184X260", 0, 89, 89 } },
-    { "197x273mm", { "ROC16K", 0, 17, 17 } }
+    { "197x273mm", { "ROC16K", 0, 17, 17 } },
+    // "A4 Long" of the 2140 and 5340 PPDs; the old filters' names are in legacy_papers.
+    { "210x405mm", { "", 0, 0, 0 } },
+    // Sizes of the 2030, 1030 and 5240 PPDs only; their PJL names come from
+    // legacy_papers.
+    { "2.75x5", { "", 0, 0, 0 } },
+    { "3.75x6.75", { "", 0, 0, 0 } },
+    { "Statement", { "", 0, 0, 0 } }
   };
 
 
@@ -203,6 +284,8 @@ page_params build_page_params(const cups_page_header2_t &header) {
   p.true_1200 = header.cupsInteger[12] == kModeTrue1200;
   p.quiet_mode = header.cupsInteger[1] != 0;
   p.avoid_mailbox_full = header.cupsInteger[2] != 0;
+  p.older_model = (header.cupsInteger[8] & kFlagShortTray) != 0;
+  const bool small_set = (header.cupsInteger[8] & kFlagSmallPaperSet) != 0;
   p.autosleep = (header.cupsInteger[8] & kFlagAutosleep) != 0;
   p.mailbox_line = (header.cupsInteger[8] & kFlagMailbox) != 0;
   {
@@ -215,9 +298,16 @@ page_params build_page_params(const cups_page_header2_t &header) {
     p.outbin = bins[header.cupsInteger[3] < bins.size() ? header.cupsInteger[3] : 0];
   }
   p.less_paper_curl = (header.cupsInteger[14] == 1);
-  p.fix_intensity_up = (header.cupsInteger[14] == 2);
+  // Style 8 (2140) has Reduce Paper Curl and Improve Toner Fixing as two
+  // independent options; the second one sets cupsInteger[4].
+  p.fix_intensity_up = (header.cupsInteger[14] == 2)
+                       || (p.style == 8 && header.cupsInteger[4] != 0);
   p.transfer_level_up = header.cupsInteger[15] != 0;
   p.mediatype = header.MediaType;
+  // The filters of styles 8-12 send THICK2 for Bond paper as well.
+  if (p.style >= 8 && p.mediatype == "BOND") {
+    p.mediatype = "THICK2";
+  }
   p.duplex = header.Duplex;
   p.tumble = header.Tumble;
 
@@ -225,10 +315,25 @@ page_params build_page_params(const cups_page_header2_t &header) {
                               ? header.MediaPosition : 0];
   p.sourcetray = src.pjl;
   p.sourcetray_pcl = src.pcl;
+  if (p.style == 10 && (header.cupsInteger[8] & kFlagShortTray)) {
+    // The older 1030 models write the shorter tray commands.
+    static const std::array<const char *, 8> pcl = {{
+      "\033&l7H", "\033&l1H", "\033&l4H", "\033&l8H", "\033&l9H",
+      "\033&l10H", "\033&l4H", "\033&l2H"
+    }};
+    p.sourcetray_pcl = pcl[header.MediaPosition < pcl.size() ? header.MediaPosition : 0];
+  }
 
   auto size_it = sizes.find(header.cupsPageSizeName);
   if (size_it != sizes.end()) {
     p.papersize = size_it->second.pjl;
+    if (p.style >= 8) {
+      const legacy_paper_map &papers = legacy_papers(p.style, small_set);
+      auto special = papers.find(header.cupsPageSizeName);
+      if (special != papers.end()) {
+        p.papersize = special->second.name;
+      }
+    }
     p.paper_pcl = p.style == 3 ? size_it->second.pcl_style3
                 : (p.style == 1 || p.style == 5) ? size_it->second.pcl_style1
                 : (p.style == 4 || p.style == 6) ? size_it->second.pcl_style46
@@ -334,6 +439,9 @@ int main(int argc, char *argv[]) {
 
     std::unique_ptr<ditherer> dither;
     std::string active_lut;
+    page_params last_page = { };
+    int last_lines = 0;
+    int last_linesize = 0;
 
     while (!interrupted && cupsRasterReadHeader2(ras, &header)) {
       // Dither 8-bit grayscale to the packed 1-bit form used by the encoder;
@@ -359,6 +467,10 @@ int main(int argc, char *argv[]) {
         return 1;
       }
       const bool doubled = is_doubled_mode(header.cupsInteger[12]);
+      // The older 1030 models print their 1200 dpi mode ("1200 x 600 dpi") with
+      // every other line only.
+      const bool half_rows = (header.cupsInteger[8] & kFlagHalfRows) != 0
+                             && header.HWResolution[0] == 1200;
       if (doubled && (!is_8bit || header.cupsWidth > 40000
                       || header.cupsHeight > 40000)) {
         fprintf(stderr, "ERROR: " PACKAGE ": Page %d: The 300x600dpi mode needs "
@@ -374,7 +486,12 @@ int main(int argc, char *argv[]) {
         return 1;
       }
       padding pad;
-      if (is_8bit && !parse_padding(header.cupsString[2], pad)) {
+      // The older filters (styles 8-12) also shift 1-bit rasters (the
+      // "Generic" halftone choice, which CUPS already dithered).
+      const bool legacy_1bit = !is_8bit && header.cupsInteger[9] >= 8;
+      if ((is_8bit || legacy_1bit) && parse_padding(header.cupsString[2], pad)) {
+        pad.left += legacy_centering(header);
+      } else if (is_8bit || legacy_1bit) {
         fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Invalid padding in "
                         "raster header; expected \"left,top,right,bottom\".\n",
                 job.pages() + 1);
@@ -382,24 +499,39 @@ int main(int argc, char *argv[]) {
       }
       if (is_8bit) {
         unsigned mode = header.cupsInteger[13];
-        if (mode > 1) {
+        const char *legacy_name = legacy_filter_name(header.cupsInteger[9]);
+        if (mode > 1 && !legacy_name) {
           fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Invalid dithering "
                           "mode in raster header: %u.\n", job.pages() + 1, mode);
           dump_page_header(header);
           return 1;
         }
-        const char *name = header.cupsString[mode];
-        const char *limit = name + sizeof(header.cupsString[mode]);
-        const char *end = std::find(name, limit, '\0');
-        const std::string filename(name, end);
-        if (end == name || end == limit || filename == "." || filename == ".."
-            || filename.find_first_of("/\\") != std::string::npos
-            || std::any_of(name, end, [](unsigned char ch) {
-                 return ch < 32 || ch == 127;
-               })) {
+        // The table name: one string, or for the older filters two pieces.
+        auto field = [&header](int index, std::string &out) {
+          const char *name = header.cupsString[index];
+          const char *limit = name + sizeof(header.cupsString[index]);
+          const char *end = std::find(name, limit, '\0');
+          out.assign(name, end);
+          return !(end == name || end == limit || out == "." || out == ".."
+                   || out.find_first_of("/\\") != std::string::npos
+                   || std::any_of(name, end, [](unsigned char ch) {
+                        return ch < 32 || ch == 127;
+                      }));
+        };
+        std::string filename, second;
+        bool valid = field(legacy_name ? 0 : mode, filename);
+        if (valid && legacy_name) {
+          valid = field(1, second);
+          std::string variant;
+          if (valid && header.cupsString[3][0] != '\0') {
+            valid = field(3, variant);
+          }
+          filename += "-" + second + "-" + legacy_name + variant + ".bin";
+        }
+        if (!valid) {
           fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Invalid or missing %s "
                           "LUT filename in raster header.\n",
-                  job.pages() + 1, mode == 0 ? "Graphics" : "Text");
+                  job.pages() + 1, legacy_name ? "resolution/halftone" : mode == 0 ? "Graphics" : "Text");
           return 1;
         }
         // Prefer the original LUT file; fall back to the generated
@@ -412,8 +544,10 @@ int main(int argc, char *argv[]) {
             if (!generator) {
               fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Cannot load LUT: "
                               "%s does not exist and no generated LUT is "
-                              "available for %s.\n", job.pages() + 1,
-                      path.c_str(), filename.c_str());
+                              "available for %s. Extract Brother's tables "
+                              "with scripts/lut-extraction/extract-luts.sh "
+                              "and copy them to %s.\n", job.pages() + 1,
+                      path.c_str(), filename.c_str(), BRLASER_LUT_DIR);
               return 1;
             }
             fprintf(stderr, "INFO: " PACKAGE ": %s not found; using the "
@@ -506,13 +640,16 @@ int main(int argc, char *argv[]) {
         const int width = header.cupsWidth;
         const int bytes_per_line = header.cupsBytesPerLine;
         const bool invert = (header.cupsColorSpace == CUPS_CSPACE_W);
-        int padded_width = pad.left + width + pad.right;
+        const int raster_width = (header.cupsInteger[8] & kFlagWidth32)
+                                     ? (width + 31) & ~31 : width;
+        int padded_width = pad.left + raster_width + pad.right;
         if (padded_width > 80000) {
           fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Padded line too wide.\n",
                   job.pages() + 1);
           return 1;
         }
-        if (header.cupsInteger[9] >= 4 && header.HWResolution[0] == 1200) {
+        if (header.cupsInteger[9] >= 4 && header.cupsInteger[9] <= 7
+            && header.HWResolution[0] == 1200) {
           // Mode 1032 lines are a whole number of 16-bit words; the original
           // filters add one more (empty) word.
           padded_width = ((padded_width + 15) & ~15) + 16;
@@ -524,7 +661,7 @@ int main(int argc, char *argv[]) {
         std::vector<uint8_t> gray(padded_width);
         int rows_read = 0;
         const int top = pad.top;
-        const int height = header.cupsHeight;
+        const int height = half_rows ? (header.cupsHeight + 1) / 2 : header.cupsHeight;
         const int left = pad.left;
         // Rotated pages are read completely first.
         std::shared_ptr<std::vector<uint8_t>> page;
@@ -546,8 +683,9 @@ int main(int argc, char *argv[]) {
             }
           }
         }
-        nextline = [&dither, raw, gray, width, invert, left, top, height,
-                    rows_read, page, bytes_per_line](std::vector<uint8_t> &buf) mutable -> bool {
+        std::vector<uint8_t> skipped(half_rows ? bytes_per_line : 0);
+        nextline = [&dither, raw, skipped, gray, width, invert, left, top, height,
+                    rows_read, page, bytes_per_line, half_rows](std::vector<uint8_t> &buf) mutable -> bool {
           const bool in_raster = rows_read >= top && rows_read < top + height;
           const int raster_row = rows_read - top;
           ++rows_read;
@@ -568,20 +706,68 @@ int main(int argc, char *argv[]) {
             for (int x = 0; x < width; ++x) {
               gray[left + x] = invert ? 255 - raw[x] : raw[x];
             }
+            if (half_rows) {
+              // The odd lines are read and dropped.
+              cupsRasterReadPixels(ras, skipped.data(), skipped.size());
+            }
           } else {
             std::fill(gray.begin(), gray.end(), 0);
           }
           dither->dither_line(gray, buf);
           return true;
         };
-        encoded_lines = pad.top + header.cupsHeight + pad.bottom;
+        encoded_lines = pad.top + (half_rows ? (header.cupsHeight + 1) / 2 : header.cupsHeight)
+                        + pad.bottom;
+      } else if (legacy_1bit && (pad.left != 0 || half_rows)) {
+        if (pad.left % 8 != 0 || pad.top != 0 || pad.bottom != 0
+            || pad.right != 0) {
+          fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Padding of a 1-bit "
+                          "raster must be whole bytes at the left only.\n",
+                  job.pages() + 1);
+          return 1;
+        }
+        const int shift = pad.left / 8;
+        const int bytes_per_line = header.cupsBytesPerLine;
+        linesize = bytes_per_line + shift;
+        if (half_rows) {
+          encoded_lines = (header.cupsHeight + 1) / 2;
+        }
+        std::vector<uint8_t> raw(bytes_per_line);
+        nextline = [raw, shift, bytes_per_line, half_rows](std::vector<uint8_t> &buf) mutable -> bool {
+          if (interrupted
+              || cupsRasterReadPixels(ras, raw.data(), raw.size()) != raw.size()) {
+            return false;
+          }
+          buf.assign(shift + bytes_per_line, 0);
+          std::copy(raw.begin(), raw.end(), buf.begin() + shift);
+          if (half_rows) {
+            // Only every other line is printed; the rest is read and dropped.
+            cupsRasterReadPixels(ras, raw.data(), raw.size());
+          }
+          return true;
+        };
       } else {
         linesize = header.cupsBytesPerLine;
         nextline = next_line;
       }
 
-      job.encode_page(build_page_params(header), encoded_lines, linesize, nextline);
+      last_page = build_page_params(header);
+      last_lines = encoded_lines;
+      last_linesize = linesize;
+      job.encode_page(last_page, encoded_lines, linesize, nextline);
       fprintf(stderr, "PAGE: %d %d\n", job.pages(), header.NumCopies);
+    }
+
+    // The older filters (styles 8-12) finish a two-sided job with an odd
+    // number of pages with an empty page.
+    if (!interrupted && last_lines > 0 && last_page.duplex
+        && last_page.style >= 8 && job.pages() % 2 == 1) {
+      job.encode_page(last_page, last_lines, last_linesize,
+                      [](std::vector<uint8_t> &buf) {
+                        std::fill(buf.begin(), buf.end(), 0);
+                        return true;
+                      });
+      fprintf(stderr, "PAGE: %d 1\n", job.pages());
     }
 
     if (job.pages() == 0) {

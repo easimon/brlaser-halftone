@@ -40,7 +40,8 @@ struct page_params {
   bool density_set;
   // Job style, see write_page_header: 0 is the style of the
   // rastertobrother2130 family, 1-3 those of rastertobrother1110/1210, 1110P
-  // and 1200P, 4-7 those of rastertobrother2290, 2300, 5000 and 5450.
+  // and 1200P, 4-7 those of rastertobrother2290, 2300, 5000 and 5450, 8-12 those of rastertobrother2140,
+  // 2030, 1030, 5240 and 5340.
   int style;
   // True 1200 dpi (not HQ 1200); only styles 4-7.
   bool true_1200;
@@ -52,6 +53,8 @@ struct page_params {
   bool mailbox_line;
   bool autosleep;
   std::string outbin;
+  // Style 10: the older models (RAS1200MODE = ON at 1200 dpi, the others TRUE).
+  bool older_model;
   // PCL paper size code (ESC&l<n>A) sent by some styles, 0 for none.
   int paper_pcl;
   std::string sourcetray;
@@ -78,6 +81,7 @@ struct page_params {
       && mailbox_line == o.mailbox_line
       && autosleep == o.autosleep
       && outbin == o.outbin
+      && older_model == o.older_model
       && paper_pcl == o.paper_pcl
       && sourcetray == o.sourcetray
       && sourcetray_pcl == o.sourcetray_pcl
@@ -107,9 +111,10 @@ class job {
   }
 
  private:
-  void begin_job();
+  void begin_job(int style);
   void end_job();
   void write_page_header();
+  void write_legacy_header();
 
   FILE *out_;
   std::string job_name_;

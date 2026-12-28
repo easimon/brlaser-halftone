@@ -58,6 +58,7 @@ class lut_hq1200_t09 : public lut {
   tile generate() const override;
 };
 
+// The generated approximation of a LUT file of the 2130 family (09), or nullptr.
 std::unique_ptr<lut> make_generated_lut(const std::string &name);
 
 #endif  // LUT_H

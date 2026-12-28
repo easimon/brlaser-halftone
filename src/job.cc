@@ -41,7 +41,16 @@ job::~job() {
   }
 }
 
-void job::begin_job() {
+// The 2030 and 1030 filters (styles 9 and 10) write no job name: the job is
+// the page header and a closing UEL.
+static bool has_job_name(int style) {
+  return style != 9 && style != 10;
+}
+
+void job::begin_job(int style) {
+  if (!has_job_name(style)) {
+    return;
+  }
   for (int i = 0; i < 128; ++i) {
     putc(0, out_);
   }
@@ -50,9 +59,83 @@ void job::begin_job() {
 }
 
 void job::end_job() {
+  if (!has_job_name(page_params_.style)) {
+    fprintf(out_, "\033%%-12345X");
+    return;
+  }
   fprintf(out_, "\033%%-12345X@PJL\n");
   fprintf(out_, "@PJL EOJ NAME=\"%s\"\n", job_name_.c_str());
   fprintf(out_, "\033%%-12345X\n");
+}
+
+namespace {
+
+// What differs between the job headers of the older filters (captured from
+// the originals, see analysis/model-expansion/INSTRUCTIONS.md):
+//   ras:        the RAS1200MODE line and its value at 1200 dpi (none for the
+//               5240 and 5340, which send RESOLUTION = 1200 and PAPERFEEDSPEED)
+//   resolution_at_1200: PJL RESOLUTION is also sent at 1200 dpi
+//   feed_speed: PAPERFEEDSPEED line (FULL; HALF at true 1200 dpi)
+//   curl:       LESSPAPERCURL and FIXINTENSITYUP lines
+//   double_manual: the manual tray command is sent twice
+//   media_assign: how the MEDIATYPE line writes the equals sign
+struct legacy_style {
+  const char *ras;
+  bool resolution_at_1200;
+  bool feed_speed;
+  bool curl;
+  bool double_manual;
+  const char *media_assign;
+};
+
+const legacy_style *legacy_style_of(int style) {
+  static const legacy_style table[] = {
+    /* 8  2140 */ { "TRUE", false, false, true, false, "=" },
+    /* 9  2030 */ { "TRUE", false, false, false, true, " = " },
+    /* 10 1030 */ { "ON", false, false, false, true, " = " },
+    /* 11 5240 */ { nullptr, true, true, false, true, " = " },
+    /* 12 5340 */ { nullptr, true, true, true, false, "=" },
+  };
+  return style >= 8 && style <= 12 ? &table[style - 8] : nullptr;
+}
+
+}  // namespace
+
+void job::write_legacy_header() {
+  const legacy_style &st = *legacy_style_of(page_params_.style);
+  const bool is_1200 = page_params_.resolution == 1200;
+  fprintf(out_, "\033%%-12345X@PJL\n");
+  if (st.ras) {
+    const char *on = (page_params_.style == 10 && !page_params_.older_model) ? "TRUE" : st.ras;
+    fprintf(out_, "@PJL SET RAS1200MODE = %s\n", is_1200 ? on : "OFF");
+  }
+  if (st.resolution_at_1200 || !is_1200) {
+    fprintf(out_, "@PJL SET RESOLUTION = %d\n", page_params_.resolution);
+  }
+  if (st.feed_speed) {
+    fprintf(out_, "@PJL SET PAPERFEEDSPEED = %s\n",
+            page_params_.true_1200 ? "HALF" : "FULL");
+  }
+  fprintf(out_, "@PJL SET ECONOMODE = %s\n",
+          page_params_.economode ? "ON" : "OFF");
+  if (st.curl) {
+    fprintf(out_, "@PJL SET LESSPAPERCURL=%s\n",
+            page_params_.less_paper_curl ? "ON" : "OFF");
+    fprintf(out_, "@PJL SET FIXINTENSITYUP=%s\n",
+            page_params_.fix_intensity_up ? "ON" : "OFF");
+  }
+  fprintf(out_, "@PJL SET MEDIATYPE%s%s\n", st.media_assign,
+          page_params_.mediatype.c_str());
+  fprintf(out_, "@PJL SET ORIENTATION = PORTRAIT\n");
+  fprintf(out_, "@PJL SET PAPER = %s\n", page_params_.papersize.c_str());
+  fprintf(out_, "@PJL SET PAGEPROTECT = AUTO\n");
+  fprintf(out_, "@PJL ENTER LANGUAGE = PCL\n");
+  fputs("\033E", out_);
+  fputs(page_params_.sourcetray_pcl.c_str(), out_);
+  if (st.double_manual && page_params_.sourcetray == "MANUAL") {
+    fputs(page_params_.sourcetray_pcl.c_str(), out_);
+  }
+  fprintf(out_, "\033&l%dX", std::max(1, page_params_.num_copies));
 }
 
 // The original filters write slightly different job headers. All of them
@@ -75,8 +158,14 @@ void job::end_job() {
 //   style 7 (5450): numeric resolution, PAPERFEEDSPEED at every resolution
 //           (HALF at true 1200 dpi), TRANSFERLEVELUP from "Reduce Ghosting",
 //           PJL PAPER only.
+//   styles 8-12 (the older filters 2140, 2030, 1030, 5240 and 5340): see
+//           legacy_style and write_legacy_header.
 void job::write_page_header() {
   const int style = page_params_.style;
+  if (legacy_style_of(style)) {
+    write_legacy_header();
+    return;
+  }
   const bool named_resolution = style == 4 || style == 6;
   const bool constant_transfer = style >= 1 && style <= 6;
   const bool has_sleep_lines = (style >= 1 && style <= 3)
@@ -188,7 +277,7 @@ void job::encode_page(const page_params &page_params,
                       int linesize,
                       nextline_fn nextline) {
   if (pages_ == 0) {
-    begin_job();
+    begin_job(page_params.style);
   }
   ++pages_;
 
@@ -206,7 +295,8 @@ void job::encode_page(const page_params &page_params,
   }
 
   // The 1200 dpi modes of styles 4-7 use mode 1032 (16-bit units).
-  const bool words = page_params_.style >= 4 && page_params_.resolution == 1200;
+  const bool words = page_params_.style >= 4 && page_params_.style <= 7
+                     && page_params_.resolution == 1200;
   assert(!words || linesize % 2 == 0);
   auto absolute = [words](const std::vector<uint8_t> &l) {
     return words ? encode_line_words(l) : encode_line(l);
@@ -250,6 +340,7 @@ void job::encode_page(const page_params &page_params,
   block.flush(out_);
   // The original rastertobrother1110/1110P/1200P/1210 filters end the page
   // with a form feed only.
-  fputs(page_params_.style == 0 ? "1030M\f" : "\f", out_);
+  fputs(page_params_.style == 0 || page_params_.style >= 8 ? "1030M\f" : "\f",
+        out_);
   fflush(out_);
 }

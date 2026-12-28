@@ -27,9 +27,11 @@
 #define BRLASER_HALFTONE_MODE cupsInteger13
 #define BRLASER_IMPROVE_OUTPUT cupsInteger14
 #define BRLASER_REDUCE_GHOSTING cupsInteger15
+#define BRLASER_FIX_INTENSITY cupsInteger4
 #define BRLASER_GRAPHICS_LUT cupsString0
 #define BRLASER_TEXT_LUT cupsString1
 #define BRLASER_PADDING cupsString2
+#define BRLASER_VARIANT cupsString3
 
 // Include standard font and media definitions
 #include <font.defs>
@@ -48,6 +50,10 @@ Filter application/vnd.cups-raster 33 rastertobrlaser
 // Page sizes shared by several of the included model files (CUPS defines the others).
 #media "IndiaLegal/India Legal" 609 978
 #media "MexicanLegal/Mexican Legal" 612 963
+#media "210x405mm/A4 Long" 595 1148
+#media "2.75x5/Organizer J" 198 360
+#media "3.75x6.75/Organizer K" 270 486
+#media "Statement/Organizer L" 396 612
 
 // Page sizes only the 1200P and 1210 PPDs offer (name, label, width and height in points).
 #media "210x270mm/270mm Paper" 595 765
@@ -62,3 +68,8 @@ Filter application/vnd.cups-raster 33 rastertobrlaser
 #include "brlaser-models/2300.drv"
 #include "brlaser-models/5000.drv"
 #include "brlaser-models/5450.drv"
+#include "brlaser-models/2140.drv"
+#include "brlaser-models/2030.drv"
+#include "brlaser-models/1030.drv"
+#include "brlaser-models/5240.drv"
+#include "brlaser-models/5340.drv"

@@ -1,0 +1,312 @@
+// This file is part of the brlaser printer driver.
+//
+// Copyright 2013 Peter De Wachter
+//
+// brlaser is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 2 of the License, or
+// (at your option) any later version.
+//
+// brlaser is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with brlaser.  If not, see <http://www.gnu.org/licenses/>.
+
+// Models of Brother's rastertobrother2030 filter; included by brlaser.drv.
+// The macros ending in X are for the models whose tables differ (suffix -x600).
+// This filter has no LUT files in Brother's package: its halftone tables are in the
+// filter program and are cut out by scripts/lut-extraction/extract-luts.sh. The
+// filter names the table <cupsString0>-<cupsString1>-<filter><cupsString3>.bin (the
+// Resolution choice sets the first part, the halftone choice the second, for example
+// 0600-Brother2-5240.bin, or 0600-Brother-1030-x600.bin for the older models).
+// The left padding is the shift the original adds in front of every line (32, 72
+// and 144 pixels). Each use appends ">>setpagedevice".
+#define BR300_2030 "<</HWResolution[300 300]/$BRLASER_GRAPHICS_LUT (0300)/$BRLASER_PADDING (32,0,0,0)"
+#define BR600_2030 "<</HWResolution[600 600]/$BRLASER_GRAPHICS_LUT (0600)/$BRLASER_PADDING (72,0,0,0)"
+#define BR1200_2030 "<</HWResolution[1200 1200]/$BRLASER_GRAPHICS_LUT (1200)/$BRLASER_PADDING (144,0,0,0)"
+#define BR1200_2030X "<</HWResolution[1200 1200]/$BRLASER_GRAPHICS_LUT (1200)/$BRLASER_VARIANT (-x600)/$BRLASER_PADDING (144,0,0,0)"
+
+// Models of Brother's rastertobrother2030 filter (job style 9).
+// This file is written by analysis/model-expansion/run-batch.py: one block per
+// group of models with the same PPD content, then the models of the group.
+// Do not edit by hand; see analysis/model-expansion/INSTRUCTIONS.md.
+
+// Group 690ce0ce of rastertobrother2030
+{
+  // behavior class: feeder tray commands, 1200 dpi: 1200 x 600 dpi
+  HWMargins 18 12 18 12
+  *MediaSize A4
+  MediaSize Letter
+  MediaSize Legal
+  MediaSize Executive
+  MediaSize A5
+  MediaSize A6
+  MediaSize ISOB5
+  MediaSize ISOB6
+  MediaSize Env10
+  MediaSize EnvDL
+  MediaSize EnvC5
+  MediaSize EnvMonarch
+  MediaSize 2.75x5
+  MediaSize 3.75x6.75
+  MediaSize Statement
+  MediaSize 3x5
+  MediaSize 210x405mm
+  MediaSize B5
+  MediaSize Postcard
+  MediaSize EnvYou4
+  MediaSize EnvChou3
+
+  *MediaType 0 "REGULAR/Plain Paper"
+  MediaType 1 "THIN/Thin Paper"
+  MediaType 2 "THICK/Thick Paper"
+  MediaType 3 "THICK2/Thicker Paper"
+  MediaType 4 "BOND/Bond Paper"
+  MediaType 5 "TRANSPARENCY/Transparencies"
+  MediaType 6 "ENVELOPES/Envelopes"
+  MediaType 7 "ENVTHICK/Env. Thick"
+  MediaType 8 "ENVTHIN/Env. Thin"
+  MediaType 9 "RECYCLED/Recycled Paper"
+
+  *InputSlot 1 "Tray1/Tray"
+  InputSlot 7 "Manual/Manual"
+
+  Option "Resolution/Resolution" PickOne AnySetup 11
+    Choice "300dpi/300 dpi" "$BR300_2030>>setpagedevice"
+    *Choice "600dpi/600 dpi" "$BR600_2030>>setpagedevice"
+    Choice "1200dpi/1200 x 600 dpi" "$BR1200_2030X>>setpagedevice"
+
+  Option "BRHalfTonePattern/Halftone Pattern" PickOne AnySetup 22
+    *Choice "Brother/Brother" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (Brother)/$BRLASER_JOB_STYLE 9/$BRLASER_FLAGS 4>>setpagedevice"
+    Choice "Generic/Generic" "<</cupsColorSpace 3/cupsBitsPerColor 1/$BRLASER_JOB_STYLE 9/$BRLASER_FLAGS 4>>setpagedevice"
+
+  Option "TonerSaveMode/Toner Save Mode" Boolean AnySetup 10
+    *Choice False/Off "<</$BRLASER_ECONOMODE 0>>setpagedevice"
+    Choice True/On "<</$BRLASER_ECONOMODE 1>>setpagedevice"
+  {
+    ModelName "FAX-2810"
+    Attribute "NickName" "" "Brother FAX-2810, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:FAX-2810"
+    PCFileName "br2810.ppd"
+  }
+
+  {
+    ModelName "FAX-2820"
+    Attribute "NickName" "" "Brother FAX-2820, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:FAX-2820"
+    PCFileName "br2820.ppd"
+  }
+
+  {
+    ModelName "FAX-2920"
+    Attribute "NickName" "" "Brother FAX-2920, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:FAX-2920"
+    PCFileName "br2920.ppd"
+  }
+
+  {
+    ModelName "FAX-2930"
+    Attribute "NickName" "" "Brother FAX-2930, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:FAX-2930"
+    PCFileName "br2930.ppd"
+  }
+
+  {
+    ModelName "MFC-7220"
+    Attribute "NickName" "" "Brother MFC-7220, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-7220"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7220.ppd"
+  }
+
+  // [models 2030 690ce0ce]
+}
+
+// Group d5ecd37f of rastertobrother2030
+{
+  // behavior class: feeder tray commands, 1200 dpi: HQ 1200
+  HWMargins 18 12 18 12
+  *MediaSize A4
+  MediaSize Letter
+  MediaSize Legal
+  MediaSize Executive
+  MediaSize A5
+  MediaSize A6
+  MediaSize ISOB5
+  MediaSize ISOB6
+  MediaSize Env10
+  MediaSize EnvDL
+  MediaSize EnvC5
+  MediaSize EnvMonarch
+  MediaSize 2.75x5
+  MediaSize 3.75x6.75
+  MediaSize Statement
+  MediaSize 3x5
+  MediaSize 210x405mm
+  MediaSize B5
+  MediaSize Postcard
+  MediaSize EnvYou4
+  MediaSize EnvChou3
+
+  *MediaType 0 "REGULAR/Plain Paper"
+  MediaType 1 "THIN/Thin Paper"
+  MediaType 2 "THICK/Thick Paper"
+  MediaType 3 "THICK2/Thicker Paper"
+  MediaType 4 "BOND/Bond Paper"
+  MediaType 5 "TRANSPARENCY/Transparencies"
+  MediaType 6 "ENVELOPES/Envelopes"
+  MediaType 7 "ENVTHICK/Env. Thick"
+  MediaType 8 "ENVTHIN/Env. Thin"
+  MediaType 9 "RECYCLED/Recycled Paper"
+
+  *InputSlot 1 "Tray1/Tray"
+  InputSlot 7 "Manual/Manual"
+
+  Option "Resolution/Resolution" PickOne AnySetup 11
+    Choice "300dpi/300 dpi" "$BR300_2030>>setpagedevice"
+    *Choice "600dpi/600 dpi" "$BR600_2030>>setpagedevice"
+    Choice "1200dpi/HQ 1200" "$BR1200_2030>>setpagedevice"
+
+  Option "BRHalfTonePattern/Halftone Pattern" PickOne AnySetup 22
+    *Choice "Brother/Brother" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (Brother)/$BRLASER_JOB_STYLE 9/$BRLASER_FLAGS 4>>setpagedevice"
+    Choice "Generic/Generic" "<</cupsColorSpace 3/cupsBitsPerColor 1/$BRLASER_JOB_STYLE 9/$BRLASER_FLAGS 4>>setpagedevice"
+
+  Option "TonerSaveMode/Toner Save Mode" Boolean AnySetup 10
+    *Choice False/Off "<</$BRLASER_ECONOMODE 0>>setpagedevice"
+    Choice True/On "<</$BRLASER_ECONOMODE 1>>setpagedevice"
+  {
+    ModelName "HL-2030 series"
+    Attribute "NickName" "" "Brother HL-2030 series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-2030 series"
+    PCFileName "br2030.ppd"
+  }
+
+  {
+    ModelName "HL-2040 series"
+    Attribute "NickName" "" "Brother HL-2040 series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-2040 series"
+    PCFileName "br2040.ppd"
+  }
+
+  {
+    ModelName "HL-2045 series"
+    Attribute "NickName" "" "Brother HL-2045 series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-2045 series"
+    PCFileName "br2045.ppd"
+  }
+
+  {
+    ModelName "HL-2070N series"
+    Attribute "NickName" "" "Brother HL-2070N series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-2070N series"
+    PCFileName "br2070n.ppd"
+  }
+
+  {
+    ModelName "HL-2075N series"
+    Attribute "NickName" "" "Brother HL-2075N series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-2075N series"
+    PCFileName "br2075n.ppd"
+  }
+
+  {
+    ModelName "DCP-7010"
+    Attribute "NickName" "" "Brother DCP-7010, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-7010"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7010.ppd"
+  }
+
+  {
+    ModelName "DCP-7020"
+    Attribute "NickName" "" "Brother DCP-7020, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-7020"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7020.ppd"
+  }
+
+  {
+    ModelName "DCP-7025"
+    Attribute "NickName" "" "Brother DCP-7025, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-7025"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7025.ppd"
+  }
+
+  {
+    ModelName "MFC-7420"
+    Attribute "NickName" "" "Brother MFC-7420, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-7420"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7420.ppd"
+  }
+
+  {
+    ModelName "MFC-7820N"
+    Attribute "NickName" "" "Brother MFC-7820N, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-7820N"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7820n.ppd"
+  }
+
+  {
+    ModelName "MFC-7225N"
+    Attribute "NickName" "" "Brother MFC-7225N, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-7225N"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7225n.ppd"
+  }
+
+  // [models 2030 d5ecd37f]
+}
+
+// Group 2234d169 of rastertobrother2030
+{
+  // behavior class: feeder tray commands, 1200 dpi: none
+  HWMargins 18 12 18 12
+  *MediaSize A4
+  MediaSize Letter
+  MediaSize Legal
+  MediaSize A5
+  MediaSize A6
+  MediaSize B5
+  MediaSize EnvYou4
+  MediaSize EnvChou3
+
+  *MediaType 0 "REGULAR/Plain Paper"
+  MediaType 1 "THIN/Thin Paper"
+  MediaType 2 "THICK/Thick Paper"
+  MediaType 3 "THICK2/Thicker Paper"
+  MediaType 4 "ENVELOPES/Envelopes"
+  MediaType 5 "ENVTHICK/Env. Thick"
+  MediaType 6 "ENVTHIN/Env. Thin"
+  MediaType 7 "RECYCLED/Recycled Paper"
+
+  *InputSlot 1 "Tray1/Tray"
+  InputSlot 7 "Manual/Manual"
+
+  Option "Resolution/Resolution" PickOne AnySetup 11
+    Choice "300dpi/300 dpi" "$BR300_2030>>setpagedevice"
+    *Choice "600dpi/600 dpi" "$BR600_2030>>setpagedevice"
+
+  Option "BRHalfTonePattern/Halftone Pattern" PickOne AnySetup 22
+    *Choice "Brother/Brother" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (Brother)/$BRLASER_JOB_STYLE 9/$BRLASER_FLAGS 36>>setpagedevice"
+    Choice "Generic/Generic" "<</cupsColorSpace 3/cupsBitsPerColor 1/$BRLASER_JOB_STYLE 9/$BRLASER_FLAGS 36>>setpagedevice"
+
+  Option "TonerSaveMode/Toner Save Mode" Boolean AnySetup 10
+    *Choice False/Off "<</$BRLASER_ECONOMODE 0>>setpagedevice"
+    Choice True/On "<</$BRLASER_ECONOMODE 1>>setpagedevice"
+  {
+    ModelName "FAX-2810N"
+    Attribute "NickName" "" "Brother FAX-2810N, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:FAX-2810N"
+    PCFileName "br2810n.ppd"
+  }
+
+  // [models 2030 2234d169]
+}
+
+// [generated groups]

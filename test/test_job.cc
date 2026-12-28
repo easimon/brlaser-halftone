@@ -201,6 +201,113 @@ const lest::test specification[] = {
                "@PJL SET TRANSFERLEVELUP=ON\n@PJL SET MEDIATYPE"));
   },
 
+  "Job style 8 writes the header of the 2140 filter",
+  [] {
+    auto output = [](int resolution, int pages,
+                     const std::function<void(page_params &)> &tweak) {
+      tempfile f;
+      page_params p = { };
+      p.resolution = resolution;
+      p.style = 8;
+      p.sourcetray = "T1";
+      p.sourcetray_pcl = "\033&l1h1001H";
+      p.mediatype = "REGULAR";
+      p.papersize = "A4";
+      p.num_copies = 1;
+      tweak(p);
+      {
+        job j(f.file(), "name");
+        for (int i = 0; i < pages; ++i) {
+          j.encode_page(p, 1, 4, [](std::vector<uint8_t> &) { return true; });
+        }
+      }
+      std::vector<uint8_t> d = f.data();
+      return std::string(d.begin(), d.end());
+    };
+    auto none = [](page_params &) { };
+    auto has = [](const std::string &s, const char *text) {
+      return s.find(text) != std::string::npos;
+    };
+    std::string s600 = output(600, 2, none);
+    EXPECT(has(s600, "@PJL SET RAS1200MODE = OFF\n@PJL SET RESOLUTION = 600\n"
+                     "@PJL SET ECONOMODE = OFF\n@PJL SET LESSPAPERCURL=OFF\n"
+                     "@PJL SET FIXINTENSITYUP=OFF\n@PJL SET MEDIATYPE=REGULAR\n"
+                     "@PJL SET ORIENTATION = PORTRAIT\n@PJL SET PAPER = A4\n"
+                     "@PJL SET PAGEPROTECT = AUTO\n@PJL ENTER LANGUAGE = PCL\n"
+                     "\033E\033&l1h1001H\033&l1X\033*b1030m"));
+    EXPECT(!has(s600, "TRANSFERLEVEL") && !has(s600, "AUTOSLEEP")
+           && !has(s600, "&l0S"));
+    // Every page ends with 1030M and a form feed; the second one starts with
+    // the copies command.
+    EXPECT(has(s600, "1030M\f\033&l1X\033*b1030m"));
+    EXPECT(has(output(1200, 1, none), "@PJL SET RAS1200MODE = TRUE\n"
+                                      "@PJL SET ECONOMODE = OFF\n"));
+    EXPECT(!has(output(1200, 1, none), "SET RESOLUTION"));
+    EXPECT(has(output(300, 1, [](page_params &p) {
+                 p.economode = true;
+                 p.less_paper_curl = true;
+                 p.fix_intensity_up = true;
+               }),
+               "@PJL SET ECONOMODE = ON\n@PJL SET LESSPAPERCURL=ON\n"
+               "@PJL SET FIXINTENSITYUP=ON\n"));
+  },
+
+  "Job styles 9 to 12 write the headers of the 2030, 1030, 5240 and 5340 filters",
+  [] {
+    auto output = [](int style, int resolution, bool true_1200,
+                     const std::function<void(page_params &)> &tweak) {
+      tempfile f;
+      page_params p = { };
+      p.resolution = resolution;
+      p.style = style;
+      p.true_1200 = true_1200;
+      p.sourcetray = "T1";
+      p.sourcetray_pcl = "\033&l1h1001H";
+      p.mediatype = "REGULAR";
+      p.papersize = "A4";
+      p.num_copies = 1;
+      tweak(p);
+      {
+        job j(f.file(), "name");
+        j.encode_page(p, 1, 4, [](std::vector<uint8_t> &) { return true; });
+      }
+      std::vector<uint8_t> d = f.data();
+      return std::string(d.begin(), d.end());
+    };
+    auto none = [](page_params &) { };
+    auto has = [](const std::string &s, const char *text) {
+      return s.find(text) != std::string::npos;
+    };
+    // 2030: no job name, MEDIATYPE with spaces, the manual tray twice.
+    std::string s9 = output(9, 600, false, none);
+    EXPECT(s9.compare(0, 14, "\033%-12345X@PJL\n") == 0);
+    EXPECT(has(s9, "@PJL SET RAS1200MODE = OFF\n@PJL SET RESOLUTION = 600\n"
+                   "@PJL SET ECONOMODE = OFF\n@PJL SET MEDIATYPE = REGULAR\n"));
+    EXPECT(!has(s9, "JOB NAME") && !has(s9, "EOJ") && !has(s9, "LESSPAPERCURL"));
+    EXPECT(s9.size() > 9 && s9.compare(s9.size() - 9, 9, "\033%-12345X") == 0);
+    EXPECT(has(output(9, 600, false, [](page_params &p) {
+                 p.sourcetray = "MANUAL";
+                 p.sourcetray_pcl = "\033&l2H";
+               }), "\033E\033&l2H\033&l2H\033&l1X"));
+    EXPECT(has(output(9, 1200, false, none), "RAS1200MODE = TRUE\n@PJL SET ECONOMODE"));
+    // 1030: RAS1200MODE = ON at 1200 dpi.
+    std::string s10 = output(10, 1200, false, [](page_params &p) { p.older_model = true; });
+    EXPECT(has(s10, "@PJL SET RAS1200MODE = ON\n@PJL SET ECONOMODE"));
+    EXPECT(has(output(10, 1200, false, none), "@PJL SET RAS1200MODE = TRUE\n@PJL SET ECONOMODE"));
+    EXPECT(!has(s10, "JOB NAME"));
+    // 5240: RESOLUTION and PAPERFEEDSPEED at every resolution.
+    std::string s11 = output(11, 1200, true, none);
+    EXPECT(has(s11, "@PJL SET RESOLUTION = 1200\n@PJL SET PAPERFEEDSPEED = HALF\n"
+                    "@PJL SET ECONOMODE = OFF\n@PJL SET MEDIATYPE = REGULAR\n"));
+    EXPECT(!has(s11, "RAS1200MODE") && has(s11, "JOB NAME"));
+    EXPECT(has(output(11, 1200, false, none), "PAPERFEEDSPEED = FULL"));
+    // 5340: also the curl and fixing lines.
+    EXPECT(has(output(12, 600, false, none),
+               "@PJL SET PAPERFEEDSPEED = FULL\n@PJL SET ECONOMODE = OFF\n"
+               "@PJL SET LESSPAPERCURL=OFF\n@PJL SET FIXINTENSITYUP=OFF\n"
+               "@PJL SET MEDIATYPE=REGULAR\n"));
+  },
+
   "Family 12 styles repeat the resolution and copies commands per page",
   [] {
     auto two_pages = [](int style) {

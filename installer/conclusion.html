@@ -11,8 +11,11 @@
     Brother printer. Under <strong>Use</strong>, choose <strong>Select
     Software</strong> and select the entry for your model marked
     <strong>brlaser-screen</strong>. Existing queues still use their current driver.</p>
-  <p>To use Brother's original LUTs instead of the built-in approximation, place
-    them in <code>/Library/Printers/brlaser-screen/lut</code> and make them
-    readable by CUPS.</p>
+  <p>Brother's halftone tables (LUTs) are not included. Most models need them:
+    extract them from Brother's driver package with
+    <code>scripts/lut-extraction/extract-luts.sh</code>, place them in
+    <code>/Library/Printers/brlaser-screen/lut</code> and make them readable by
+    CUPS. Without them, models of the DCP-7055W family use generated
+    approximations and the other models cannot print.</p>
 </body>
 </html>
