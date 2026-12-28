@@ -58,10 +58,10 @@ const unsigned kModeDoubled300Rows = 4;
 const unsigned kModeTrue1200 = 5;
 const unsigned kMaxJobStyle = 12;
 // The older filters (job styles 8-12): the table is named
-// from the pieces in the header, <cupsString0>-<cupsString1>-<filter><cupsString3>.bin
-// (resolution and halftone pattern, for example 0600-Brother2-5240.bin, and an
-// optional variant such as -x600 for the models whose tables differ), which
-// keeps the PPD lines short.
+// from the pieces in the header, <cupsString0>-<cupsString1><filter><cupsString3>.bin
+// (resolution and halftone letter P, G, C or T for Photo, Graphics, Chart/Graph
+// or Text, for example 0600-G5240.bin, and an optional variant such as -old for
+// the models whose tables differ), which keeps the PPD lines short.
 const char *legacy_filter_name(unsigned style) {
   static const char *names[] = { "2140", "2030", "1030", "5240", "5340" };
   return style >= 8 && style <= 12 ? names[style - 8] : nullptr;
@@ -526,7 +526,7 @@ int main(int argc, char *argv[]) {
           if (valid && header.cupsString[3][0] != '\0') {
             valid = field(3, variant);
           }
-          filename += "-" + second + "-" + legacy_name + variant + ".bin";
+          filename += "-" + second + legacy_name + variant + ".bin";
         }
         if (!valid) {
           fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Invalid or missing %s "

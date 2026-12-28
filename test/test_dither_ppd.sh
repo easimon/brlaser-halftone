@@ -38,7 +38,7 @@ cleanup() {
       "$LUTDIR/HQ1200-G09.bin" "$LUTDIR/HQ1200-T09.bin" \
       "$LUTDIR/custom-graphics.bin" "$LUTDIR/custom-text.bin" \
       "$LUTDIR/generated-graphics.bin" "$LUTDIR/generated-text.bin" \
-      "$LUTDIR/0600-Brother2-5240.bin" "$LUTDIR/0600-Brother-1030-x600.bin"
+      "$LUTDIR/0600-G5240.bin" "$LUTDIR/0600-P1030-old.bin"
     rmdir "$LUTDIR"
   fi
   find "$T" -type f -delete
@@ -71,7 +71,7 @@ for ppd in "$T"/ppds/*.ppd; do
     # 2140, 2030, 1030, 5240, 5340 (job styles 8-12): the table name parts, the
     # job style and the flags come with the halftone choice.
     grep -q '^\*DefaultBRHalfTonePattern: Brother$' "$ppd"
-    grep -q '^\*BRHalfTonePattern Brother/.*cupsBitsPerColor 8/cupsString1 (Brother)/cupsInteger9 [89]/cupsInteger8 [0-9]*>>\|^\*BRHalfTonePattern Brother/.*cupsBitsPerColor 8/cupsString1 (Brother)/cupsInteger9 1[012]/cupsInteger8 [0-9]*>>' "$ppd"
+    grep -q '^\*BRHalfTonePattern Brother/.*cupsBitsPerColor 8/cupsString1 (P)/cupsInteger9 [89]/cupsInteger8 [0-9]*>>\|^\*BRHalfTonePattern Brother/.*cupsBitsPerColor 8/cupsString1 (P)/cupsInteger9 1[012]/cupsInteger8 [0-9]*>>' "$ppd"
     if grep -q '^\*BRHalfTonePattern Generic/' "$ppd"; then
       grep -q '^\*BRHalfTonePattern Generic/.*cupsBitsPerColor 1/cupsInteger9' "$ppd"
     fi
@@ -277,22 +277,22 @@ cmp "$T/expected-text.pbm" "$T/switch-2.pbm"
 
 # The older filters (job styles 8-12) compose the table name from cupsString0,
 # cupsString1 and cupsString3 and need the table file (no table is generated for
-# them): an existing 0600-Brother2-5240.bin is used, a missing table is an error
+# them): an existing 0600-G5240.bin is used, a missing table is an error
 # that names the extraction script.
-cp "$LUTDIR/0600-T09.bin" "$LUTDIR/0600-Brother2-5240.bin"
-cp "$LUTDIR/0600-T09.bin" "$LUTDIR/0600-Brother-1030-x600.bin"
-FIXTURE_STYLE=11 "$FIXTURE" K 0600 Brother2 > "$T/legacy.ras"
+cp "$LUTDIR/0600-T09.bin" "$LUTDIR/0600-G5240.bin"
+cp "$LUTDIR/0600-T09.bin" "$LUTDIR/0600-P1030-old.bin"
+FIXTURE_STYLE=11 "$FIXTURE" K 0600 G > "$T/legacy.ras"
 "$FILTER" 1 user test 1 '' "$T/legacy.ras" > "$T/legacy.prn" 2> "$T/legacy.log"
 ! grep -q 'not found' "$T/legacy.log"
-FIXTURE_STYLE=10 FIXTURE_VARIANT=-x600 "$FIXTURE" K 0600 Brother > "$T/legacy-variant.ras"
+FIXTURE_STYLE=10 FIXTURE_VARIANT=-old "$FIXTURE" K 0600 P > "$T/legacy-variant.ras"
 "$FILTER" 1 user test 1 '' "$T/legacy-variant.ras" > "$T/legacy-variant.prn" 2> "$T/legacy-variant.log"
 ! grep -q 'not found' "$T/legacy-variant.log"
-FIXTURE_STYLE=11 "$FIXTURE" K 0600 Brother9 > "$T/legacy-bad.ras"
+FIXTURE_STYLE=11 "$FIXTURE" K 0600 X > "$T/legacy-bad.ras"
 if "$FILTER" 1 user test 1 '' "$T/legacy-bad.ras" > "$T/legacy-bad.prn" 2> "$T/legacy-bad.log"; then
   echo "A missing table of an older filter was accepted" >&2
   exit 1
 fi
-grep -q 'no generated LUT is available for 0600-Brother9-5240.bin. Extract Brother.s tables with scripts/lut-extraction/extract-luts.sh' "$T/legacy-bad.log"
+grep -q 'no generated LUT is available for 0600-X5240.bin. Extract Brother.s tables with scripts/lut-extraction/extract-luts.sh' "$T/legacy-bad.log"
 
 # Flag 4 of cupsInteger[8] rounds the raster width up to 32 pixels (10 -> 32).
 FIXTURE_FLAGS=4 "$FIXTURE" K custom-graphics.bin custom-text.bin > "$T/width32.ras"

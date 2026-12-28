@@ -472,14 +472,16 @@ empty last page, as the originals do).
   differently in ways the PPD shows (tray commands, the "1200 x 600 dpi" mode
   of the older models, whose 1030 variant prints every other line, the paper
   list of the FAX-2810N). The generated PPDs carry the class as flags and table
-  variants (the suffix `-x600` marks the tables of the older models).
+  variants (the suffix `-old` marks the tables of the older models).
 - **Halftone tables.** These filters have no LUT files in Brother's package;
   their tables are in the filter programs, and
   [scripts/lut-extraction/](scripts/lut-extraction/README.md) cuts them out
   (they equal the tables measured from print jobs of the original filters,
-  byte for byte). The files are named `<resolution>-<halftone>-<filter>.bin`
-  (for example `0600-Brother2-2140.bin`, and `0600-Brother-1030-x600.bin` for
-  the older 1030 models) and go into the LUT directory like the other tables;
+  byte for byte). The files are named `<resolution>-<letter><filter>.bin`, where
+  the letter is P, G, C or T for the halftone choice Photo, Graphics,
+  Chart/Graph or Text, like the G and T of the other families' LUT files (for
+  example `0600-G2140.bin`, and `0600-P1030-old.bin` for the older 1030
+  models) and go into the LUT directory like the other tables;
   without them the filter refuses to print for these models and says so. The
   730 and mode9 filters are not offered.
 - **Known deviation.** On the envelope Choukei 3 the original 1030 filter

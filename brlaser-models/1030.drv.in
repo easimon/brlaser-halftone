@@ -16,26 +16,27 @@
 // along with brlaser.  If not, see <http://www.gnu.org/licenses/>.
 
 // Models of Brother's rastertobrother1030 filter; included by brlaser.drv.
-// The macros ending in X are for the models whose tables differ (suffix -x600).
+// The macros ending in X are for the models whose tables differ (suffix -old).
 // This filter has no LUT files in Brother's package: its halftone tables are in the
 // filter program and are cut out by scripts/lut-extraction/extract-luts.sh. The
-// filter names the table <cupsString0>-<cupsString1>-<filter><cupsString3>.bin (the
-// Resolution choice sets the first part, the halftone choice the second, for example
-// 0600-Brother2-5240.bin, or 0600-Brother-1030-x600.bin for the older models).
+// filter names the table <cupsString0>-<cupsString1><filter><cupsString3>.bin (the
+// Resolution choice sets the first part, the halftone choice the letter P, G, C or T
+// for Photo, Graphics, Chart/Graph or Text, for example 0600-G5240.bin, or
+// 0600-P1030-old.bin for the older models).
 // The left padding is the shift the original adds in front of every line (32, 72
 // and 144 pixels). Each use appends ">>setpagedevice".
 #define BR300_1030 "<</HWResolution[300 300]/$BRLASER_GRAPHICS_LUT (0300)/$BRLASER_PADDING (32,0,0,0)"
 #define BR600_1030 "<</HWResolution[600 600]/$BRLASER_GRAPHICS_LUT (0600)/$BRLASER_PADDING (72,0,0,0)"
-#define BR600_1030X "<</HWResolution[600 600]/$BRLASER_GRAPHICS_LUT (0600)/$BRLASER_VARIANT (-x600)/$BRLASER_PADDING (72,0,0,0)"
+#define BR600_1030X "<</HWResolution[600 600]/$BRLASER_GRAPHICS_LUT (0600)/$BRLASER_VARIANT (-old)/$BRLASER_PADDING (72,0,0,0)"
 #define BR1200_1030 "<</HWResolution[1200 1200]/$BRLASER_GRAPHICS_LUT (1200)/$BRLASER_PADDING (144,0,0,0)"
-#define BR1200_1030X "<</HWResolution[1200 1200]/$BRLASER_GRAPHICS_LUT (1200)/$BRLASER_VARIANT (-x600)/$BRLASER_PADDING (144,0,0,0)"
+#define BR1200_1030X "<</HWResolution[1200 1200]/$BRLASER_GRAPHICS_LUT (1200)/$BRLASER_VARIANT (-old)/$BRLASER_PADDING (144,0,0,0)"
 
 // Models of Brother's rastertobrother1030 filter (job style 10).
 // This file is written by analysis/model-expansion/run-batch.py: one block per
 // group of models with the same PPD content, then the models of the group.
 // Do not edit by hand; see analysis/model-expansion/INSTRUCTIONS.md.
 
-// Group 5d5ef76c of rastertobrother1030
+// Group a24ee4ca of rastertobrother1030
 {
   // behavior class: feeder tray commands, 1200 dpi: 1200 x 600 dpi
   HWMargins 18 12 18 12
@@ -78,7 +79,7 @@
     Choice "1200dpi/1200 x 600 dpi" "$BR1200_1030X>>setpagedevice"
 
   Option "BRHalfTonePattern/Halftone Pattern" PickOne AnySetup 22
-    *Choice "Brother/Brother" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (Brother)/$BRLASER_JOB_STYLE 10/$BRLASER_FLAGS 24>>setpagedevice"
+    *Choice "Brother/Brother" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (P)/$BRLASER_JOB_STYLE 10/$BRLASER_FLAGS 24>>setpagedevice"
     Choice "Generic/Generic" "<</cupsColorSpace 3/cupsBitsPerColor 1/$BRLASER_JOB_STYLE 10/$BRLASER_FLAGS 24>>setpagedevice"
 
   Option "TonerSaveMode/Toner Save Mode" Boolean AnySetup 10
@@ -112,10 +113,10 @@
     PCFileName "br1470n.ppd"
   }
 
-  // [models 1030 5d5ef76c]
+  // [models 1030 a24ee4ca]
 }
 
-// Group 2339145c of rastertobrother1030
+// Group a9cecd2a of rastertobrother1030
 {
   // behavior class: plain tray commands, 1200 dpi: HQ 1200
   HWMargins 18 12 18 12
@@ -162,7 +163,7 @@
     Choice "1200dpi/HQ 1200" "$BR1200_1030>>setpagedevice"
 
   Option "BRHalfTonePattern/Halftone Pattern" PickOne AnySetup 22
-    *Choice "Brother/Brother" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (Brother)/$BRLASER_JOB_STYLE 10/$BRLASER_FLAGS 0>>setpagedevice"
+    *Choice "Brother/Brother" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (P)/$BRLASER_JOB_STYLE 10/$BRLASER_FLAGS 0>>setpagedevice"
     Choice "Generic/Generic" "<</cupsColorSpace 3/cupsBitsPerColor 1/$BRLASER_JOB_STYLE 10/$BRLASER_FLAGS 0>>setpagedevice"
 
   Option "TonerSaveMode/Toner Save Mode" Boolean AnySetup 10
@@ -194,10 +195,10 @@
     PCFileName "br5170dn.ppd"
   }
 
-  // [models 1030 2339145c]
+  // [models 1030 a9cecd2a]
 }
 
-// Group ffba2ca3 of rastertobrother1030
+// Group 4dfdf80e of rastertobrother1030
 {
   // behavior class: plain tray commands, 1200 dpi: HQ 1200
   HWMargins 18 12 18 12
@@ -243,7 +244,7 @@
     Choice "1200dpi/HQ 1200" "$BR1200_1030>>setpagedevice"
 
   Option "BRHalfTonePattern/Halftone Pattern" PickOne AnySetup 22
-    *Choice "Brother/Brother" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (Brother)/$BRLASER_JOB_STYLE 10/$BRLASER_FLAGS 0>>setpagedevice"
+    *Choice "Brother/Brother" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (P)/$BRLASER_JOB_STYLE 10/$BRLASER_FLAGS 0>>setpagedevice"
     Choice "Generic/Generic" "<</cupsColorSpace 3/cupsBitsPerColor 1/$BRLASER_JOB_STYLE 10/$BRLASER_FLAGS 0>>setpagedevice"
 
   Option "TonerSaveMode/Toner Save Mode" Boolean AnySetup 10
@@ -263,10 +264,10 @@
     PCFileName "br5140.ppd"
   }
 
-  // [models 1030 ffba2ca3]
+  // [models 1030 4dfdf80e]
 }
 
-// Group dc6a860b of rastertobrother1030
+// Group 5bd56840 of rastertobrother1030
 {
   // behavior class: feeder tray commands, 1200 dpi: 1200 x 600 dpi
   HWMargins 18 12 18 12
@@ -308,7 +309,7 @@
     Choice "1200dpi/1200 x 600 dpi" "$BR1200_1030X>>setpagedevice"
 
   Option "BRHalfTonePattern/Halftone Pattern" PickOne AnySetup 22
-    *Choice "Brother/Brother" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (Brother)/$BRLASER_JOB_STYLE 10/$BRLASER_FLAGS 24>>setpagedevice"
+    *Choice "Brother/Brother" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (P)/$BRLASER_JOB_STYLE 10/$BRLASER_FLAGS 24>>setpagedevice"
     Choice "Generic/Generic" "<</cupsColorSpace 3/cupsBitsPerColor 1/$BRLASER_JOB_STYLE 10/$BRLASER_FLAGS 24>>setpagedevice"
 
   Option "TonerSaveMode/Toner Save Mode" Boolean AnySetup 10
@@ -328,10 +329,10 @@
     PCFileName "br1440.ppd"
   }
 
-  // [models 1030 dc6a860b]
+  // [models 1030 5bd56840]
 }
 
-// Group 356e8c7b of rastertobrother1030
+// Group 362ed39b of rastertobrother1030
 {
   // behavior class: feeder tray commands, 1200 dpi: none
   HWMargins 18 12 18 12
@@ -373,7 +374,7 @@
     *Choice "600dpi/600 dpi" "$BR600_1030X>>setpagedevice"
 
   Option "BRHalfTonePattern/Halftone Pattern" PickOne AnySetup 22
-    *Choice "Brother/Brother" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (Brother)/$BRLASER_JOB_STYLE 10/$BRLASER_FLAGS 8>>setpagedevice"
+    *Choice "Brother/Brother" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (P)/$BRLASER_JOB_STYLE 10/$BRLASER_FLAGS 8>>setpagedevice"
     Choice "Generic/Generic" "<</cupsColorSpace 3/cupsBitsPerColor 1/$BRLASER_JOB_STYLE 10/$BRLASER_FLAGS 8>>setpagedevice"
 
   Option "TonerSaveMode/Toner Save Mode" Boolean AnySetup 10
@@ -394,10 +395,10 @@
     PCFileName "brmfcp2500series.ppd"
   }
 
-  // [models 1030 356e8c7b]
+  // [models 1030 362ed39b]
 }
 
-// Group 91ff4961 of rastertobrother1030
+// Group 2a321edd of rastertobrother1030
 {
   // behavior class: feeder tray commands, 1200 dpi: none
   HWMargins 18 12 18 12
@@ -438,7 +439,7 @@
     *Choice "600dpi/600 dpi" "$BR600_1030X>>setpagedevice"
 
   Option "BRHalfTonePattern/Halftone Pattern" PickOne AnySetup 22
-    *Choice "Brother/Brother" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (Brother)/$BRLASER_JOB_STYLE 10/$BRLASER_FLAGS 8>>setpagedevice"
+    *Choice "Brother/Brother" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (P)/$BRLASER_JOB_STYLE 10/$BRLASER_FLAGS 8>>setpagedevice"
     Choice "Generic/Generic" "<</cupsColorSpace 3/cupsBitsPerColor 1/$BRLASER_JOB_STYLE 10/$BRLASER_FLAGS 8>>setpagedevice"
 
   Option "TonerSaveMode/Toner Save Mode" Boolean AnySetup 10
@@ -458,10 +459,10 @@
     PCFileName "br1430.ppd"
   }
 
-  // [models 1030 91ff4961]
+  // [models 1030 2a321edd]
 }
 
-// Group 87c6cfd2 of rastertobrother1030
+// Group bc1e0502 of rastertobrother1030
 {
   // behavior class: plain tray commands, 1200 dpi: HQ 1200
   HWMargins 18 12 18 12
@@ -508,7 +509,7 @@
     Choice "1200dpi/HQ 1200" "$BR1200_1030>>setpagedevice"
 
   Option "BRHalfTonePattern/Halftone Pattern" PickOne AnySetup 22
-    *Choice "Brother/Brother" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (Brother)/$BRLASER_JOB_STYLE 10/$BRLASER_FLAGS 0>>setpagedevice"
+    *Choice "Brother/Brother" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (P)/$BRLASER_JOB_STYLE 10/$BRLASER_FLAGS 0>>setpagedevice"
     Choice "Generic/Generic" "<</cupsColorSpace 3/cupsBitsPerColor 1/$BRLASER_JOB_STYLE 10/$BRLASER_FLAGS 0>>setpagedevice"
 
   Option "TonerSaveMode/Toner Save Mode" Boolean AnySetup 10
@@ -528,10 +529,10 @@
     PCFileName "br5070n.ppd"
   }
 
-  // [models 1030 87c6cfd2]
+  // [models 1030 bc1e0502]
 }
 
-// Group 86af7c01 of rastertobrother1030
+// Group 74c3e875 of rastertobrother1030
 {
   // behavior class: plain tray commands, 1200 dpi: none
   HWMargins 18 12 18 12
@@ -575,7 +576,7 @@
     *Choice "600dpi/600 dpi" "$BR600_1030>>setpagedevice"
 
   Option "BRHalfTonePattern/Halftone Pattern" PickOne AnySetup 22
-    *Choice "Brother/Brother" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (Brother)/$BRLASER_JOB_STYLE 10/$BRLASER_FLAGS 0>>setpagedevice"
+    *Choice "Brother/Brother" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (P)/$BRLASER_JOB_STYLE 10/$BRLASER_FLAGS 0>>setpagedevice"
     Choice "Generic/Generic" "<</cupsColorSpace 3/cupsBitsPerColor 1/$BRLASER_JOB_STYLE 10/$BRLASER_FLAGS 0>>setpagedevice"
 
   Option "TonerSaveMode/Toner Save Mode" Boolean AnySetup 10
@@ -588,10 +589,10 @@
     PCFileName "br5030.ppd"
   }
 
-  // [models 1030 86af7c01]
+  // [models 1030 74c3e875]
 }
 
-// Group 9a9bbc48 of rastertobrother1030
+// Group 4dddb1b1 of rastertobrother1030
 {
   // behavior class: plain tray commands, 1200 dpi: HQ 1200
   HWMargins 18 12 18 12
@@ -635,7 +636,7 @@
     Choice "1200dpi/HQ 1200" "$BR1200_1030>>setpagedevice"
 
   Option "BRHalfTonePattern/Halftone Pattern" PickOne AnySetup 22
-    *Choice "Brother/Brother" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (Brother)/$BRLASER_JOB_STYLE 10/$BRLASER_FLAGS 0>>setpagedevice"
+    *Choice "Brother/Brother" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (P)/$BRLASER_JOB_STYLE 10/$BRLASER_FLAGS 0>>setpagedevice"
     Choice "Generic/Generic" "<</cupsColorSpace 3/cupsBitsPerColor 1/$BRLASER_JOB_STYLE 10/$BRLASER_FLAGS 0>>setpagedevice"
 
   Option "TonerSaveMode/Toner Save Mode" Boolean AnySetup 10
@@ -660,10 +661,10 @@
     PCFileName "br16501670n.ppd"
   }
 
-  // [models 1030 9a9bbc48]
+  // [models 1030 4dddb1b1]
 }
 
-// Group 07ba1c60 of rastertobrother1030
+// Group 0cb7eb89 of rastertobrother1030
 {
   // behavior class: plain tray commands, 1200 dpi: HQ 1200
   HWMargins 18 12 18 12
@@ -708,7 +709,7 @@
     Choice "1200dpi/HQ 1200" "$BR1200_1030>>setpagedevice"
 
   Option "BRHalfTonePattern/Halftone Pattern" PickOne AnySetup 22
-    *Choice "Brother/Brother" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (Brother)/$BRLASER_JOB_STYLE 10/$BRLASER_FLAGS 0>>setpagedevice"
+    *Choice "Brother/Brother" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (P)/$BRLASER_JOB_STYLE 10/$BRLASER_FLAGS 0>>setpagedevice"
     Choice "Generic/Generic" "<</cupsColorSpace 3/cupsBitsPerColor 1/$BRLASER_JOB_STYLE 10/$BRLASER_FLAGS 0>>setpagedevice"
 
   Option "TonerSaveMode/Toner Save Mode" Boolean AnySetup 10
@@ -721,7 +722,7 @@
     PCFileName "br5130.ppd"
   }
 
-  // [models 1030 07ba1c60]
+  // [models 1030 0cb7eb89]
 }
 
 // [generated groups]
