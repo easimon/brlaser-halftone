@@ -155,6 +155,8 @@ find_program(PYTHON3_EXECUTABLE NAMES python3)
 if(PYTHON3_EXECUTABLE)
   add_test(NAME test_lut_to_png COMMAND "${PYTHON3_EXECUTABLE}"
     "${PROJECT_SOURCE_DIR}/test/test_lut_to_png.py")
+  add_test(NAME test_supported_models COMMAND "${PYTHON3_EXECUTABLE}"
+    "${PROJECT_SOURCE_DIR}/scripts/generate-supported-models.py" --check)
 endif()
 
 if(APPLE AND EXISTS "/usr/libexec/cups/filter/cgpdftoraster")

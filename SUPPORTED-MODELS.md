@@ -18,8 +18,8 @@ original filters of the 730 (53 models) and mode9 (1 model) families are not
 supported, so their models are not offered.
 
 Brother's LUT files are needed at run time for every model, see the README.
-This table is generated from the list of verified models; do not edit it by
-hand.
+This table is generated from `supported-models.csv` by
+`scripts/generate-supported-models.py`; do not edit it by hand.
 
 | Model | Original filter | Support status |
 | --- | --- | --- |

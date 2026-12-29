@@ -63,6 +63,6 @@ cp "$ROOT/COPYING" "$OUT/share/COPYING"
 cp "$ROOT/SUPPORTED-MODELS.md" "$OUT/share/SUPPORTED-MODELS.md"
 tar -czf "$OUT/share/brlaser-screen-source.tar.gz" -C "$ROOT" \
   CMakeLists.txt config.h.in brlaser.drv.in brlaser-models COPYING README.md ChangeLog \
-  SUPPORTED-MODELS.md installer scripts src test tools
+  SUPPORTED-MODELS.md supported-models.csv installer scripts src test tools
 
 echo "done -> $OUT (brlaser-screen)"
