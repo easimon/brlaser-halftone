@@ -300,6 +300,7 @@ It currently generates PPDs for these models:
 | HL-5070N series | Same PPD as the HL-5070DN series apart from names; identical output; no jobs of its own; without Sleep Time |
 | HL-1850_1870N series | Same PPD as the HL-5070DN series apart from names; identical output; no jobs of its own; without Sleep Time |
 | HL-1650_1670N series | Same PPD as the HL-5070DN series apart from names; identical output; no jobs of its own; without Sleep Time |
+| MFC-8380DN | Same PPD as the HL-5340D series apart from names; identical output; no jobs of its own; without Send Fax |
 
 "Same PPD apart from names" means the original PPDs differ only in names,
 IDs and, for the family 12 models, in the printer icon, dialog extension and the
