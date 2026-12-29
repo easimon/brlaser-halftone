@@ -3,24 +3,24 @@
 brlaser-halftone (formerly brlaser-screen) is a CUPS driver for Brother
 monochrome laser printers, fax machines and multifunction devices on macOS. It
 is a fork of
-[brlaser](https://github.com/pdewacht/brlaser) by Peter De Wachter, which
+[brlaser](https://github.com/Owl-Maintain/brlaser.git) by Peter De Wachter, which
 provides the `rastertobrlaser` filter: it converts CUPS raster data into
 Brother's page description language and sends it to the printer.
 
 What brlaser-halftone adds:
 
-- **Halftoning in the filter.** The PPDs request an 8-bit grayscale raster and
+- **Proper Gray-scale/Halftoning in the filter.** The PPDs request an 8-bit grayscale raster and
   the filter converts it to 1 bit itself, with the halftone tables (LUTs) of
   Brother's original macOS drivers, instead of relying on the dithering of the
-  macOS `cgpdftoraster` filter, which prints very dark on some models.
+  macOS `cgpdftoraster` filter, which produces very poor, and way too dark results.
   Graphics and Text halftones, resolutions up to HQ 1200 and the 300x600 dpi
   mode of the newer models follow the original drivers.
 - **Many models.** [SUPPORTED-MODELS.md](SUPPORTED-MODELS.md) lists all
-  supported models with the original `rastertobrother` filter each one
-  corresponds to. The PPDs, options and print data were checked against
+  supported models. The PPDs, options and print data were checked against
   Brother's original macOS filters (see [Status](#status-and-limits)).
 - A macOS installer package, and scripts that take Brother's LUT files out of
   Brother's own driver packages on your computer.
+- 100% vibe-coded, using a test harness that compared 10000s of print jobs created by the original (macOS/Intel) Brother drivers, adjusting code until the drivers provided here have feature parity and create identical output.
 
 ## Platform
 
@@ -33,7 +33,7 @@ on other operating systems is unknown and unsupported.
 
 The evidence for every model is a comparison of the print data that Brother's
 original driver and brlaser-halftone produce for the same input. **None of the
-printers has been tested physically with this driver.**
+printers except the DCP-7055W has been tested physically with this driver yet.**
 
 Not supported for any model (features of the original driver):
 
