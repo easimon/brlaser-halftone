@@ -1,5 +1,6 @@
 brlaser-screen (development)
     Code Changes:
+        Rewrite the README: heritage and additions, macOS focus, global limits, requirements, build, test and package instructions, signing and notarization; the model table and the per-family sections are replaced by SUPPORTED-MODELS.md
         Replace the long license block of every source file by a short SPDX header (GPL-2.0-or-later) with the copyright lines of the brlaser contributors and Markus Dobel and a pointer to the new COPYRIGHT.md, which lists the authors, the assistance of GitHub Copilot, third-party code and a note about Brother; it is installed in share/ and part of the source archive
         Add the MFC-8380DN (rastertobrother5340; same PPD as the HL-5340D series; without Send Fax)
         SUPPORTED-MODELS.md lists all supported models with their original rastertobrother filter and support status and is installed in share/; it is generated from supported-models.csv by scripts/generate-supported-models.py, and a ctest test checks that the two agree; the installer's welcome page names the supported models instead of the DCP-7055W only
