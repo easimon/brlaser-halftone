@@ -60,6 +60,7 @@ install -m 644 "$ROOT/scripts/lut-extraction/lut-locations.txt" "$ROOT/scripts/l
 
 # Ship the exact corresponding source and license with the binary.
 cp "$ROOT/COPYING" "$OUT/share/COPYING"
+cp "$ROOT/modelfamilies.md" "$OUT/share/modelfamilies.md"
 tar -czf "$OUT/share/brlaser-screen-source.tar.gz" -C "$ROOT" \
   CMakeLists.txt config.h.in brlaser.drv.in brlaser-models COPYING README.md ChangeLog \
   modelfamilies.md installer scripts src test tools

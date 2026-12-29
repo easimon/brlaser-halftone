@@ -1,119 +1,313 @@
-# brlaser model LUT mappings
+# Supported models
 
-Snapshot of all 102 model definitions in the source brlaser driver before
-the DCP-7055W-only reduction, including its two generic test drivers.
-Only DCP-7055W, DCP-7070DW and HL-2280DW are currently exposed by this fork.
-The mappings below are PPD settings, not proof of printer compatibility or LUT
-availability.
+Every model that brlaser-screen offers (289 models), with the filter of
+Brother's original driver that prints it and the support status. The
+brlaser-screen filter produces the same print data as the original filter for
+every model (compared on captured printer jobs; no printer was used), so the
+filter name tells which original driver a model is equivalent to.
 
-Each pair is Graphics then Text. `-` means the resolution was not offered;
-`1-bit (no LUT mapped)` means brlaser requested 1-bit raster data and had
-no LUT mapping, not that no Brother LUT exists. The test drivers additionally
-offered 1200 dpi and 2400x600 dpi in 1-bit mode. LUT files are not included.
-Except for DCP-7055W 600-dpi modes and one HQ Graphics page, assignments were
-inferred from original filter references and have not been verified.
+Support status:
 
-| Model | 300 dpi | 600 dpi | HQ1200 |
-| --- | --- | --- | --- |
-| Test Driver | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| Test Driver Duplex | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| DCP-1510 series | `0300-G12.bin`, `0300-T12.bin` | `0600-G12.bin`, `0600-T12.bin` | `HQ1200-G12.bin`, `HQ1200-T12.bin` |
-| DCP-1600 series | - | `0600-G12.bin`, `0600-T12.bin` | `HQ1200-G12.bin`, `HQ1200-T12.bin` |
-| DCP-1610W series | - | `0600-G12.bin`, `0600-T12.bin` | `HQ1200-G12.bin`, `HQ1200-T12.bin` |
-| DCP-7010 | - | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| DCP-7020 | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| DCP-7030 | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| DCP-7040 | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| DCP-7055 | `0300-G09.bin`, `0300-T09.bin` | `0600-G09.bin`, `0600-T09.bin` | `HQ1200-G09.bin`, `HQ1200-T09.bin` |
-| DCP-7055W | `0300-G09.bin`, `0300-T09.bin` | `0600-G09.bin`, `0600-T09.bin` | `HQ1200-G09.bin`, `HQ1200-T09.bin` |
-| DCP-7060D | - | `0600-G09.bin`, `0600-T09.bin` | `HQ1200-G09.bin`, `HQ1200-T09.bin` |
-| DCP-7065DN | - | `0600-G09.bin`, `0600-T09.bin` | `HQ1200-G09.bin`, `HQ1200-T09.bin` |
-| DCP-7070DW | - | `0600-G09.bin`, `0600-T09.bin` | `HQ1200-G09.bin`, `HQ1200-T09.bin` |
-| DCP-7080 | - | `0600-G13.bin`, `0600-T13.bin` | `HQ1200-G13.bin`, `HQ1200-T13.bin` |
-| DCP-7080D | - | `0600-G13.bin`, `0600-T13.bin` | `HQ1200-G13.bin`, `HQ1200-T13.bin` |
-| DCP-8065DN | - | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| DCP-B7500D series | - | `0600-G17.bin`, `0600-T17.bin` | `HQ1200-G17.bin`, `HQ1200-T17.bin` |
-| DCP-L2500D series | - | `0600-G13.bin`, `0600-T13.bin` | `HQ1200-G13.bin`, `HQ1200-T13.bin` |
-| DCP-L2510D series | - | `0600-G17.bin`, `0600-T17.bin` | `HQ1200-G17.bin`, `HQ1200-T17.bin` |
-| DCP-L2520D series | - | `0600-G13.bin`, `0600-T13.bin` | `HQ1200-G13.bin`, `HQ1200-T13.bin` |
-| DCP-L2520DW series | - | `0600-G13.bin`, `0600-T13.bin` | `HQ1200-G13.bin`, `HQ1200-T13.bin` |
-| DCP-L2537DW | - | `0600-G17.bin`, `0600-T17.bin` | `HQ1200-G17.bin`, `HQ1200-T17.bin` |
-| DCP-L2540DW series | - | `0600-G13.bin`, `0600-T13.bin` | `HQ1200-G13.bin`, `HQ1200-T13.bin` |
-| DCP-L2550DW series | - | `0600-G17.bin`, `0600-T17.bin` | `HQ1200-G17.bin`, `HQ1200-T17.bin` |
-| DCP-L2560DW series | - | `0600-G13.bin`, `0600-T13.bin` | `HQ1200-G13.bin`, `HQ1200-T13.bin` |
-| FAX-2820 | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| FAX-2840 | - | `0600-G09.bin`, `0600-T09.bin` | `HQ1200-G09.bin`, `HQ1200-T09.bin` |
-| HL-1110 series | `0300-G12.bin`, `0300-T12.bin` | `0600-G12.bin`, `0600-T12.bin` | `HQ1200-G12.bin`, `HQ1200-T12.bin` |
-| HL-1200 series | - | `0600-G12.bin`, `0600-T12.bin` | `HQ1200-G12.bin`, `HQ1200-T12.bin` |
-| HL-1210W series | - | `0600-G12.bin`, `0600-T12.bin` | `HQ1200-G12.bin`, `HQ1200-T12.bin` |
-| HL-1430 series | - | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| HL-2030 series | - | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| HL-2130 series | - | `0600-G09.bin`, `0600-T09.bin` | `HQ1200-G09.bin`, `HQ1200-T09.bin` |
-| HL-2140 series | - | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| HL-2150N | - | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| HL-2220 series | - | `0600-G09.bin`, `0600-T09.bin` | `HQ1200-G09.bin`, `HQ1200-T09.bin` |
-| HL-2230 series | - | `0600-G09.bin`, `0600-T09.bin` | `HQ1200-G09.bin`, `HQ1200-T09.bin` |
-| HL-2240 series | - | `0600-G09.bin`, `0600-T09.bin` | `HQ1200-G09.bin`, `HQ1200-T09.bin` |
-| HL-2240D series | - | `0600-G09.bin`, `0600-T09.bin` | `HQ1200-G09.bin`, `HQ1200-T09.bin` |
-| HL-2250DN series | - | `0600-G09.bin`, `0600-T09.bin` | `HQ1200-G09.bin`, `HQ1200-T09.bin` |
-| HL-2260 | - | `0600-G13.bin`, `0600-T13.bin` | `HQ1200-G13.bin`, `HQ1200-T13.bin` |
-| HL-2260D | - | `0600-G13.bin`, `0600-T13.bin` | `HQ1200-G13.bin`, `HQ1200-T13.bin` |
-| HL-2270DW series | `0300-G09.bin`, `0300-T09.bin` | `0600-G09.bin`, `0600-T09.bin` | `HQ1200-G09.bin`, `HQ1200-T09.bin` |
-| HL-2280DW | - | `0600-G09.bin`, `0600-T09.bin` | `HQ1200-G09.bin`, `HQ1200-T09.bin` |
-| HL-5030 series | - | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| HL-5040 series | - | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| HL-5140 series | - | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| HL-5250DN series | - | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| HL-5350DN series | - | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| HL-5370DW series | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| HL-5450DN series | - | `0600-G11.bin`, `0600-T11.bin` | `HQ1200-G11.bin`, `HQ1200-T11.bin` |
-| HL-L1232W | - | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| HL-L2300D series | - | `0600-G13.bin`, `0600-T13.bin` | `HQ1200-G13.bin`, `HQ1200-T13.bin` |
-| HL-L2305 series | - | `0600-G13.bin`, `0600-T13.bin` | `HQ1200-G13.bin`, `HQ1200-T13.bin` |
-| HL-L2310D series | - | `0600-G17.bin`, `0600-T17.bin` | `HQ1200-G17.bin`, `HQ1200-T17.bin` |
-| HL-L2320D series | - | `0600-G13.bin`, `0600-T13.bin` | `HQ1200-G13.bin`, `HQ1200-T13.bin` |
-| HL-L2325DW | `0300-G17.bin`, `0300-T17.bin` | `0600-G17.bin`, `0600-T17.bin` | `HQ1200-G17.bin`, `HQ1200-T17.bin` |
-| HL-L2335D series | - | `0600-G17.bin`, `0600-T17.bin` | `HQ1200-G17.bin`, `HQ1200-T17.bin` |
-| HL-L2340D series | - | `0600-G13.bin`, `0600-T13.bin` | `HQ1200-G13.bin`, `HQ1200-T13.bin` |
-| HL-L2350DW series | - | `0600-G17.bin`, `0600-T17.bin` | `HQ1200-G17.bin`, `HQ1200-T17.bin` |
-| HL-L2360D series | - | `0600-G13.bin`, `0600-T13.bin` | `HQ1200-G13.bin`, `HQ1200-T13.bin` |
-| HL-L2370DN series | - | `0600-G17.bin`, `0600-T17.bin` | `HQ1200-G17.bin`, `HQ1200-T17.bin` |
-| HL-L2375DW series | - | `0600-G17.bin`, `0600-T17.bin` | `HQ1200-G17.bin`, `HQ1200-T17.bin` |
-| HL-L2380DW series | - | `0600-G13.bin`, `0600-T13.bin` | `HQ1200-G13.bin`, `HQ1200-T13.bin` |
-| HL-L2390DW | - | `0600-G17.bin`, `0600-T17.bin` | `HQ1200-G17.bin`, `HQ1200-T17.bin` |
-| HL-L2400D | - | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| HL-L2400DW | - | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| HL-L2400DWE | - | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| HL-L2402D | - | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| HL-L2405W | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| HL-L2440DW | - | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| HL-L2460DW | - | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| HL-L2480DW | - | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| HL-L5000D series | - | `0600-G15.bin`, `0600-T15.bin` | `HQ1200-G15.bin`, `HQ1200-T15.bin` |
-| MFC-1810 series | - | `0600-G12.bin`, `0600-T12.bin` | `HQ1200-G12.bin`, `HQ1200-T12.bin` |
-| MFC-1910W series | - | `0600-G12.bin`, `0600-T12.bin` | `HQ1200-G12.bin`, `HQ1200-T12.bin` |
-| MFC-7240 | - | `0600-G09.bin`, `0600-T09.bin` | `HQ1200-G09.bin`, `HQ1200-T09.bin` |
-| MFC-7320 | - | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| MFC-7340 | - | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| MFC-7360N | - | `0600-G09.bin`, `0600-T09.bin` | `HQ1200-G09.bin`, `HQ1200-T09.bin` |
-| MFC-7365DN | `0300-G09.bin`, `0300-T09.bin` | `0600-G09.bin`, `0600-T09.bin` | `HQ1200-G09.bin`, `HQ1200-T09.bin` |
-| MFC-7420 | - | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| MFC-7440N | - | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| MFC-7460DN | - | `0600-G09.bin`, `0600-T09.bin` | `HQ1200-G09.bin`, `HQ1200-T09.bin` |
-| MFC-7860DW | - | `0600-G09.bin`, `0600-T09.bin` | `HQ1200-G09.bin`, `HQ1200-T09.bin` |
-| MFC-8440 | - | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| MFC-8710DW | - | `0600-G11.bin`, `0600-T11.bin` | `HQ1200-G11.bin`, `HQ1200-T11.bin` |
-| MFC-8860DN | - | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| MFC-9160 | - | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| MFC-L2685DW | - | `0600-G13.bin`, `0600-T13.bin` | `HQ1200-G13.bin`, `HQ1200-T13.bin` |
-| MFC-L2690DW | - | `0600-G17.bin`, `0600-T17.bin` | `HQ1200-G17.bin`, `HQ1200-T17.bin` |
-| MFC-L2700DN series | - | `0600-G13.bin`, `0600-T13.bin` | `HQ1200-G13.bin`, `HQ1200-T13.bin` |
-| MFC-L2700DW series | - | `0600-G13.bin`, `0600-T13.bin` | `HQ1200-G13.bin`, `HQ1200-T13.bin` |
-| MFC-L2740DW series | - | `0600-G13.bin`, `0600-T13.bin` | `HQ1200-G13.bin`, `HQ1200-T13.bin` |
-| MFC-L2710DN series | - | `0600-G17.bin`, `0600-T17.bin` | `HQ1200-G17.bin`, `HQ1200-T17.bin` |
-| MFC-L2710DW series | - | `0600-G17.bin`, `0600-T17.bin` | `HQ1200-G17.bin`, `HQ1200-T17.bin` |
-| MFC-L2750DW series | - | `0600-G17.bin`, `0600-T17.bin` | `HQ1200-G17.bin`, `HQ1200-T17.bin` |
-| MFC-L2800DW | - | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| MFC-L5800DW series | - | `0600-G15.bin`, `0600-T15.bin` | `HQ1200-G15.bin`, `HQ1200-T15.bin` |
-| DocuPrint P265 dw | - | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
-| LJ2650DN | - | 1-bit (no LUT mapped) | 1-bit (no LUT mapped) |
+- **Fully**: the model offers every option of its original PPD.
+- Otherwise the options of the original that the model does not offer are
+  listed. They are not implemented in brlaser-screen yet.
+
+Not supported for any model: custom page sizes and skipping blank pages. The
+original filters of the 730 (53 models) and mode9 (1 model) families are not
+supported, so their models are not offered.
+
+Brother's LUT files are needed at run time for every model, see the README.
+The table is generated by `analysis/model-expansion/update-modelfamilies.py`
+from the list of finished models; do not edit it by hand.
+
+| Model | Original filter | Support status |
+| --- | --- | --- |
+| DCP-1510 series | `rastertobrother1110` | Fully |
+| DCP-1600 series | `rastertobrother1210` | Fully |
+| DCP-1608 | `rastertobrother1210` | Fully |
+| DCP-1610NW series | `rastertobrother1210` | Fully |
+| DCP-1610W series | `rastertobrother1210` | Fully |
+| DCP-1618W | `rastertobrother1210` | Fully |
+| DCP-1619 | `rastertobrother1210` | Fully |
+| DCP-7010 | `rastertobrother2030` | Fully |
+| DCP-7020 | `rastertobrother2030` | Fully |
+| DCP-7025 | `rastertobrother2030` | Fully |
+| DCP-7030 | `rastertobrother2140` | Fully |
+| DCP-7040 | `rastertobrother2140` | Fully |
+| DCP-7045N | `rastertobrother2140` | Fully |
+| DCP-7055 | `rastertobrother2130` | Fully |
+| DCP-7055W | `rastertobrother2130` | Fully |
+| DCP-7057 | `rastertobrother2130` | Fully |
+| DCP-7057W | `rastertobrother2130` | Fully |
+| DCP-7060D | `rastertobrother2130` | Fully |
+| DCP-7065DN | `rastertobrother2130` | Fully |
+| DCP-7070DW | `rastertobrother2130` | Fully |
+| DCP-7080 | `rastertobrother2300` | Fully |
+| DCP-7080D | `rastertobrother2300` | Fully |
+| DCP-7090 | `rastertobrother2290` | Fully |
+| DCP-7095D | `rastertobrother2290` | Fully |
+| DCP-7180DN | `rastertobrother2300` | Fully |
+| DCP-7189DW | `rastertobrother2300` | Fully |
+| DCP-7190DN | `rastertobrother2290` | Fully |
+| DCP-7195DW | `rastertobrother2290` | Fully |
+| DCP-8060 | `rastertobrother5240` | Fully |
+| DCP-8065DN | `rastertobrother5240` | Fully |
+| DCP-8070D | `rastertobrother5340` | Fully |
+| DCP-8080DN | `rastertobrother5340` | Fully |
+| DCP-8085DN | `rastertobrother5340` | Fully |
+| DCP-8110D | `rastertobrother5450` | Fully |
+| DCP-8110DN | `rastertobrother5450` | Fully |
+| DCP-8112DN | `rastertobrother5450` | Fully |
+| DCP-8150DN | `rastertobrother5450` | Fully |
+| DCP-8152DN | `rastertobrother5450` | Fully |
+| DCP-8155DN | `rastertobrother5450` | Fully |
+| DCP-8157DN | `rastertobrother5450` | Fully |
+| DCP-8250DN | `rastertobrother5450` | Fully |
+| DCP-B7500D series | `rastertobrother2290` | Fully |
+| DCP-B7520DW series | `rastertobrother2290` | Fully |
+| DCP-B7530DN series | `rastertobrother2290` | Fully |
+| DCP-B7535DW series | `rastertobrother2290` | Fully |
+| DCP-L2500D series | `rastertobrother2300` | Fully |
+| DCP-L2510D series | `rastertobrother2290` | Fully |
+| DCP-L2520D series | `rastertobrother2300` | Fully |
+| DCP-L2520DW series | `rastertobrother2300` | Fully |
+| DCP-L2530DW series | `rastertobrother2290` | Fully |
+| DCP-L2535D series | `rastertobrother2290` | Fully |
+| DCP-L2535DW series | `rastertobrother2290` | Fully |
+| DCP-L2537DW | `rastertobrother2290` | Fully |
+| DCP-L2540DN series | `rastertobrother2300` | Fully |
+| DCP-L2540DW series | `rastertobrother2300` | Fully |
+| DCP-L2550DN series | `rastertobrother2290` | Fully |
+| DCP-L2550DW series | `rastertobrother2290` | Fully |
+| DCP-L2551DN series | `rastertobrother2290` | Fully |
+| DCP-L2560DW series | `rastertobrother2300` | Fully |
+| DCP-L5500D series | `rastertobrother5000` | Fully |
+| DCP-L5500DN series | `rastertobrother5000` | Fully |
+| DCP-L5502DN | `rastertobrother5000` | Fully |
+| DCP-L5600DN series | `rastertobrother5000` | Fully |
+| DCP-L5602DN | `rastertobrother5000` | Fully |
+| DCP-L5650DN series | `rastertobrother5000` | Fully |
+| DCP-L5652DN | `rastertobrother5000` | Fully |
+| DCP-L6600DW series | `rastertobrother5000` | Fully |
+| FAX-2810 | `rastertobrother2030` | Without Send Fax |
+| FAX-2810N | `rastertobrother2030` | Without Send Fax |
+| FAX-2820 | `rastertobrother2030` | Without Send Fax |
+| FAX-2840 | `rastertobrother2130` | Without Send Fax |
+| FAX-2845 | `rastertobrother2130` | Fully |
+| FAX-2890 | `rastertobrother2130` | Without Send Fax |
+| FAX-2920 | `rastertobrother2030` | Without Send Fax |
+| FAX-2930 | `rastertobrother2030` | Without Send Fax |
+| FAX-2940 | `rastertobrother2130` | Without Send Fax |
+| FAX-2950 | `rastertobrother2130` | Without Send Fax |
+| FAX-2990 | `rastertobrother2130` | Without Send Fax |
+| FAX-7860DW | `rastertobrother2130` | Without Send Fax |
+| FAX-L2700DN series | `rastertobrother2300` | Without Send Fax |
+| FAX-L2710DN | `rastertobrother2290` | Without Send Fax |
+| HL-1110 series | `rastertobrother1110P` | Fully |
+| HL-1200 series | `rastertobrother1200P` | Fully |
+| HL-1208 | `rastertobrother1200P` | Fully |
+| HL-1210W series | `rastertobrother1210` | Fully |
+| HL-1218W | `rastertobrother1210` | Fully |
+| HL-1240 series | `rastertobrother1030` | Without Sleep Time |
+| HL-1250 series | `rastertobrother1030` | Without Sleep Time |
+| HL-1270N series | `rastertobrother1030` | Without Sleep Time |
+| HL-1430 series | `rastertobrother1030` | Without Sleep Time |
+| HL-1435 series | `rastertobrother1030` | Without Sleep Time |
+| HL-1440 series | `rastertobrother1030` | Without Sleep Time |
+| HL-1450 series | `rastertobrother1030` | Without Sleep Time |
+| HL-1470N series | `rastertobrother1030` | Without Sleep Time |
+| HL-1650/1670N series | `rastertobrother1030` | Without Sleep Time |
+| HL-1850/1870N series | `rastertobrother1030` | Without Sleep Time |
+| HL-2030 series | `rastertobrother2030` | Without Sleep Time |
+| HL-2040 series | `rastertobrother2030` | Without Sleep Time |
+| HL-2045 series | `rastertobrother2030` | Without Sleep Time |
+| HL-2070N series | `rastertobrother2030` | Without Sleep Time |
+| HL-2075N series | `rastertobrother2030` | Without Sleep Time |
+| HL-2130 series | `rastertobrother2130` | Without Sleep Time |
+| HL-2140 series | `rastertobrother2140` | Without Sleep Time |
+| HL-2150N series | `rastertobrother2140` | Without Sleep Time |
+| HL-2170W series | `rastertobrother2140` | Without Sleep Time |
+| HL-2220 series | `rastertobrother2130` | Without Sleep Time |
+| HL-2230 series | `rastertobrother2130` | Without Sleep Time |
+| HL-2240 series | `rastertobrother2130` | Without Sleep Time |
+| HL-2240D series | `rastertobrother2130` | Without Sleep Time, HQ 1200 two-sided printing |
+| HL-2250DN series | `rastertobrother2130` | Without Sleep Time |
+| HL-2260 | `rastertobrother2300` | Without Sleep Time |
+| HL-2260D | `rastertobrother2300` | Without Sleep Time |
+| HL-2270DW series | `rastertobrother2130` | Without Sleep Time |
+| HL-2280DW | `rastertobrother2130` | Fully |
+| HL-2290 | `rastertobrother2290` | Without Sleep Time |
+| HL-2295D | `rastertobrother2290` | Without Sleep Time |
+| HL-2560DN | `rastertobrother2300` | Without Sleep Time |
+| HL-2569DW | `rastertobrother2300` | Without Sleep Time |
+| HL-2590DN | `rastertobrother2290` | Without Sleep Time |
+| HL-2595DW | `rastertobrother2290` | Without Sleep Time |
+| HL-5030 series | `rastertobrother1030` | Without Sleep Time |
+| HL-5040 series | `rastertobrother1030` | Without Sleep Time |
+| HL-5050 series | `rastertobrother1030` | Without Sleep Time |
+| HL-5070DN series | `rastertobrother1030` | Without Sleep Time |
+| HL-5070N series | `rastertobrother1030` | Without Sleep Time |
+| HL-5130 series | `rastertobrother1030` | Without Sleep Time |
+| HL-5140 series | `rastertobrother1030` | Without Sleep Time |
+| HL-5150D series | `rastertobrother1030` | Without Sleep Time |
+| HL-5170DN series | `rastertobrother1030` | Without Sleep Time |
+| HL-5240 series | `rastertobrother5240` | Without Sleep Time |
+| HL-5250DN series | `rastertobrother5240` | Without Sleep Time |
+| HL-5270DN series | `rastertobrother5240` | Without Sleep Time |
+| HL-5280DW series | `rastertobrother5240` | Without Sleep Time |
+| HL-5340D series | `rastertobrother5340` | Without Sleep Time |
+| HL-5350DN series | `rastertobrother5340` | Without Sleep Time |
+| HL-5370DW series | `rastertobrother5340` | Without Sleep Time |
+| HL-5380DN series | `rastertobrother5340` | Without Sleep Time |
+| HL-5440D series | `rastertobrother5450` | Without Sleep Time |
+| HL-5450DN series | `rastertobrother5450` | Without Sleep Time |
+| HL-5470DW series | `rastertobrother5450` | Without Sleep Time |
+| HL-5580D | `rastertobrother5000` | Without Sleep Time |
+| HL-5585D | `rastertobrother5000` | Without Sleep Time |
+| HL-5590DN | `rastertobrother5000` | Without Sleep Time |
+| HL-5595DN | `rastertobrother5000` | Without Sleep Time |
+| HL-5595DNH | `rastertobrother5000` | Without Sleep Time |
+| HL-6050 series | `rastertobrother5240` | Without Sleep Time |
+| HL-6050D/DN series | `rastertobrother5240` | Without Sleep Time |
+| HL-6050DN series | `rastertobrother5240` | Without Sleep Time |
+| HL-6180DW series | `rastertobrother5450` | Without Sleep Time |
+| HL-B2000D series | `rastertobrother2290` | Without Sleep Time |
+| HL-B2050DN series | `rastertobrother2290` | Without Sleep Time |
+| HL-B2080DW series | `rastertobrother2290` | Without Sleep Time |
+| HL-L2300 series | `rastertobrother2300` | Without Sleep Time |
+| HL-L2300D series | `rastertobrother2300` | Without Sleep Time |
+| HL-L2305 series | `rastertobrother2300` | Without Sleep Time |
+| HL-L2310D series | `rastertobrother2290` | Without Sleep Time |
+| HL-L2315D series | `rastertobrother2300` | Without Sleep Time |
+| HL-L2320D series | `rastertobrother2300` | Without Sleep Time |
+| HL-L2325DW | `rastertobrother2290` | Without Sleep Time |
+| HL-L2330D series | `rastertobrother2290` | Without Sleep Time |
+| HL-L2335D series | `rastertobrother2290` | Without Sleep Time |
+| HL-L2340D series | `rastertobrother2300` | Without Sleep Time |
+| HL-L2350DW series | `rastertobrother2290` | Without Sleep Time |
+| HL-L2357DW | `rastertobrother2290` | Without Sleep Time |
+| HL-L2360D series | `rastertobrother2300` | Without Sleep Time |
+| HL-L2370DN series | `rastertobrother2290` | Without Sleep Time |
+| HL-L2370DW series | `rastertobrother2290` | Without Sleep Time |
+| HL-L2371DN | `rastertobrother2290` | Without Sleep Time |
+| HL-L2375DW series | `rastertobrother2290` | Without Sleep Time |
+| HL-L2380DW series | `rastertobrother2300` | Fully |
+| HL-L2385DW series | `rastertobrother2290` | Without Sleep Time |
+| HL-L2390DW | `rastertobrother2290` | Fully |
+| HL-L2395DW series | `rastertobrother2290` | Fully |
+| HL-L5000D series | `rastertobrother5000` | Without Sleep Time |
+| HL-L5100DN series | `rastertobrother5000` | Without Sleep Time |
+| HL-L5102DW | `rastertobrother5000` | Without Sleep Time |
+| HL-L5200DW series | `rastertobrother5000` | Without Sleep Time |
+| HL-L5202DW | `rastertobrother5000` | Without Sleep Time |
+| HL-L6200DW series | `rastertobrother5000` | Without Sleep Time |
+| HL-L6202DW | `rastertobrother5000` | Without Sleep Time |
+| HL-L6250DN series | `rastertobrother5000` | Without Sleep Time |
+| HL-L6250DW series | `rastertobrother5000` | Without Sleep Time |
+| HL-L6300DW series | `rastertobrother5000` | Without Sleep Time |
+| HL-L6400DW series | `rastertobrother5000` | Without Sleep Time |
+| HL-L6402DW | `rastertobrother5000` | Without Sleep Time |
+| HL-P2500 series | `rastertobrother1030` | Without Sleep Time |
+| MFC-1810 series | `rastertobrother1110` | Without Send Fax |
+| MFC-1900 series | `rastertobrother1210` | Without Send Fax |
+| MFC-1906 | `rastertobrother1210` | Without Send Fax |
+| MFC-1908 | `rastertobrother1210` | Without Send Fax |
+| MFC-1910NW series | `rastertobrother1210` | Without Send Fax |
+| MFC-1910W series | `rastertobrother1210` | Without Send Fax |
+| MFC-1919NW | `rastertobrother1210` | Without Send Fax |
+| MFC-7220 | `rastertobrother2030` | Without Send Fax |
+| MFC-7225N | `rastertobrother2030` | Without Send Fax |
+| MFC-7240 | `rastertobrother2130` | Without Send Fax |
+| MFC-7290 | `rastertobrother2130` | Without Send Fax |
+| MFC-7320 | `rastertobrother2140` | Without Send Fax |
+| MFC-7340 | `rastertobrother2140` | Without Send Fax |
+| MFC-7345N | `rastertobrother2140` | Without Send Fax |
+| MFC-7360 | `rastertobrother2130` | Without Send Fax |
+| MFC-7360N | `rastertobrother2130` | Without Send Fax |
+| MFC-7362N | `rastertobrother2130` | Without Send Fax |
+| MFC-7365DN | `rastertobrother2130` | Without Send Fax |
+| MFC-7380 | `rastertobrother2300` | Without Send Fax |
+| MFC-7390 | `rastertobrother2290` | Without Send Fax |
+| MFC-7420 | `rastertobrother2030` | Without Send Fax |
+| MFC-7440N | `rastertobrother2140` | Without Send Fax |
+| MFC-7450 | `rastertobrother2140` | Without Send Fax |
+| MFC-7460DN | `rastertobrother2130` | Without Send Fax |
+| MFC-7470D | `rastertobrother2130` | Without Send Fax |
+| MFC-7480D | `rastertobrother2300` | Without Send Fax |
+| MFC-7490D | `rastertobrother2290` | Without Send Fax |
+| MFC-7820N | `rastertobrother2030` | Without Send Fax |
+| MFC-7840N | `rastertobrother2140` | Without Send Fax |
+| MFC-7840W | `rastertobrother2140` | Without Send Fax |
+| MFC-7860DN | `rastertobrother2130` | Without Send Fax |
+| MFC-7860DW | `rastertobrother2130` | Without Send Fax |
+| MFC-7880DN | `rastertobrother2300` | Without Send Fax |
+| MFC-7889DW | `rastertobrother2300` | Without Send Fax |
+| MFC-7890DN | `rastertobrother2290` | Without Send Fax |
+| MFC-7895DW | `rastertobrother2290` | Without Send Fax |
+| MFC-8370DN | `rastertobrother5340` | Without Send Fax |
+| MFC-8380DN | `rastertobrother5340` | Without Send Fax; not yet run against the original filter |
+| MFC-8460N | `rastertobrother5240` | Without Send Fax |
+| MFC-8480DN | `rastertobrother5340` | Without Send Fax |
+| MFC-8510DN | `rastertobrother5450` | Without Send Fax |
+| MFC-8512DN | `rastertobrother5450` | Without Send Fax |
+| MFC-8515DN | `rastertobrother5450` | Without Send Fax |
+| MFC-8520DN | `rastertobrother5450` | Without Send Fax |
+| MFC-8530DN | `rastertobrother5000` | Without Send Fax |
+| MFC-8535DN | `rastertobrother5000` | Without Send Fax |
+| MFC-8540DN | `rastertobrother5000` | Without Send Fax |
+| MFC-8660DN | `rastertobrother5240` | Without Send Fax |
+| MFC-8670DN | `rastertobrother5240` | Without Send Fax |
+| MFC-8680DN | `rastertobrother5340` | Without Send Fax |
+| MFC-8690DW | `rastertobrother5340` | Without Send Fax |
+| MFC-8710DW | `rastertobrother5450` | Without Send Fax |
+| MFC-8712DW | `rastertobrother5450` | Without Send Fax |
+| MFC-8810DW | `rastertobrother5450` | Without Send Fax |
+| MFC-8860DN | `rastertobrother5240` | Without Send Fax |
+| MFC-8870DW | `rastertobrother5240` | Without Send Fax |
+| MFC-8880DN | `rastertobrother5340` | Without Send Fax |
+| MFC-8890DW | `rastertobrother5340` | Without Send Fax |
+| MFC-8910DW | `rastertobrother5450` | Without Send Fax |
+| MFC-8912DW | `rastertobrother5450` | Without Send Fax |
+| MFC-8950DW | `rastertobrother5450` | Without Send Fax |
+| MFC-8952DW | `rastertobrother5450` | Without Send Fax |
+| MFC-B7700D | `rastertobrother2290` | Without Send Fax |
+| MFC-B7715DW series | `rastertobrother2290` | Without Send Fax |
+| MFC-B7720DN | `rastertobrother2290` | Without Send Fax |
+| MFC-L2680W | `rastertobrother2300` | Without Send Fax |
+| MFC-L2685DW | `rastertobrother2300` | Without Send Fax |
+| MFC-L2690DW | `rastertobrother2290` | Without Send Fax |
+| MFC-L2700D series | `rastertobrother2300` | Without Send Fax |
+| MFC-L2700DN series | `rastertobrother2300` | Without Send Fax |
+| MFC-L2700DW series | `rastertobrother2300` | Without Send Fax |
+| MFC-L2705DW | `rastertobrother2300` | Without Send Fax |
+| MFC-L2707DW | `rastertobrother2300` | Without Send Fax |
+| MFC-L2710DN series | `rastertobrother2290` | Without Send Fax |
+| MFC-L2710DW series | `rastertobrother2290` | Without Send Fax |
+| MFC-L2713DW | `rastertobrother2290` | Without Send Fax |
+| MFC-L2715D series | `rastertobrother2290` | Without Send Fax |
+| MFC-L2715DW series | `rastertobrother2290` | Without Send Fax |
+| MFC-L2717DW | `rastertobrother2290` | Without Send Fax |
+| MFC-L2720DN series | `rastertobrother2300` | Without Send Fax |
+| MFC-L2720DW series | `rastertobrother2300` | Without Send Fax |
+| MFC-L2730DN | `rastertobrother2290` | Without Send Fax |
+| MFC-L2730DW series | `rastertobrother2290` | Without Send Fax |
+| MFC-L2740DW series | `rastertobrother2300` | Without Send Fax |
+| MFC-L2750DW series | `rastertobrother2290` | Without Send Fax |
+| MFC-L2770DW series | `rastertobrother2290` | Without Send Fax |
+| MFC-L5700DN series | `rastertobrother5000` | Without Send Fax |
+| MFC-L5700DW series | `rastertobrother5000` | Without Send Fax |
+| MFC-L5702DW | `rastertobrother5000` | Without Send Fax |
+| MFC-L5750DW series | `rastertobrother5000` | Without Send Fax |
+| MFC-L5755DW series | `rastertobrother5000` | Without Send Fax |
+| MFC-L5800DW series | `rastertobrother5000` | Without Send Fax |
+| MFC-L5802DW | `rastertobrother5000` | Without Send Fax |
+| MFC-L5850DW series | `rastertobrother5000` | Without Send Fax |
+| MFC-L5900DW series | `rastertobrother5000` | Without Send Fax |
+| MFC-L5902DW | `rastertobrother5000` | Without Send Fax |
+| MFC-L6700DW series | `rastertobrother5000` | Without Send Fax |
+| MFC-L6702DW | `rastertobrother5000` | Without Send Fax |
+| MFC-L6750DW series | `rastertobrother5000` | Without Send Fax |
+| MFC-L6800DW series | `rastertobrother5000` | Without Send Fax |
+| MFC-L6900DW series | `rastertobrother5000` | Without Send Fax |
+| MFC-L6902DW | `rastertobrother5000` | Without Send Fax |
+| MFC-P2500 series | `rastertobrother1030` | Without Sleep Time |

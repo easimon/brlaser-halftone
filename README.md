@@ -309,8 +309,8 @@ The evidence is a comparison of the print data the original Brother driver and
 brlaser-screen produce for the same input. **None of these printers has been
 tested physically with this driver.** The ppdc driver template and shared
 filter architecture are set up so that further models can be added. See
-[modelfamilies.md](modelfamilies.md) for the original brlaser model and LUT
-mappings.
+[modelfamilies.md](modelfamilies.md) for the list of all supported models with
+their original filter and support status.
 
 The internal filter name, driver template name and default LUT directory remain
 those of brlaser. Installing this fork can therefore replace an existing brlaser

@@ -7,8 +7,13 @@
 </head>
 <body style="font: 13px -apple-system, sans-serif; line-height: 1.5">
   <h1>Brother printer driver</h1>
-  <p>This package installs a native Apple Silicon printer driver for the Brother
-    DCP-7055W. It requires macOS 12 or later and does not require Rosetta.</p>
+  <p>This package installs a native Apple Silicon printer driver for 289 Brother
+    monochrome laser printers, fax machines and multifunction devices (for example
+    the DCP-7055W, HL-L2370DN, MFC-L2750DW and HL-5340D). It requires macOS 12
+    or later and does not require Rosetta. The list of all supported models is
+    installed as <code>/Library/Printers/brlaser-screen/share/modelfamilies.md</code>.
+    Send Fax and Sleep Time are not offered on the models whose original driver
+    has them.</p>
   <p>Brother's original halftone lookup tables (LUTs) are not included in the
     standard package, and the driver cannot print without them. After the
     installation, extract them from Brother's driver packages as described on
