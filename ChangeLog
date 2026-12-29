@@ -1,5 +1,6 @@
 brlaser-screen (development)
     Code Changes:
+        build-pkg.sh --with-luts SOURCE... runs extract-luts.sh at package time and puts the extracted LUT files into the package (for your own use; the package then contains Brother's tables)
         Remove the in-memory approximations of the six DCP-7055W family-09 LUTs and the brlaser-screen-generate tool: every model needs Brother's LUT files (scripts/lut-extraction/extract-luts.sh), and a missing file is an error that names the extraction script
         The package installs the LUT extraction script, its data file and README in /Library/Printers/brlaser-screen/share/lut-extraction; run from there, extract-luts.sh writes to the installed lut directory by default; the installer's last page and the README give the command
         The tables of the 2140, 2030, 1030, 5240 and 5340 filters are not built in: scripts/lut-extraction/extract-luts.sh cuts them out of Brother's filter programs (88 files with the LUT files of the other families; names <resolution>-<letter><filter>[-old].bin with the letter P, G, C or T for Photo, Graphics, Chart/Graph or Text), and the filter names the missing file

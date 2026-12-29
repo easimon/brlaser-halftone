@@ -22,8 +22,22 @@ SCRIPTS=$(CDPATH='' cd -- "$(dirname "$0")" && pwd -P)
 ROOT=$(dirname "$SCRIPTS")
 OUTPUT=
 UNSIGNED=0
+WITH_LUTS=0
+LUT_SOURCES=
 usage() {
-  echo "Usage: $0 [--output package.pkg] [--unsigned]"
+  cat <<EOF
+Usage: $0 [--output package.pkg] [--unsigned] [--with-luts SOURCE...]
+
+  --output FILE      write the package to FILE (default: dist/brlaser-screen-<version>.pkg)
+  --unsigned         do not sign the package
+  --with-luts        run scripts/lut-extraction/extract-luts.sh while building and put
+                     the extracted LUT files into the package, so that the installed
+                     driver works without the extraction step. Every SOURCE
+                     argument is a Brother driver package (.dmg, .pkg or an unpacked
+                     folder), as for extract-luts.sh; give both packages (1.0.0 and
+                     1.5.0). The resulting package contains Brother's tables: use it
+                     yourself and do not redistribute it.
+EOF
 }
 while [ "$#" -gt 0 ]; do
   case "$1" in
@@ -35,10 +49,32 @@ while [ "$#" -gt 0 ]; do
       shift 2
       ;;
     --unsigned) UNSIGNED=1; shift ;;
+    --with-luts) WITH_LUTS=1; shift ;;
     -h|--help) usage; exit 0 ;;
-    *) usage >&2; exit 1 ;;
+    -*) usage >&2; exit 1 ;;
+    *)
+      [ -n "$1" ] || { echo "build-pkg: empty source path" >&2; exit 1; }
+      LUT_SOURCES="$LUT_SOURCES
+$1"
+      shift
+      ;;
   esac
 done
+if [ "$WITH_LUTS" -eq 1 ] && [ -z "$LUT_SOURCES" ]; then
+  echo "build-pkg: --with-luts needs the Brother driver packages (SOURCE...) to extract from" >&2
+  exit 1
+fi
+if [ "$WITH_LUTS" -eq 0 ] && [ -n "$LUT_SOURCES" ]; then
+  echo "build-pkg: source arguments are only used with --with-luts" >&2
+  exit 1
+fi
+while IFS= read -r source; do
+  [ -z "$source" ] || [ -e "$source" ] || {
+    echo "build-pkg: $source does not exist" >&2; exit 1;
+  }
+done <<EOF
+$LUT_SOURCES
+EOF
 [ "$(uname -s)" = Darwin ] || { echo "build-pkg: macOS is required" >&2; exit 1; }
 
 VERSION=$(sed -n 's/^[[:space:]]*set(BRLASER_VERSION[[:space:]]*"\([^"]*\)").*/\1/p' "$ROOT/CMakeLists.txt")
@@ -82,6 +118,23 @@ DRIVER=/Library/Printers/brlaser-screen
 STAGE="$WORK/root"
 "$SCRIPTS/build-brlaser.sh" "$WORK" "$DRIVER"
 "$SCRIPTS/test-brlaser.sh" "$WORK" "$DRIVER"
+
+if [ "$WITH_LUTS" -eq 1 ]; then
+  # extract-luts.sh exits 0 only if every one of the 12 families was extracted.
+  echo "Extracting Brother's LUTs into the package."
+  set --
+  while IFS= read -r source; do
+    [ -z "$source" ] || set -- "$@" "$source"
+  done <<EOF
+$LUT_SOURCES
+EOF
+  "$SCRIPTS/lut-extraction/extract-luts.sh" -o "$STAGE$DRIVER/lut" "$@"
+  chmod 644 "$STAGE$DRIVER"/lut/*.bin
+  [ "$(ls "$STAGE$DRIVER/lut" | wc -l)" -gt 0 ] || {
+    echo "build-pkg: no LUT files were extracted" >&2; exit 1;
+  }
+  echo "Warning: the package contains Brother's LUT files; do not redistribute it." >&2
+fi
 
 xattr -cr "$STAGE"
 find "$STAGE" -name '._*' -type f -delete

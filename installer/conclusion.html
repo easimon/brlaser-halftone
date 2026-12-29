@@ -11,8 +11,11 @@
     Brother printer. Under <strong>Use</strong>, choose <strong>Select
     Software</strong> and select the entry for your model marked
     <strong>brlaser-screen</strong>. Existing queues still use their current driver.</p>
-  <p>Brother's halftone tables (LUTs) are not included. Most models need them.
-    Download the two Brother driver packages (see
+  <p>Brother's halftone tables (LUTs) are not included in the standard package.
+    Most models need them. If <code>/Library/Printers/brlaser-screen/lut</code>
+    already contains <code>.bin</code> files (a package built with them), you are
+    done. Otherwise
+    download the two Brother driver packages (see
     <code>/Library/Printers/brlaser-screen/share/lut-extraction/README.md</code>)
     and run in Terminal:</p>
   <pre>sudo /Library/Printers/brlaser-screen/share/lut-extraction/extract-luts.sh \

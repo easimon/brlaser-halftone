@@ -567,17 +567,34 @@ uncompressed in `build/ppd/` for inspection. Use `--output /path/to/name.pkg`
 to choose another output. A successful build replaces any existing package
 at that path. The package targets
 Apple Silicon and macOS 12 or later. It includes the corresponding source and
-license, never any of Brother's LUT files.
+license, and by default none of Brother's LUT files.
+
+To build a package for your own use that already contains the tables, give
+`--with-luts` and the two Brother driver packages (the same sources as for
+[extract-luts.sh](scripts/lut-extraction/README.md)):
+
+```sh
+./scripts/build-pkg.sh --with-luts \
+    ~/Downloads/Brother_PrinterDrivers_MonochromeLaser_1_0_0.dmg \
+    ~/Downloads/Brother_PrinterDrivers_MonochromeLaser_1_5_0.dmg
+```
+
+The build runs `extract-luts.sh` into the staged `lut` directory and stops if
+any family fails; the 88 files then install to
+`/Library/Printers/brlaser-screen/lut`. Such a package contains Brother's
+tables: do not distribute it.
 The [installer resources](installer/) provide the welcome and conclusion pages.
 
-The package installs its filter, an empty `lut` directory and the LUT
+The package installs its filter, an empty `lut` directory (unless built with
+`--with-luts`) and the LUT
 extraction script (`share/lut-extraction/`) under
 `/Library/Printers/brlaser-screen` and its PPDs under
 `/Library/Printers/PPDs/Contents/Resources`. This is separate
 from the ordinary brlaser installation and does not change existing queues or
 remove other drivers. After installation, add a printer in Printers & Scanners
 and select the brlaser-screen PPD; update existing queues manually if desired.
-Brother's LUT files are not installed, so no model can print until they are
+Unless the package was built with `--with-luts`, Brother's LUT files are not
+installed, so no model can print until they are
 extracted. Run
 `sudo /Library/Printers/brlaser-screen/share/lut-extraction/extract-luts.sh`
 with the two Brother driver packages (see the README in that folder): it
