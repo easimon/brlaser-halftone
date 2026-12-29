@@ -20,7 +20,7 @@ EXTRACTION="$WORK/root$DRIVER/share/lut-extraction"
 }
 [ -d "$WORK/root$DRIVER/lut" ] || { echo "test-brlaser: the lut directory is not staged" >&2; exit 1; }
 
-set -- "$PPD_DIR"/brlaser-screen-*.ppd.gz
+set -- "$PPD_DIR"/brlaser-halftone-*.ppd.gz
 [ -f "$1" ] || { echo "test-brlaser: no staged PPDs found" >&2; exit 1; }
 for ppd in "$@"; do
   gzip -dc "$ppd" > "$WORK/test-staged.ppd"

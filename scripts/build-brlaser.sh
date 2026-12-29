@@ -30,14 +30,14 @@ cmake --build "$W/build" --parallel "$(sysctl -n hw.ncpu 2>/dev/null || echo 2)"
 mkdir -p "$OUT/libexec" "$OUT/share" "$OUT/lut" "$PPD_DIR" "$BUILD_PPD_DIR"
 install -m 755 "$W/build/rastertobrlaser" "$OUT/libexec/"
 ppd_fixup() {
-  sed -e 's#, using Owl-Maintain/brlaser v#, using brlaser-screen v#' \
+  sed -e 's#, using Owl-Maintain/brlaser v#, using brlaser-halftone v#' \
       -e "s#33 rastertobrlaser#33 $DRIVER/libexec/rastertobrlaser#" "$1"
 }
 for p in "$W"/all/*.ppd; do
   [ -f "$p" ] || { echo "build-brlaser: ppdc generated no PPDs" >&2; exit 1; }
   ID=$(basename "$p" .ppd)
-  ppd_fixup "$p" > "$BUILD_PPD_DIR/brlaser-screen-$ID.ppd"
-  gzip -n -c "$BUILD_PPD_DIR/brlaser-screen-$ID.ppd" > "$PPD_DIR/brlaser-screen-$ID.ppd.gz"
+  ppd_fixup "$p" > "$BUILD_PPD_DIR/brlaser-halftone-$ID.ppd"
+  gzip -n -c "$BUILD_PPD_DIR/brlaser-halftone-$ID.ppd" > "$PPD_DIR/brlaser-halftone-$ID.ppd.gz"
 done
 
 # The extraction script and its data file, to get Brother's LUTs from the driver
@@ -51,8 +51,8 @@ install -m 644 "$ROOT/scripts/lut-extraction/lut-locations.txt" "$ROOT/scripts/l
 cp "$ROOT/COPYING" "$OUT/share/COPYING"
 cp "$ROOT/COPYRIGHT.md" "$OUT/share/COPYRIGHT.md"
 cp "$ROOT/SUPPORTED-MODELS.md" "$OUT/share/SUPPORTED-MODELS.md"
-tar -czf "$OUT/share/brlaser-screen-source.tar.gz" -C "$ROOT" \
+tar -czf "$OUT/share/brlaser-halftone-source.tar.gz" -C "$ROOT" \
   CMakeLists.txt config.h.in brlaser.drv.in brlaser-models COPYING COPYRIGHT.md README.md ChangeLog \
   SUPPORTED-MODELS.md supported-models.csv installer scripts src test tools
 
-echo "done -> $OUT (brlaser-screen)"
+echo "done -> $OUT (brlaser-halftone)"

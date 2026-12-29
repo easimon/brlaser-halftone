@@ -1,12 +1,13 @@
-# brlaser-screen
+# brlaser-halftone
 
-brlaser-screen is a CUPS driver for Brother monochrome laser printers, fax
-machines and multifunction devices on macOS. It is a fork of
+brlaser-halftone (formerly brlaser-screen) is a CUPS driver for Brother
+monochrome laser printers, fax machines and multifunction devices on macOS. It
+is a fork of
 [brlaser](https://github.com/pdewacht/brlaser) by Peter De Wachter, which
 provides the `rastertobrlaser` filter: it converts CUPS raster data into
 Brother's page description language and sends it to the printer.
 
-What brlaser-screen adds:
+What brlaser-halftone adds:
 
 - **Halftoning in the filter.** The PPDs request an 8-bit grayscale raster and
   the filter converts it to 1 bit itself, with the halftone tables (LUTs) of
@@ -23,15 +24,15 @@ What brlaser-screen adds:
 
 ## Platform
 
-brlaser-screen is built for macOS (Apple Silicon, macOS 12 or later) and tested
-only there. The build scripts, the installer, the LUT extraction and parts of
-the test suite use macOS tools and paths. Whether it builds or works on other
-operating systems is unknown and unsupported.
+brlaser-halftone is built for macOS (Apple Silicon, macOS 12 or later) and
+tested only there. The build scripts, the installer, the LUT extraction and
+parts of the test suite use macOS tools and paths. Whether it builds or works
+on other operating systems is unknown and unsupported.
 
 ## Status and limits
 
 The evidence for every model is a comparison of the print data that Brother's
-original driver and brlaser-screen produce for the same input. **None of the
+original driver and brlaser-halftone produce for the same input. **None of the
 printers has been tested physically with this driver.**
 
 Not supported for any model (features of the original driver):
@@ -56,8 +57,8 @@ your own computer; see its README for the download links. A job for which a
 LUT file is missing fails with an error that names the file.
 
 The package installs the filter's LUT directory as
-`/Library/Printers/brlaser-screen/lut`. For a source build the directory is set
-with `-DBRLASER_LUT_DIR=/absolute/path` at configure time. The files must be
+`/Library/Printers/brlaser-halftone/lut`. For a source build the directory is
+set with `-DBRLASER_LUT_DIR=/absolute/path` at configure time. The files must be
 readable by the CUPS filter. To look at a LUT, run
 `python3 tools/lut-to-png.py /path/to/lut.bin thresholds.png`.
 
@@ -101,11 +102,11 @@ installs separately.
 [build-brlaser.sh](scripts/build-brlaser.sh) builds the filter for arm64 from
 the local source tree (no download) and stages the payload;
 [test-brlaser.sh](scripts/test-brlaser.sh) runs the tests and checks the staged
-PPDs. The result is `dist/brlaser-screen-<version>.pkg` (replacing an existing
+PPDs. The result is `dist/brlaser-halftone-<version>.pkg` (replacing an existing
 file), and the uncompressed PPDs are left in `build/ppd/`. The package installs
 the filter, an empty `lut` directory, the LUT extraction script
 (`share/lut-extraction/`), `SUPPORTED-MODELS.md`, `COPYING` and `COPYRIGHT.md`
-under `/Library/Printers/brlaser-screen`, the PPDs under
+under `/Library/Printers/brlaser-halftone`, the PPDs under
 `/Library/Printers/PPDs/Contents/Resources`, and the corresponding source
 archive. Existing queues and other drivers are not changed.
 
@@ -113,7 +114,7 @@ archive. Existing queues and other drivers are not changed.
 tables. After installing it, extract them with the installed script:
 
 ```sh
-sudo /Library/Printers/brlaser-screen/share/lut-extraction/extract-luts.sh \
+sudo /Library/Printers/brlaser-halftone/share/lut-extraction/extract-luts.sh \
     ~/Downloads/Brother_PrinterDrivers_MonochromeLaser_1_0_0.dmg \
     ~/Downloads/Brother_PrinterDrivers_MonochromeLaser_1_5_0.dmg
 ```
@@ -131,7 +132,7 @@ The build stops if a family cannot be extracted. Such a package contains
 Brother's tables: do not distribute it.
 
 After the installation, add the printer in Printers & Scanners and choose the
-brlaser-screen driver (Use: Select Software). Existing queues keep their own
+brlaser-halftone driver (Use: Select Software). Existing queues keep their own
 copy of the PPD and have to be re-added to use a newer one.
 
 ## Signing and notarization
@@ -161,7 +162,7 @@ package.
 
 ## Copyright and license
 
-brlaser-screen is a fork of brlaser by Peter De Wachter and the brlaser
+brlaser-halftone is a fork of brlaser by Peter De Wachter and the brlaser
 contributors, extended by Markus Dobel with the assistance of GitHub Copilot.
 It is free software under the GNU General Public License, version 2 or later
 (see [COPYING](COPYING)). See [COPYRIGHT.md](COPYRIGHT.md) for the authors, the

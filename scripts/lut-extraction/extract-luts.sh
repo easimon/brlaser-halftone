@@ -39,7 +39,7 @@ folder). The families are tried in every source in turn: the package versions
 1.0.0 and 1.5.0 together contain all of them, each one alone does not.
 
   -o DIR  write the files to DIR (default: the lut directory of the installed
-          driver, /Library/Printers/brlaser-screen/lut, if this script is the
+          driver, /Library/Printers/brlaser-halftone/lut, if this script is the
           installed copy in its share/lut-extraction folder, otherwise ./lut;
           created if needed)
   -f      overwrite files in DIR that differ from the extracted ones

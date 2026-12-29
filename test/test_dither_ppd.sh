@@ -12,7 +12,7 @@ FILTER=$3
 LUTDIR=$4
 FIXTURE=$5
 DECODER=$6
-T=$(mktemp -d "${TMPDIR:-/tmp}/brlaser-screen-ppd.XXXXXX")
+T=$(mktemp -d "${TMPDIR:-/tmp}/brlaser-halftone-ppd.XXXXXX")
 created_luts=0
 cleanup() {
   result=$?

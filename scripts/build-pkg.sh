@@ -17,7 +17,7 @@ usage() {
   cat <<EOF
 Usage: $0 [--output package.pkg] [--unsigned] [--with-luts SOURCE...]
 
-  --output FILE      write the package to FILE (default: dist/brlaser-screen-<version>.pkg)
+  --output FILE      write the package to FILE (default: dist/brlaser-halftone-<version>.pkg)
   --unsigned         do not sign the package
   --with-luts        run scripts/lut-extraction/extract-luts.sh while building and put
                      the extracted LUT files into the package, so that the installed
@@ -71,7 +71,7 @@ case "$VERSION" in
   ''|*[!a-zA-Z0-9._+-]*) echo "build-pkg: invalid BRLASER_VERSION" >&2; exit 1 ;;
 esac
 if [ -z "$OUTPUT" ]; then
-  OUTPUT="$ROOT/dist/brlaser-screen-$VERSION.pkg"
+  OUTPUT="$ROOT/dist/brlaser-halftone-$VERSION.pkg"
 fi
 case "$OUTPUT" in
   *.pkg) ;;
@@ -101,9 +101,9 @@ if [ "$UNSIGNED" -eq 0 ]; then
   fi
 fi
 
-WORK=$(mktemp -d "${TMPDIR:-/tmp}/brlaser-screen-package.XXXXXX")
+WORK=$(mktemp -d "${TMPDIR:-/tmp}/brlaser-halftone-package.XXXXXX")
 trap 'rm -rf "$WORK"' EXIT
-DRIVER=/Library/Printers/brlaser-screen
+DRIVER=/Library/Printers/brlaser-halftone
 STAGE="$WORK/root"
 "$SCRIPTS/build-brlaser.sh" "$WORK" "$DRIVER"
 "$SCRIPTS/test-brlaser.sh" "$WORK" "$DRIVER"
@@ -139,7 +139,7 @@ for binary in "$STAGE$DRIVER"/libexec/*; do
   codesign --verify "$binary"
 done
 
-pkgbuild --root "$STAGE" --install-location / --identifier org.brlaser-screen.driver \
+pkgbuild --root "$STAGE" --install-location / --identifier click.dobel.brlaser-halftone \
   --version "$VERSION" "$WORK/component.pkg"
 sed "s/@VER@/$VERSION/g" "$ROOT/installer/distribution.xml" > "$WORK/distribution.xml"
 productbuild --distribution "$WORK/distribution.xml" --resources "$ROOT/installer" \

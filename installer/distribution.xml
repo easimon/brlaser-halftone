@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <installer-gui-script minSpecVersion="2">
-  <title>brlaser-screen</title>
+  <title>brlaser-halftone</title>
   <options customize="never" require-scripts="false" hostArchitectures="arm64"/>
   <domains enable_localSystem="true"/>
   <volume-check script="true">
@@ -9,6 +9,6 @@
   <welcome file="welcome.html" mime-type="text/html"/>
   <conclusion file="conclusion.html" mime-type="text/html"/>
   <choices-outline><line choice="driver"/></choices-outline>
-  <choice id="driver" title="brlaser-screen"><pkg-ref id="org.brlaser-screen.driver"/></choice>
-  <pkg-ref id="org.brlaser-screen.driver" version="@VER@" onConclusion="none">component.pkg</pkg-ref>
+  <choice id="driver" title="brlaser-halftone"><pkg-ref id="click.dobel.brlaser-halftone"/></choice>
+  <pkg-ref id="click.dobel.brlaser-halftone" version="@VER@" onConclusion="none">component.pkg</pkg-ref>
 </installer-gui-script>

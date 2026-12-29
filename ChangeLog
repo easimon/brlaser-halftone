@@ -1,12 +1,13 @@
-brlaser-screen (development)
+brlaser-halftone (development)
     Code Changes:
+        Rename the project from brlaser-screen to brlaser-halftone: package identifier click.dobel.brlaser-halftone, install folder /Library/Printers/brlaser-halftone, PPD file names brlaser-halftone-*.ppd.gz, package file brlaser-halftone-<version>.pkg; queues made from the old package must be re-added
         Rewrite the README: heritage and additions, macOS focus, global limits, requirements, build, test and package instructions, signing and notarization; the model table and the per-family sections are replaced by SUPPORTED-MODELS.md
         Replace the long license block of every source file by a short SPDX header (GPL-2.0-or-later) with the copyright lines of the brlaser contributors and Markus Dobel and a pointer to the new COPYRIGHT.md, which lists the authors, the assistance of GitHub Copilot, third-party code and a note about Brother; it is installed in share/ and part of the source archive
         Add the MFC-8380DN (rastertobrother5340; same PPD as the HL-5340D series; without Send Fax)
         SUPPORTED-MODELS.md lists all supported models with their original rastertobrother filter and support status and is installed in share/; it is generated from supported-models.csv by scripts/generate-supported-models.py, and a ctest test checks that the two agree; the installer's welcome page names the supported models instead of the DCP-7055W only
         build-pkg.sh --with-luts SOURCE... runs extract-luts.sh at package time and puts the extracted LUT files into the package (for your own use; the package then contains Brother's tables)
-        Remove the in-memory approximations of the six DCP-7055W family-09 LUTs and the brlaser-screen-generate tool: every model needs Brother's LUT files (scripts/lut-extraction/extract-luts.sh), and a missing file is an error that names the extraction script
-        The package installs the LUT extraction script, its data file and README in /Library/Printers/brlaser-screen/share/lut-extraction; run from there, extract-luts.sh writes to the installed lut directory by default; the installer's last page and the README give the command
+        Remove the in-memory approximations of the six DCP-7055W family-09 LUTs and the brlaser-halftone-generate tool: every model needs Brother's LUT files (scripts/lut-extraction/extract-luts.sh), and a missing file is an error that names the extraction script
+        The package installs the LUT extraction script, its data file and README in /Library/Printers/brlaser-halftone/share/lut-extraction; run from there, extract-luts.sh writes to the installed lut directory by default; the installer's last page and the README give the command
         The tables of the 2140, 2030, 1030, 5240 and 5340 filters are not built in: scripts/lut-extraction/extract-luts.sh cuts them out of Brother's filter programs (88 files with the LUT files of the other families; names <resolution>-<letter><filter>[-old].bin with the letter P, G, C or T for Photo, Graphics, Chart/Graph or Text), and the filter names the missing file
         Add the HL-1650_1670N series (rastertobrother1030; same PPD as the HL-5070DN series; without Sleep Time)
         Add the HL-1850_1870N series (rastertobrother1030; same PPD as the HL-5070DN series; without Sleep Time)
@@ -310,7 +311,7 @@ brlaser-screen (development)
         Generate the six DCP-7055W family-09 LUTs in memory when the LUT file does not exist
         Restrict generated PPDs to the DCP-7055W
         Record prior model and LUT mappings in modelfamilies.md
-        Add a standalone Apple Silicon macOS installer package build; it never bundles LUTs (users copy them to /Library/Printers/brlaser-screen/lut)
+        Add a standalone Apple Silicon macOS installer package build; it never bundles LUTs (users copy them to /Library/Printers/brlaser-halftone/lut)
         Add Improvement Settings and Reduce Ghosting options
         Use the original Brother media type labels and PJL values
         Rename the halftoning option label to Graphics Quality

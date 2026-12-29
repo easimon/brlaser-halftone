@@ -14,7 +14,7 @@ typedef std::vector<uint8_t> vec;
 class lut_fixture {
  public:
   explicit lut_fixture(const vec &contents) {
-    char name[] = "/tmp/brlaser-screen-test.XXXXXX";
+    char name[] = "/tmp/brlaser-halftone-test.XXXXXX";
     int fd = mkstemp(name);
     if (fd < 0) throw std::runtime_error("mkstemp failed");
     path = name;
@@ -133,8 +133,8 @@ const lest::test specification[] = {
   [] {
     vec data = valid_lut();
     std::string error;
-    EXPECT(!ditherer::load("/nonexistent-brlaser-screen-test", error));
-    EXPECT(error.find("/nonexistent-brlaser-screen-test") != std::string::npos);
+    EXPECT(!ditherer::load("/nonexistent-brlaser-halftone-test", error));
+    EXPECT(error.find("/nonexistent-brlaser-halftone-test") != std::string::npos);
     data[0] = 'X';
     lut_fixture bad_header(data);
     EXPECT(!ditherer::load(bad_header.path, error));

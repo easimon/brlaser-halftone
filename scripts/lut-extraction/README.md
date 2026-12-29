@@ -1,9 +1,10 @@
 # LUT extraction
 
-brlaser-screen dithers the gray raster itself, with halftone tables (LUTs) of
-Brother's original driver. This folder contains scripts that take these tables
-out of Brother's driver package on your own computer, so that no LUT has to be
-shipped with brlaser-screen. The scripts are plain Bash and standard tools.
+brlaser-halftone dithers the gray raster itself, with halftone tables (LUTs)
+of Brother's original driver. This folder contains scripts that take these
+tables out of Brother's driver package on your own computer, so that no LUT
+has to be shipped with brlaser-halftone. The scripts are plain Bash and
+standard tools.
 
 ## Getting the driver packages
 
@@ -27,11 +28,11 @@ cd scripts/lut-extraction
 ```
 
 The files are written to the folder given with `-o`. The copy that the
-installer puts into `/Library/Printers/brlaser-screen/share/lut-extraction/`
+installer puts into `/Library/Printers/brlaser-halftone/share/lut-extraction/`
 writes to the LUT directory of the installed driver by default:
 
 ```sh
-sudo /Library/Printers/brlaser-screen/share/lut-extraction/extract-luts.sh \
+sudo /Library/Printers/brlaser-halftone/share/lut-extraction/extract-luts.sh \
     ~/Downloads/Brother_PrinterDrivers_MonochromeLaser_1_0_0.dmg \
     ~/Downloads/Brother_PrinterDrivers_MonochromeLaser_1_5_0.dmg
 ```
@@ -40,8 +41,8 @@ From a source tree, copy the files to the LUT directory of the filter and make
 sure CUPS can read them:
 
 ```sh
-sudo cp /tmp/lut/*.bin /Library/Printers/brlaser-screen/lut/
-sudo chmod 644 /Library/Printers/brlaser-screen/lut/*.bin
+sudo cp /tmp/lut/*.bin /Library/Printers/brlaser-halftone/lut/
+sudo chmod 644 /Library/Printers/brlaser-halftone/lut/*.bin
 ```
 
 ## Checking that it worked

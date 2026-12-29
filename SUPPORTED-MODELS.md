@@ -1,8 +1,8 @@
 # Supported models
 
-Every model that brlaser-screen offers (289 models), with the filter of
+Every model that brlaser-halftone offers (289 models), with the filter of
 Brother's original driver that prints it and the support status. The
-brlaser-screen filter produces the same print data as the original filter for
+brlaser-halftone filter produces the same print data as the original filter for
 every model (compared on captured printer jobs; no printer was used), so the
 filter name tells which original driver a model is equivalent to.
 
@@ -11,7 +11,7 @@ Support status:
 - **Full**: the model offers every option of its original PPD.
 - Otherwise the options of the original that the model does not offer are
   named; each links to a footnote at the end of this file that explains the
-  feature. They are not implemented in brlaser-screen yet.
+  feature. They are not implemented in brlaser-halftone yet.
 
 Not supported for any model: custom page sizes and skipping blank pages. The
 original filters of the 730 (53 models) and mode9 (1 model) families are not
@@ -313,8 +313,8 @@ This table is generated from `supported-models.csv` by
 | MFC-L6902DW | `rastertobrother5000` | Without Send Fax[^send-fax] |
 | MFC-P2500 series | `rastertobrother1030` | Without Sleep Time[^sleep-time] |
 
-[^send-fax]: **Send Fax** (`BROutput`): the original driver of fax and multifunction models offers *Send Fax* next to *Off* in the print dialog. With it the document is not printed but sent as a fax by the machine, and the filter then requests a 200 dpi 1-bit raster, the resolution of the fax path. brlaser-screen only prints: the option is not offered, so faxing from the macOS print dialog is not possible (faxing at the machine itself is not affected). Not implemented yet.
+[^send-fax]: **Send Fax** (`BROutput`): the original driver of fax and multifunction models offers *Send Fax* next to *Off* in the print dialog. With it the document is not printed but sent as a fax by the machine, and the filter then requests a 200 dpi 1-bit raster, the resolution of the fax path. brlaser-halftone only prints: the option is not offered, so faxing from the macOS print dialog is not possible (faxing at the machine itself is not affected). Not implemented yet.
 
-[^sleep-time]: **Sleep Time** (`BRSleepTime`): the original driver of these models offers *Printer Default* or a number of minutes (the range depends on the filter, between 0 and 210) after which the printer goes to sleep, and sends it with the job (`@PJL SET AUTOSLEEP` and `TIMEOUTSLEEP`). brlaser-screen does not offer the option, so the printer keeps its own sleep setting; printing is not affected. Not implemented yet.
+[^sleep-time]: **Sleep Time** (`BRSleepTime`): the original driver of these models offers *Printer Default* or a number of minutes (the range depends on the filter, between 0 and 210) after which the printer goes to sleep, and sends it with the job (`@PJL SET AUTOSLEEP` and `TIMEOUTSLEEP`). brlaser-halftone does not offer the option, so the printer keeps its own sleep setting; printing is not affected. Not implemented yet.
 
-[^hq-duplex]: **HQ 1200 with two-sided printing**: for the HL-2240D the original filter, which has the model name built in, sends the back side of each sheet first and adds `@PJL SET DXBACKSIDEFIRSTSENDMODE = ON` and `@PJL SET PCLCONPULSORYFFIGNOREMODE = ON` (probably because of the small printer memory). brlaser-screen does not do this, so its PPD does not allow *HQ 1200* together with *Two-Sided Printing*; every other combination prints identically to the original.
+[^hq-duplex]: **HQ 1200 with two-sided printing**: for the HL-2240D the original filter, which has the model name built in, sends the back side of each sheet first and adds `@PJL SET DXBACKSIDEFIRSTSENDMODE = ON` and `@PJL SET PCLCONPULSORYFFIGNOREMODE = ON` (probably because of the small printer memory). brlaser-halftone does not do this, so its PPD does not allow *HQ 1200* together with *Two-Sided Printing*; every other combination prints identically to the original.
