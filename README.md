@@ -1,206 +1,169 @@
-brlaser: Brother laser printer driver
-=====================================
+# brlaser-halftone
 
-brlaser is an open-source CUPS driver designed specifically for Brother monochrome laser printers and multi-function devices.
+brlaser-halftone (formerly brlaser-screen) is a CUPS driver for Brother
+monochrome laser printers, fax machines and multifunction devices on macOS. It
+is a fork of
+[brlaser](https://github.com/pdewacht/brlaser) by Peter De Wachter, which
+provides the `rastertobrlaser` filter: it converts CUPS raster data into
+Brother's page description language and sends it to the printer.
 
-While most Brother printers can use standard printer languages like PCL or PostScript, some models do not. If you have a monochrome Brother laser printer (or multi-function device) and the other open-source drivers are not working, brlaser might be able to help. Additionally, there have been reports of some non-Brother printers working with this driver.
+What brlaser-halftone adds:
 
-The software is released under the GNU General Public License, which grants the right to freely use, distribute, and modify the program without requiring any permission from the software's author or any fees.
+- **Halftoning in the filter.** The PPDs request an 8-bit grayscale raster and
+  the filter converts it to 1 bit itself, with the halftone tables (LUTs) of
+  Brother's original macOS drivers, instead of relying on the dithering of the
+  macOS `cgpdftoraster` filter, which prints very dark on some models.
+  Graphics and Text halftones, resolutions up to HQ 1200 and the 300x600 dpi
+  mode of the newer models follow the original drivers.
+- **Many models.** [SUPPORTED-MODELS.md](SUPPORTED-MODELS.md) lists all
+  supported models with the original `rastertobrother` filter each one
+  corresponds to. The PPDs, options and print data were checked against
+  Brother's original macOS filters (see [Status](#status-and-limits)).
+- A macOS installer package, and scripts that take Brother's LUT files out of
+  Brother's own driver packages on your computer.
 
+## Platform
 
-Supported Printers
-------------------
-This driver only supports Monochrome Laser Printers, any other printer types (e.g. Color Laser or InkJet) will not work with this driver.
+brlaser-halftone is built for macOS (Apple Silicon, macOS 12 or later) and
+tested only there. The build scripts, the installer, the LUT extraction and
+parts of the test suite use macOS tools and paths. Whether it builds or works
+on other operating systems is unknown and unsupported.
 
-The following printers have been reported to work with this driver:
+## Status and limits
 
-* Brother DCP-1510 series
-* Brother DCP-1600 series
-* Brother DCP-1610W series
-* Brother DCP-7010
-* Brother DCP-7020
-* Brother DCP-7030
-* Brother DCP-7040
-* Brother DCP-7055
-* Brother DCP-7055W
-* Brother DCP-7060D
-* Brother DCP-7065DN
-* Brother DCP-7070DW
-* Brother DCP-7080
-* Brother DCP-7080D
-* Brother DCP-8065DN
-* Brother DCP-B7500D series
-* Brother DCP-L2500D series
-* Brother DCP-L2510D series
-* Brother DCP-L2520D series
-* Brother DCP-L2520DW series
-* Brother DCP-L2537DW
-* Brother DCP-L2540DW series
-* Brother DCP-L2550DW series
-* Brother DCP-L2560DW series
-* Brother FAX-2820
-* Brother FAX-2840
-* Brother HL-1110 series
-* Brother HL-1200 series
-* Brother HL-1210W series
-* Brother HL-1430 series
-* Brother HL-2030 series
-* Brother HL-2130 series
-* Brother HL-2140 series
-* Brother HL-2150N
-* Brother HL-2220 series
-* Brother HL-2230 series
-* Brother HL-2240 series
-* Brother HL-2240D series
-* Brother HL-2250DN series
-* Brother HL-2260
-* Brother HL-2260D
-* Brother HL-2270DW series
-* Brother HL-2280DW
-* Brother HL-5030 series
-* Brother HL-5040 series
-* Brother HL-5140 series
-* Brother HL-5250DN series
-* Brother HL-5350DN series
-* Brother HL-5370DW series
-* Brother HL-5450DN series
-* Brother HL-L1232W
-* Brother HL-L2300D series
-* Brother HL-L2305 series
-* Brother HL-L2310D series
-* Brother HL-L2320D series
-* Brother HL-L2325DW
-* Brother HL-L2335D series
-* Brother HL-L2340D series
-* Brother HL-L2350DW series
-* Brother HL-L2360D series
-* Brother HL-L2370DN series
-* Brother HL-L2375DW series
-* Brother HL-L2380DW series
-* Brother HL-L2390DW
-* Brother HL-L2400D
-* Brother HL-L2400DW
-* Brother HL-L2400DWE
-* Brother HL-L2402D
-* Brother HL-L2405W
-* Brother HL-L2440DW
-* Brother HL-L2460DW
-* Brother HL-L2480DW
-* Brother HL-L5000D series
-* Brother MFC-1810 series
-* Brother MFC-1910W series
-* Brother MFC-7240
-* Brother MFC-7320
-* Brother MFC-7340
-* Brother MFC-7360N
-* Brother MFC-7365DN
-* Brother MFC-7420
-* Brother MFC-7440N
-* Brother MFC-7460DN
-* Brother MFC-7860DW
-* Brother MFC-8440
-* Brother MFC-8710DW
-* Brother MFC-8860DN
-* Brother MFC-9160
-* Brother MFC-L2685DW
-* Brother MFC-L2690DW
-* Brother MFC-L2700DN series
-* Brother MFC-L2700DW series
-* Brother MFC-L2710DN series
-* Brother MFC-L2710DW series
-* Brother MFC-L2740DW series
-* Brother MFC-L2750DW series
-* Brother MFC-L2800DW
-* Brother MFC-L5800DW series
-* Fuji Xerox DocuPrint P265 dw
-* Lenovo LJ2650DN
+The evidence for every model is a comparison of the print data that Brother's
+original driver and brlaser-halftone produce for the same input. **None of the
+printers has been tested physically with this driver.**
 
-**Note**:
-Some operating systems may not immediately update the driver they provide. This can cause supported printers to be missing from your system, or fixed bugs/issues to still be present on your installation.
+Not supported for any model (features of the original driver):
 
+- Skipping blank pages
+- Custom page sizes
 
-Installation
-------------
+Not supported at all: the printers of Brother's `rastertobrother730` and
+`mode9` filters.
 
-Most Linux and BSD operating systems already ship this driver. This is the case for at least Debian, Ubuntu, Raspbian, Fedora, openSUSE, Arch Linux, Gentoo, NixOS and Guix.
+Some models also lack individual options of their original driver, such as
+Send Fax or Sleep Time. [SUPPORTED-MODELS.md](SUPPORTED-MODELS.md) lists the
+limits per model.
 
-Look for a package named ``printer-driver-brlaser`` or ``brother-brlaser``.
+## Halftone tables (LUTs)
 
-You'll also need ``Ghostscript``, in case that's not installed automatically.
+The filter needs Brother's LUT files. They are not part of this repository.
+[scripts/lut-extraction/](scripts/lut-extraction/README.md) contains a script
+that extracts all of them (88 files) from the two Brother driver packages
+(`Brother_PrinterDrivers_MonochromeLaser_1_0_0.dmg` and `..._1_5_0.dmg`) on
+your own computer; see its README for the download links. A job for which a
+LUT file is missing fails with an error that names the file.
 
-Once brlaser is installed, you can add your printer using the usual CUPS interface.
+The package installs the filter's LUT directory as
+`/Library/Printers/brlaser-halftone/lut`. For a source build the directory is
+set with `-DBRLASER_LUT_DIR=/absolute/path` at configure time. The files must be
+readable by the CUPS filter. To look at a LUT, run
+`python3 tools/lut-to-png.py /path/to/lut.bin thresholds.png`.
 
+## Building and testing
 
-Testing Other Printers
-----------------------
+Requirements on macOS:
 
-If your printer is not officially supported, please select either the ``Owl-Maintain/brlaser Test Driver`` or the ``Owl-Maintain/brlaser Test Driver Duplex`` to test if the driver works with your printer.
+- Xcode Command Line Tools (`xcode-select --install`): the C++11 compiler, the
+  CUPS headers and tools (`cups-config`, `ppdc`, `cupstestppd`, the
+  `cgpdftoraster` filter used by the tests) and the packaging tools
+  (`codesign`, `pkgbuild`, `productbuild`, `productsign`, `lipo`, `xcrun`).
+- [CMake](https://cmake.org) 3.10 or later, for example `brew install cmake`.
+- Python 3, for the model list check and the LUT image test. The Command Line
+  Tools include it; the tests that need it are skipped if it is missing.
+- For the LUT extraction: Bash and the standard tools (`find`, `dd`, `tr`,
+  `cmp`, `cp`, `head`, `cut`, `grep`, `shasum`) and `hdiutil` and `pkgutil`
+  (both part of macOS), or `7z` (for example from Homebrew) instead.
 
-If you are able to successfully print, please submit a compatibility report by opening a new issue on GitHub and selecting "**Report Compatible Printer**".
+```sh
+cmake -S . -B build
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+```
 
-Next, with your printer powered on, connect it to your computer via _USB_ or obtain your printer's _IP address_.
+The tests cover the BR encoder, the dithering, the PPDs (compiled with `ppdc`
+and run through `cgpdftoraster` and the filter) and the list of supported
+models.
 
-**For USB-connected printers:**
-- Run the following command:
+`cmake --install build` installs the filter under the CUPS directories. The
+filter name, the driver template name and the default LUT directory are those
+of brlaser, so a source install can replace an existing brlaser installation;
+review your installation and printer queues first. The installer package below
+installs separately.
 
-   ``sudo lpinfo --include-schemes usb -l -v``
+## Building the installer package
 
-- Example of output:
-   ```
-   Device: uri = usb://Brother/HL-2270DW%20series?serial=000000000000
-           class = direct
-           info = Brother HL-2270DW series
-           make-and-model = Brother HL-2270DW series
-           device-id = MFG:Brother;CMD:PJL,PCL,PCLXL;MDL:HL-2270DW series;CLS:PRINTER;CID:Brother Laser Type1;
-           location =
-   ```
+```sh
+./scripts/build-pkg.sh [--output /path/to/name.pkg] [--unsigned]
+```
 
-**For network printers:**
-- Run the following command:
+[build-brlaser.sh](scripts/build-brlaser.sh) builds the filter for arm64 from
+the local source tree (no download) and stages the payload;
+[test-brlaser.sh](scripts/test-brlaser.sh) runs the tests and checks the staged
+PPDs. The result is `dist/brlaser-halftone-<version>.pkg` (replacing an existing
+file), and the uncompressed PPDs are left in `build/ppd/`. The package installs
+the filter, an empty `lut` directory, the LUT extraction script
+(`share/lut-extraction/`), `SUPPORTED-MODELS.md`, `COPYING` and `COPYRIGHT.md`
+under `/Library/Printers/brlaser-halftone`, the PPDs under
+`/Library/Printers/PPDs/Contents/Resources`, and the corresponding source
+archive. Existing queues and other drivers are not changed.
 
-   ``/usr/lib/cups/backend/snmp IP_ADDRESS_HERE``
+**LUTs in the package.** The standard package does not contain Brother's
+tables. After installing it, extract them with the installed script:
 
-- Example of output:
-   ```
-   INFO: Using default SNMP Community public
-   network lpd://HL-2270DW-LAN/BINARY_P1 "Brother HL-2270DW series" "Brother HL-2270DW series" "MFG:Brother;CMD:PJL,PCL,PCLXL;MDL:HL-2270DW series;CLS:PRINTER;CID:Brother Laser Type1;" ""
-   ```
+```sh
+sudo /Library/Printers/brlaser-halftone/share/lut-extraction/extract-luts.sh \
+    ~/Downloads/Brother_PrinterDrivers_MonochromeLaser_1_0_0.dmg \
+    ~/Downloads/Brother_PrinterDrivers_MonochromeLaser_1_5_0.dmg
+```
 
-Please provide the output of the command so that we can add the proper entry for your specific printer model in the driver.
+To build a package for your own use that already contains the tables, give
+`--with-luts` and the two Brother driver packages:
 
+```sh
+./scripts/build-pkg.sh --with-luts \
+    ~/Downloads/Brother_PrinterDrivers_MonochromeLaser_1_0_0.dmg \
+    ~/Downloads/Brother_PrinterDrivers_MonochromeLaser_1_5_0.dmg
+```
 
-Building from source
---------------------
+The build stops if a family cannot be extracted. Such a package contains
+Brother's tables: do not distribute it.
 
-To compile brlaser from source, you will need to have CMake and the CUPS development packages (such as cups-devel, libcups2-dev, or libcupsimage2-dev) installed on your system.
+After the installation, add the printer in Printers & Scanners and choose the
+brlaser-halftone driver (Use: Select Software). Existing queues keep their own
+copy of the PPD and have to be re-added to use a newer one.
 
-You can get the source code by cloning the Git repository or downloading the [latest release](https://github.com/Owl-Maintain/brlaser/releases/latest).
+## Signing and notarization
 
-To compile and install the driver, use the following commands:
+The build looks for valid signing identities in your Keychain:
+**Developer ID Application** for the filter and **Developer ID Installer** for
+the package. If there is more than one of either type, set
+`CODESIGN_IDENTITY` and `INSTALLER_SIGN_IDENTITY` to the intended identities.
+Without an Application identity the filter is ad-hoc signed; without an
+Installer identity the package is unsigned. No Apple Developer account is
+needed for local builds. `--unsigned` skips the Keychain discovery, ignores
+both variables and does not contact Apple.
 
-````
-cmake .
-make
-sudo make install
-````
+For a notarized release, install both Developer ID identities and store the
+credentials of an Apple Developer account in a Keychain profile named
+`notary`:
 
-Note that you may need to restart CUPS before the driver is loaded and ready to use.
+```sh
+xcrun notarytool store-credentials notary
+```
 
+When the profile exists, the build submits the signed package to Apple, waits
+for acceptance, staples the ticket and verifies the result with Gatekeeper
+before publishing the package; a rejection stops the build. If the profile is
+not available, the build warns and produces a signed but not notarized
+package.
 
-Copyright
----------
+## Copyright and license
 
-Copyright © 2013 Peter De Wachter
-
-brlaser is free software: you can redistribute it and/or modify
-it under the terms of the GNU General Public License as published by
-the Free Software Foundation, either version 2 of the License, or
-(at your option) any later version.
-
-brlaser is distributed in the hope that it will be useful,
-but WITHOUT ANY WARRANTY; without even the implied warranty of
-MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-GNU General Public License for more details.
-
-You should have received a copy of the GNU General Public License
-along with brlaser.  If not, see <http://www.gnu.org/licenses/>.
+brlaser-halftone is a fork of brlaser by Peter De Wachter and the brlaser
+contributors, extended by Markus Dobel with the assistance of GitHub Copilot.
+It is free software under the GNU General Public License, version 2 or later
+(see [COPYING](COPYING)). See [COPYRIGHT.md](COPYRIGHT.md) for the authors, the
+third-party code and the notice about Brother.

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <title>Set up your printer</title>
+</head>
+<body style="font: 13px -apple-system, sans-serif; line-height: 1.5">
+  <h1>Set up your printer</h1>
+  <p>In <strong>System Settings &gt; Printers &amp; Scanners</strong>, add your
+    Brother printer. Under <strong>Use</strong>, choose <strong>Select
+    Software</strong> and select the entry for your model marked
+    <strong>brlaser-halftone</strong>. Existing queues still use their current driver.</p>
+  <p>Brother's halftone tables (LUTs) are not included in the standard package.
+    Most models need them. If <code>/Library/Printers/brlaser-halftone/lut</code>
+    already contains <code>.bin</code> files (a package built with them), you are
+    done. Otherwise
+    download the two Brother driver packages (see
+    <code>/Library/Printers/brlaser-halftone/share/lut-extraction/README.md</code>)
+    and run in Terminal:</p>
+  <pre>sudo /Library/Printers/brlaser-halftone/share/lut-extraction/extract-luts.sh \
+  Brother_PrinterDrivers_MonochromeLaser_1_0_0.dmg \
+  Brother_PrinterDrivers_MonochromeLaser_1_5_0.dmg</pre>
+  <p>The tables are written to <code>/Library/Printers/brlaser-halftone/lut</code>.
+    Without them no model can print.</p>
+</body>
+</html>

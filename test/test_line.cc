@@ -1,19 +1,7 @@
-// This file is part of the brlaser printer driver.
-//
-// Copyright 2014 Peter De Wachter
-//
-// brlaser is free software: you can redistribute it and/or modify
-// it under the terms of the GNU General Public License as published by
-// the Free Software Foundation, either version 2 of the License, or
-// (at your option) any later version.
-//
-// brlaser is distributed in the hope that it will be useful,
-// but WITHOUT ANY WARRANTY; without even the implied warranty of
-// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-// GNU General Public License for more details.
-//
-// You should have received a copy of the GNU General Public License
-// along with brlaser.  If not, see <http://www.gnu.org/licenses/>.
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright 2014-2017 Peter De Wachter and the brlaser contributors
+// Copyright 2026 Markus Dobel
+// See COPYRIGHT.md.
 
 #include "lest.hpp"
 #include <assert.h>
@@ -141,6 +129,24 @@ const lest::test specification[] = {
     }
     vec ref(line.size(), 0);
     EXPECT(encode_line(line, ref) == expected);
+  },
+  "Mode 1032 lines have a two-byte header and 16-bit units",
+  [] {
+    // An empty line is ff ff.
+    EXPECT(( encode_line_words(vec{0,0,0,0}) == (vec{0xFF, 0xFF}) ));
+    EXPECT(( encode_line_words(vec{0,0,0,0}, vec{0,0,0,0}) == (vec{0xFF, 0xFF}) ));
+    // An absolute line is one substitute of two words.
+    EXPECT(( encode_line_words(vec{0x12,0x34,0x56,0x78})
+             == (vec{0x30, 1, sub(0, 1), 0x12, 0x34, 0x56, 0x78}) ));
+    // Only the changed word is sent: skip one word, substitute one.
+    EXPECT(( encode_line_words(vec{0xaa,0xbb,0xcc,0xdd}, vec{0xaa,0xbb,0,0})
+             == (vec{0x30, 1, sub(1, 0), 0xcc, 0xdd}) ));
+    // A repeated word is one repeat with a two-byte value.
+    EXPECT(( encode_line_words(vec{0xab,0xcd,0xab,0xcd,0xab,0xcd,0xab,0xcd}, vec(8, 0))
+             == (vec{0x30, 1, rep(0, 2), 0xab, 0xcd}) ));
+    // A word that differs in one byte only is a whole-word difference.
+    EXPECT(( encode_line_words(vec{0x00,0x01}, vec{0x00,0x00})
+             == (vec{0x30, 1, sub(0, 0), 0x00, 0x01}) ));
   },
 };
 

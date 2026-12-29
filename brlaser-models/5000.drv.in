@@ -1,0 +1,1565 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright 2013 Peter De Wachter and the brlaser contributors
+// Copyright 2026 Markus Dobel
+// See COPYRIGHT.md.
+
+// Models of Brother's rastertobrother5000 filter; included by brlaser.drv.
+// Resolution macros (LUT family 15; left padding as captured). Mode 2 is HQ1200, mode 5
+// true 1200 dpi (the plain 1200-* tables). Each use appends the job style, the flags and
+// ">>setpagedevice".
+#define BR300_5000 "<</HWResolution[300 300]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 0/$BRLASER_GRAPHICS_LUT (0300-G15.bin)/$BRLASER_TEXT_LUT (0300-T15.bin)/$BRLASER_PADDING (16,0,0,0)"
+#define BR600_5000 "<</HWResolution[600 600]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 0/$BRLASER_GRAPHICS_LUT (0600-G15.bin)/$BRLASER_TEXT_LUT (0600-T15.bin)/$BRLASER_PADDING (24,0,0,0)"
+#define BRHQ_5000 "<</HWResolution[1200 1200]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 2/$BRLASER_GRAPHICS_LUT (HQ1200-G15.bin)/$BRLASER_TEXT_LUT (HQ1200-T15.bin)/$BRLASER_PADDING (48,0,0,0)"
+#define BRFULL_5000 "<</HWResolution[1200 1200]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 5/$BRLASER_GRAPHICS_LUT (1200-G15.bin)/$BRLASER_TEXT_LUT (1200-T15.bin)/$BRLASER_PADDING (48,0,0,0)"
+
+
+// Models of Brother's rastertobrother5000 filter (job style generated below).
+// This file is written by a generator script: one block per
+// group of models with the same PPD content, then the models of the group.
+// Do not edit by hand.
+
+// Group 9123c0d2 of rastertobrother5000
+{
+  HWMargins 12 12 12 12
+  *MediaSize A4
+  MediaSize Letter
+  MediaSize Legal
+  MediaSize IndiaLegal
+  MediaSize MexicanLegal
+  MediaSize Executive
+  MediaSize A5
+  MediaSize A5Rotated
+  MediaSize A6
+  MediaSize ISOB5
+  MediaSize B5
+  MediaSize B6
+  MediaSize EnvDL
+  MediaSize EnvC5
+  MediaSize Env10
+  MediaSize EnvMonarch
+  MediaSize 3x5
+  MediaSize FanFoldGermanLegal
+  MediaSize Postcard
+  MediaSize EnvYou4
+  MediaSize EnvChou3
+  MediaSize EnvChou4
+  MediaSize 210x270mm
+  MediaSize 195x270mm
+  MediaSize 184x260mm
+  MediaSize 197x273mm
+
+  *MediaType 0 "REGULAR/Plain Paper"
+  MediaType 1 "THIN/Thin Paper"
+  MediaType 2 "THICK/Thick Paper"
+  MediaType 3 "THICK2/Thicker Paper"
+  MediaType 4 "BOND/Bond Paper"
+  MediaType 5 "ENVELOPES/Envelopes"
+  MediaType 6 "ENVTHICK/Env. Thick"
+  MediaType 7 "ENVTHIN/Env. Thin"
+  MediaType 8 "RECYCLED/Recycled Paper"
+  MediaType 9 "LABEL/Label"
+  MediaType 10 "POSTCARD/Postcard"
+  MediaType 11 "LETTERHEAD/Letterhead"
+  MediaType 12 "COLOR/Colored Paper"
+
+  *InputSlot 0 "Auto/Printer Auto-Select"
+  InputSlot 1 "Tray1/Tray1"
+  InputSlot 2 "Tray2/Tray2"
+  InputSlot 3 "Tray3/Tray3"
+  InputSlot 4 "Tray4/Tray4"
+  InputSlot 5 "Tray5/Tray5"
+  InputSlot 6 "MPTray/MP Tray"
+
+  Option "Resolution/Print Quality" PickOne AnySetup 10
+    Choice "300dpi/300 dpi" "$BR300_5000/$BRLASER_JOB_STYLE 6/$BRLASER_FLAGS 2>>setpagedevice"
+    *Choice "600dpi/600 dpi" "$BR600_5000/$BRLASER_JOB_STYLE 6/$BRLASER_FLAGS 2>>setpagedevice"
+    Choice "1200x600dpi/HQ 1200" "$BRHQ_5000/$BRLASER_JOB_STYLE 6/$BRLASER_FLAGS 2>>setpagedevice"
+    Choice "1200x1200dpi/1200 dpi" "$BRFULL_5000/$BRLASER_JOB_STYLE 6/$BRLASER_FLAGS 2>>setpagedevice"
+
+  Option "BRHalfTonePattern/Graphics Quality" PickOne AnySetup 22
+    *Choice "Brother/Graphics" "<</$BRLASER_HALFTONE_MODE 0>>setpagedevice"
+    Choice "Brother4/Text" "<</$BRLASER_HALFTONE_MODE 1>>setpagedevice"
+
+  Option "BRImproveOutput/Improvement Settings" PickOne AnySetup 30
+    *Choice "OFF/Off" "<</$BRLASER_IMPROVE_OUTPUT 0>>setpagedevice"
+    Choice "BRLessPaperCurl/Reduce Paper Curl" "<</$BRLASER_IMPROVE_OUTPUT 1>>setpagedevice"
+    Choice "BRFixIntensity/Improve Toner Fixing" "<</$BRLASER_IMPROVE_OUTPUT 2>>setpagedevice"
+
+  Option "TonerSaveMode/Toner Save Mode" Boolean AnySetup 10
+    *Choice False/Off "<</$BRLASER_ECONOMODE 0>>setpagedevice"
+    Choice True/On "<</$BRLASER_ECONOMODE 1>>setpagedevice"
+
+  Option "BRQuietMode/Quiet Mode" PickOne AnySetup 35
+    *Choice "UseDeviceSettings/Use device settings" "<</$BRLASER_QUIET_MODE 0>>setpagedevice"
+    Choice "ON/Quiet Mode On" "<</$BRLASER_QUIET_MODE 1>>setpagedevice"
+
+  Option "BROutputBin/Output Tray" PickOne AnySetup 34
+    *Choice "AutoSelect/Auto Select" "<</$BRLASER_OUTPUT_BIN 0>>setpagedevice"
+    Choice "StandardOutputTray/Standard Output Tray" "<</$BRLASER_OUTPUT_BIN 1>>setpagedevice"
+    Choice "MXbin1/MX bin 1" "<</$BRLASER_OUTPUT_BIN 2>>setpagedevice"
+    Choice "MXbin2/MX bin 2" "<</$BRLASER_OUTPUT_BIN 3>>setpagedevice"
+    Choice "MXbin3/MX bin 3" "<</$BRLASER_OUTPUT_BIN 4>>setpagedevice"
+    Choice "MXbin4/MX bin 4" "<</$BRLASER_OUTPUT_BIN 5>>setpagedevice"
+    Choice "MXStacker/MX Stacker" "<</$BRLASER_OUTPUT_BIN 6>>setpagedevice"
+    Choice "MXSorter/MX Sorter" "<</$BRLASER_OUTPUT_BIN 7>>setpagedevice"
+
+  Option "BRAvoidMailboxFull/Use Std. Tray when full" PickOne AnySetup 36
+    *Choice "OFF/Off" "<</$BRLASER_AVOID_MAILBOX_FULL 0>>setpagedevice"
+    Choice "ON/On" "<</$BRLASER_AVOID_MAILBOX_FULL 1>>setpagedevice"
+
+  Option "BRDensityAdjustment/Density Adjustment" PickOne AnySetup 40
+    *Choice "Default/Printer Default" "<</$BRLASER_TONER_DENSITY 0>>setpagedevice"
+    Choice "Minus6/-6 (lighter)" "<</$BRLASER_TONER_DENSITY 94>>setpagedevice"
+    Choice "Minus5/-5 (lighter)" "<</$BRLASER_TONER_DENSITY 95>>setpagedevice"
+    Choice "Minus4/-4 (lighter)" "<</$BRLASER_TONER_DENSITY 96>>setpagedevice"
+    Choice "Minus3/-3 (lighter)" "<</$BRLASER_TONER_DENSITY 97>>setpagedevice"
+    Choice "Minus2/-2 (lighter)" "<</$BRLASER_TONER_DENSITY 98>>setpagedevice"
+    Choice "Minus1/-1 (lighter)" "<</$BRLASER_TONER_DENSITY 99>>setpagedevice"
+    Choice "Zero/0" "<</$BRLASER_TONER_DENSITY 100>>setpagedevice"
+    Choice "Plus1/+1 (darker)" "<</$BRLASER_TONER_DENSITY 101>>setpagedevice"
+    Choice "Plus2/+2 (darker)" "<</$BRLASER_TONER_DENSITY 102>>setpagedevice"
+    Choice "Plus3/+3 (darker)" "<</$BRLASER_TONER_DENSITY 103>>setpagedevice"
+    Choice "Plus4/+4 (darker)" "<</$BRLASER_TONER_DENSITY 104>>setpagedevice"
+    Choice "Plus5/+5 (darker)" "<</$BRLASER_TONER_DENSITY 105>>setpagedevice"
+    Choice "Plus6/+6 (darker)" "<</$BRLASER_TONER_DENSITY 106>>setpagedevice"
+
+  Option "Duplex/Two-Sided Printing" PickOne AnySetup 25
+    Choice "DuplexTumble/Short-Edge Binding" "<</Duplex true/Tumble true>>setpagedevice"
+    Choice "DuplexNoTumble/Long-Edge Binding" "<</Duplex true/Tumble false>>setpagedevice"
+    *Choice "None/Off" "<</Duplex false/Tumble false>>setpagedevice"
+
+  UIConstraints "*MediaType ENVELOPES *Duplex"
+  UIConstraints "*MediaType ENVTHICK *Duplex"
+  UIConstraints "*MediaType ENVTHIN *Duplex"
+  UIConstraints "*MediaType LABEL *Duplex"
+  UIConstraints "*MediaType POSTCARD *Duplex"
+  UIConstraints "*PageSize 184x260mm *Duplex"
+  UIConstraints "*PageRegion 184x260mm *Duplex"
+  UIConstraints "*PageSize 195x270mm *Duplex"
+  UIConstraints "*PageRegion 195x270mm *Duplex"
+  UIConstraints "*PageSize 197x273mm *Duplex"
+  UIConstraints "*PageRegion 197x273mm *Duplex"
+  UIConstraints "*PageSize 210x270mm *InputSlot Tray2"
+  UIConstraints "*PageRegion 210x270mm *InputSlot Tray2"
+  UIConstraints "*PageSize 210x270mm *InputSlot Tray3"
+  UIConstraints "*PageRegion 210x270mm *InputSlot Tray3"
+  UIConstraints "*PageSize 210x270mm *InputSlot Tray4"
+  UIConstraints "*PageRegion 210x270mm *InputSlot Tray4"
+  UIConstraints "*PageSize 210x270mm *InputSlot Tray5"
+  UIConstraints "*PageRegion 210x270mm *InputSlot Tray5"
+  UIConstraints "*PageSize 3x5 *InputSlot Tray1"
+  UIConstraints "*PageRegion 3x5 *InputSlot Tray1"
+  UIConstraints "*PageSize 3x5 *InputSlot Tray2"
+  UIConstraints "*PageRegion 3x5 *InputSlot Tray2"
+  UIConstraints "*PageSize 3x5 *InputSlot Tray3"
+  UIConstraints "*PageRegion 3x5 *InputSlot Tray3"
+  UIConstraints "*PageSize 3x5 *InputSlot Tray4"
+  UIConstraints "*PageRegion 3x5 *InputSlot Tray4"
+  UIConstraints "*PageSize 3x5 *InputSlot Tray5"
+  UIConstraints "*PageRegion 3x5 *InputSlot Tray5"
+  UIConstraints "*PageSize 3x5 *Duplex"
+  UIConstraints "*PageRegion 3x5 *Duplex"
+  UIConstraints "*PageSize A5 *Duplex"
+  UIConstraints "*PageRegion A5 *Duplex"
+  UIConstraints "*PageSize A5Rotated *InputSlot Tray2"
+  UIConstraints "*PageRegion A5Rotated *InputSlot Tray2"
+  UIConstraints "*PageSize A5Rotated *InputSlot Tray3"
+  UIConstraints "*PageRegion A5Rotated *InputSlot Tray3"
+  UIConstraints "*PageSize A5Rotated *InputSlot Tray4"
+  UIConstraints "*PageRegion A5Rotated *InputSlot Tray4"
+  UIConstraints "*PageSize A5Rotated *InputSlot Tray5"
+  UIConstraints "*PageRegion A5Rotated *InputSlot Tray5"
+  UIConstraints "*PageSize A5Rotated *Duplex"
+  UIConstraints "*PageRegion A5Rotated *Duplex"
+  UIConstraints "*PageSize A6 *InputSlot Tray2"
+  UIConstraints "*PageRegion A6 *InputSlot Tray2"
+  UIConstraints "*PageSize A6 *InputSlot Tray3"
+  UIConstraints "*PageRegion A6 *InputSlot Tray3"
+  UIConstraints "*PageSize A6 *InputSlot Tray4"
+  UIConstraints "*PageRegion A6 *InputSlot Tray4"
+  UIConstraints "*PageSize A6 *InputSlot Tray5"
+  UIConstraints "*PageRegion A6 *InputSlot Tray5"
+  UIConstraints "*PageSize A6 *Duplex"
+  UIConstraints "*PageRegion A6 *Duplex"
+  UIConstraints "*PageSize B5 *Duplex"
+  UIConstraints "*PageRegion B5 *Duplex"
+  UIConstraints "*PageSize B6 *InputSlot Tray1"
+  UIConstraints "*PageRegion B6 *InputSlot Tray1"
+  UIConstraints "*PageSize B6 *InputSlot Tray2"
+  UIConstraints "*PageRegion B6 *InputSlot Tray2"
+  UIConstraints "*PageSize B6 *InputSlot Tray3"
+  UIConstraints "*PageRegion B6 *InputSlot Tray3"
+  UIConstraints "*PageSize B6 *InputSlot Tray4"
+  UIConstraints "*PageRegion B6 *InputSlot Tray4"
+  UIConstraints "*PageSize B6 *InputSlot Tray5"
+  UIConstraints "*PageRegion B6 *InputSlot Tray5"
+  UIConstraints "*PageSize B6 *Duplex"
+  UIConstraints "*PageRegion B6 *Duplex"
+  UIConstraints "*PageSize Env10 *InputSlot Tray1"
+  UIConstraints "*PageRegion Env10 *InputSlot Tray1"
+  UIConstraints "*PageSize Env10 *InputSlot Tray2"
+  UIConstraints "*PageRegion Env10 *InputSlot Tray2"
+  UIConstraints "*PageSize Env10 *InputSlot Tray3"
+  UIConstraints "*PageRegion Env10 *InputSlot Tray3"
+  UIConstraints "*PageSize Env10 *InputSlot Tray4"
+  UIConstraints "*PageRegion Env10 *InputSlot Tray4"
+  UIConstraints "*PageSize Env10 *InputSlot Tray5"
+  UIConstraints "*PageRegion Env10 *InputSlot Tray5"
+  UIConstraints "*PageSize Env10 *Duplex"
+  UIConstraints "*PageRegion Env10 *Duplex"
+  UIConstraints "*PageSize EnvC5 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvC5 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvC5 *InputSlot Tray2"
+  UIConstraints "*PageRegion EnvC5 *InputSlot Tray2"
+  UIConstraints "*PageSize EnvC5 *InputSlot Tray3"
+  UIConstraints "*PageRegion EnvC5 *InputSlot Tray3"
+  UIConstraints "*PageSize EnvC5 *InputSlot Tray4"
+  UIConstraints "*PageRegion EnvC5 *InputSlot Tray4"
+  UIConstraints "*PageSize EnvC5 *InputSlot Tray5"
+  UIConstraints "*PageRegion EnvC5 *InputSlot Tray5"
+  UIConstraints "*PageSize EnvC5 *Duplex"
+  UIConstraints "*PageRegion EnvC5 *Duplex"
+  UIConstraints "*PageSize EnvChou3 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvChou3 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvChou3 *InputSlot Tray2"
+  UIConstraints "*PageRegion EnvChou3 *InputSlot Tray2"
+  UIConstraints "*PageSize EnvChou3 *InputSlot Tray3"
+  UIConstraints "*PageRegion EnvChou3 *InputSlot Tray3"
+  UIConstraints "*PageSize EnvChou3 *InputSlot Tray4"
+  UIConstraints "*PageRegion EnvChou3 *InputSlot Tray4"
+  UIConstraints "*PageSize EnvChou3 *InputSlot Tray5"
+  UIConstraints "*PageRegion EnvChou3 *InputSlot Tray5"
+  UIConstraints "*PageSize EnvChou3 *Duplex"
+  UIConstraints "*PageRegion EnvChou3 *Duplex"
+  UIConstraints "*PageSize EnvChou4 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvChou4 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvChou4 *InputSlot Tray2"
+  UIConstraints "*PageRegion EnvChou4 *InputSlot Tray2"
+  UIConstraints "*PageSize EnvChou4 *InputSlot Tray3"
+  UIConstraints "*PageRegion EnvChou4 *InputSlot Tray3"
+  UIConstraints "*PageSize EnvChou4 *InputSlot Tray4"
+  UIConstraints "*PageRegion EnvChou4 *InputSlot Tray4"
+  UIConstraints "*PageSize EnvChou4 *InputSlot Tray5"
+  UIConstraints "*PageRegion EnvChou4 *InputSlot Tray5"
+  UIConstraints "*PageSize EnvChou4 *Duplex"
+  UIConstraints "*PageRegion EnvChou4 *Duplex"
+  UIConstraints "*PageSize EnvDL *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvDL *InputSlot Tray1"
+  UIConstraints "*PageSize EnvDL *InputSlot Tray2"
+  UIConstraints "*PageRegion EnvDL *InputSlot Tray2"
+  UIConstraints "*PageSize EnvDL *InputSlot Tray3"
+  UIConstraints "*PageRegion EnvDL *InputSlot Tray3"
+  UIConstraints "*PageSize EnvDL *InputSlot Tray4"
+  UIConstraints "*PageRegion EnvDL *InputSlot Tray4"
+  UIConstraints "*PageSize EnvDL *InputSlot Tray5"
+  UIConstraints "*PageRegion EnvDL *InputSlot Tray5"
+  UIConstraints "*PageSize EnvDL *Duplex"
+  UIConstraints "*PageRegion EnvDL *Duplex"
+  UIConstraints "*PageSize EnvMonarch *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvMonarch *InputSlot Tray1"
+  UIConstraints "*PageSize EnvMonarch *InputSlot Tray2"
+  UIConstraints "*PageRegion EnvMonarch *InputSlot Tray2"
+  UIConstraints "*PageSize EnvMonarch *InputSlot Tray3"
+  UIConstraints "*PageRegion EnvMonarch *InputSlot Tray3"
+  UIConstraints "*PageSize EnvMonarch *InputSlot Tray4"
+  UIConstraints "*PageRegion EnvMonarch *InputSlot Tray4"
+  UIConstraints "*PageSize EnvMonarch *InputSlot Tray5"
+  UIConstraints "*PageRegion EnvMonarch *InputSlot Tray5"
+  UIConstraints "*PageSize EnvMonarch *Duplex"
+  UIConstraints "*PageRegion EnvMonarch *Duplex"
+  UIConstraints "*PageSize EnvYou4 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvYou4 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvYou4 *InputSlot Tray2"
+  UIConstraints "*PageRegion EnvYou4 *InputSlot Tray2"
+  UIConstraints "*PageSize EnvYou4 *InputSlot Tray3"
+  UIConstraints "*PageRegion EnvYou4 *InputSlot Tray3"
+  UIConstraints "*PageSize EnvYou4 *InputSlot Tray4"
+  UIConstraints "*PageRegion EnvYou4 *InputSlot Tray4"
+  UIConstraints "*PageSize EnvYou4 *InputSlot Tray5"
+  UIConstraints "*PageRegion EnvYou4 *InputSlot Tray5"
+  UIConstraints "*PageSize EnvYou4 *Duplex"
+  UIConstraints "*PageRegion EnvYou4 *Duplex"
+  UIConstraints "*PageSize Executive *Duplex"
+  UIConstraints "*PageRegion Executive *Duplex"
+  UIConstraints "*PageSize ISOB5 *InputSlot Tray1"
+  UIConstraints "*PageRegion ISOB5 *InputSlot Tray1"
+  UIConstraints "*PageSize ISOB5 *Duplex"
+  UIConstraints "*PageRegion ISOB5 *Duplex"
+  UIConstraints "*PageSize Postcard *InputSlot Tray2"
+  UIConstraints "*PageRegion Postcard *InputSlot Tray2"
+  UIConstraints "*PageSize Postcard *InputSlot Tray3"
+  UIConstraints "*PageRegion Postcard *InputSlot Tray3"
+  UIConstraints "*PageSize Postcard *InputSlot Tray4"
+  UIConstraints "*PageRegion Postcard *InputSlot Tray4"
+  UIConstraints "*PageSize Postcard *InputSlot Tray5"
+  UIConstraints "*PageRegion Postcard *InputSlot Tray5"
+  UIConstraints "*PageSize Postcard *Duplex"
+  UIConstraints "*PageRegion Postcard *Duplex"
+  {
+    ModelName "HL-L6300DW series"
+    Attribute "NickName" "" "Brother HL-L6300DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L6300DW series"
+    PCFileName "brl6300dw.ppd"
+  }
+
+  {
+    ModelName "HL-L6400DW series"
+    Attribute "NickName" "" "Brother HL-L6400DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L6400DW series"
+    PCFileName "brl6400dw.ppd"
+  }
+
+  {
+    ModelName "HL-L6402DW"
+    Attribute "NickName" "" "Brother HL-L6402DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L6402DW"
+    PCFileName "brl6402dw.ppd"
+  }
+
+  // [models 5000 9123c0d2]
+}
+
+// Group 91ae2266 of rastertobrother5000
+{
+  HWMargins 12 12 12 12
+  *MediaSize A4
+  MediaSize Letter
+  MediaSize Legal
+  MediaSize IndiaLegal
+  MediaSize MexicanLegal
+  MediaSize Executive
+  MediaSize A5
+  MediaSize A5Rotated
+  MediaSize A6
+  MediaSize ISOB5
+  MediaSize B5
+  MediaSize B6
+  MediaSize EnvDL
+  MediaSize EnvC5
+  MediaSize Env10
+  MediaSize EnvMonarch
+  MediaSize 3x5
+  MediaSize FanFoldGermanLegal
+  MediaSize Postcard
+  MediaSize EnvYou4
+  MediaSize EnvChou3
+  MediaSize EnvChou4
+  MediaSize 210x270mm
+  MediaSize 195x270mm
+  MediaSize 184x260mm
+  MediaSize 197x273mm
+
+  *MediaType 0 "REGULAR/Plain Paper"
+  MediaType 1 "THIN/Thin Paper"
+  MediaType 2 "THICK/Thick Paper"
+  MediaType 3 "THICK2/Thicker Paper"
+  MediaType 4 "BOND/Bond Paper"
+  MediaType 5 "ENVELOPES/Envelopes"
+  MediaType 6 "ENVTHICK/Env. Thick"
+  MediaType 7 "ENVTHIN/Env. Thin"
+  MediaType 8 "RECYCLED/Recycled Paper"
+  MediaType 9 "LABEL/Label"
+  MediaType 10 "POSTCARD/Postcard"
+  MediaType 11 "LETTERHEAD/Letterhead"
+  MediaType 12 "COLOR/Colored Paper"
+
+  *InputSlot 0 "Auto/Printer Auto-Select"
+  InputSlot 1 "Tray1/Tray1"
+  InputSlot 2 "Tray2/Tray2"
+  InputSlot 3 "Tray3/Tray3"
+  InputSlot 4 "Tray4/Tray4"
+  InputSlot 6 "MPTray/MP Tray"
+
+  Option "Resolution/Print Quality" PickOne AnySetup 10
+    Choice "300dpi/300 dpi" "$BR300_5000/$BRLASER_JOB_STYLE 6/$BRLASER_FLAGS 0>>setpagedevice"
+    *Choice "600dpi/600 dpi" "$BR600_5000/$BRLASER_JOB_STYLE 6/$BRLASER_FLAGS 0>>setpagedevice"
+    Choice "1200x600dpi/HQ 1200" "$BRHQ_5000/$BRLASER_JOB_STYLE 6/$BRLASER_FLAGS 0>>setpagedevice"
+    Choice "1200x1200dpi/1200 dpi" "$BRFULL_5000/$BRLASER_JOB_STYLE 6/$BRLASER_FLAGS 0>>setpagedevice"
+
+  Option "BRHalfTonePattern/Graphics Quality" PickOne AnySetup 22
+    *Choice "Brother/Graphics" "<</$BRLASER_HALFTONE_MODE 0>>setpagedevice"
+    Choice "Brother4/Text" "<</$BRLASER_HALFTONE_MODE 1>>setpagedevice"
+
+  Option "BRImproveOutput/Improvement Settings" PickOne AnySetup 30
+    *Choice "OFF/Off" "<</$BRLASER_IMPROVE_OUTPUT 0>>setpagedevice"
+    Choice "BRLessPaperCurl/Reduce Paper Curl" "<</$BRLASER_IMPROVE_OUTPUT 1>>setpagedevice"
+    Choice "BRFixIntensity/Improve Toner Fixing" "<</$BRLASER_IMPROVE_OUTPUT 2>>setpagedevice"
+
+  Option "TonerSaveMode/Toner Save Mode" Boolean AnySetup 10
+    *Choice False/Off "<</$BRLASER_ECONOMODE 0>>setpagedevice"
+    Choice True/On "<</$BRLASER_ECONOMODE 1>>setpagedevice"
+
+  Option "BRQuietMode/Quiet Mode" PickOne AnySetup 35
+    *Choice "UseDeviceSettings/Use device settings" "<</$BRLASER_QUIET_MODE 0>>setpagedevice"
+    Choice "ON/Quiet Mode On" "<</$BRLASER_QUIET_MODE 1>>setpagedevice"
+
+  Option "BRDensityAdjustment/Density Adjustment" PickOne AnySetup 40
+    *Choice "Default/Printer Default" "<</$BRLASER_TONER_DENSITY 0>>setpagedevice"
+    Choice "Minus6/-6 (lighter)" "<</$BRLASER_TONER_DENSITY 94>>setpagedevice"
+    Choice "Minus5/-5 (lighter)" "<</$BRLASER_TONER_DENSITY 95>>setpagedevice"
+    Choice "Minus4/-4 (lighter)" "<</$BRLASER_TONER_DENSITY 96>>setpagedevice"
+    Choice "Minus3/-3 (lighter)" "<</$BRLASER_TONER_DENSITY 97>>setpagedevice"
+    Choice "Minus2/-2 (lighter)" "<</$BRLASER_TONER_DENSITY 98>>setpagedevice"
+    Choice "Minus1/-1 (lighter)" "<</$BRLASER_TONER_DENSITY 99>>setpagedevice"
+    Choice "Zero/0" "<</$BRLASER_TONER_DENSITY 100>>setpagedevice"
+    Choice "Plus1/+1 (darker)" "<</$BRLASER_TONER_DENSITY 101>>setpagedevice"
+    Choice "Plus2/+2 (darker)" "<</$BRLASER_TONER_DENSITY 102>>setpagedevice"
+    Choice "Plus3/+3 (darker)" "<</$BRLASER_TONER_DENSITY 103>>setpagedevice"
+    Choice "Plus4/+4 (darker)" "<</$BRLASER_TONER_DENSITY 104>>setpagedevice"
+    Choice "Plus5/+5 (darker)" "<</$BRLASER_TONER_DENSITY 105>>setpagedevice"
+    Choice "Plus6/+6 (darker)" "<</$BRLASER_TONER_DENSITY 106>>setpagedevice"
+
+  Option "Duplex/Two-Sided Printing" PickOne AnySetup 25
+    Choice "DuplexTumble/Short-Edge Binding" "<</Duplex true/Tumble true>>setpagedevice"
+    Choice "DuplexNoTumble/Long-Edge Binding" "<</Duplex true/Tumble false>>setpagedevice"
+    *Choice "None/Off" "<</Duplex false/Tumble false>>setpagedevice"
+
+  UIConstraints "*MediaType ENVELOPES *Duplex"
+  UIConstraints "*MediaType ENVTHICK *Duplex"
+  UIConstraints "*MediaType ENVTHIN *Duplex"
+  UIConstraints "*MediaType LABEL *Duplex"
+  UIConstraints "*MediaType POSTCARD *Duplex"
+  UIConstraints "*PageSize 184x260mm *Duplex"
+  UIConstraints "*PageRegion 184x260mm *Duplex"
+  UIConstraints "*PageSize 195x270mm *Duplex"
+  UIConstraints "*PageRegion 195x270mm *Duplex"
+  UIConstraints "*PageSize 197x273mm *Duplex"
+  UIConstraints "*PageRegion 197x273mm *Duplex"
+  UIConstraints "*PageSize 210x270mm *InputSlot Tray2"
+  UIConstraints "*PageRegion 210x270mm *InputSlot Tray2"
+  UIConstraints "*PageSize 210x270mm *InputSlot Tray3"
+  UIConstraints "*PageRegion 210x270mm *InputSlot Tray3"
+  UIConstraints "*PageSize 210x270mm *InputSlot Tray4"
+  UIConstraints "*PageRegion 210x270mm *InputSlot Tray4"
+  UIConstraints "*PageSize 3x5 *InputSlot Tray1"
+  UIConstraints "*PageRegion 3x5 *InputSlot Tray1"
+  UIConstraints "*PageSize 3x5 *InputSlot Tray2"
+  UIConstraints "*PageRegion 3x5 *InputSlot Tray2"
+  UIConstraints "*PageSize 3x5 *InputSlot Tray3"
+  UIConstraints "*PageRegion 3x5 *InputSlot Tray3"
+  UIConstraints "*PageSize 3x5 *InputSlot Tray4"
+  UIConstraints "*PageRegion 3x5 *InputSlot Tray4"
+  UIConstraints "*PageSize 3x5 *Duplex"
+  UIConstraints "*PageRegion 3x5 *Duplex"
+  UIConstraints "*PageSize A5 *Duplex"
+  UIConstraints "*PageRegion A5 *Duplex"
+  UIConstraints "*PageSize A5Rotated *InputSlot Tray2"
+  UIConstraints "*PageRegion A5Rotated *InputSlot Tray2"
+  UIConstraints "*PageSize A5Rotated *InputSlot Tray3"
+  UIConstraints "*PageRegion A5Rotated *InputSlot Tray3"
+  UIConstraints "*PageSize A5Rotated *InputSlot Tray4"
+  UIConstraints "*PageRegion A5Rotated *InputSlot Tray4"
+  UIConstraints "*PageSize A5Rotated *Duplex"
+  UIConstraints "*PageRegion A5Rotated *Duplex"
+  UIConstraints "*PageSize A6 *InputSlot Tray2"
+  UIConstraints "*PageRegion A6 *InputSlot Tray2"
+  UIConstraints "*PageSize A6 *InputSlot Tray3"
+  UIConstraints "*PageRegion A6 *InputSlot Tray3"
+  UIConstraints "*PageSize A6 *InputSlot Tray4"
+  UIConstraints "*PageRegion A6 *InputSlot Tray4"
+  UIConstraints "*PageSize A6 *Duplex"
+  UIConstraints "*PageRegion A6 *Duplex"
+  UIConstraints "*PageSize B5 *Duplex"
+  UIConstraints "*PageRegion B5 *Duplex"
+  UIConstraints "*PageSize B6 *InputSlot Tray1"
+  UIConstraints "*PageRegion B6 *InputSlot Tray1"
+  UIConstraints "*PageSize B6 *InputSlot Tray2"
+  UIConstraints "*PageRegion B6 *InputSlot Tray2"
+  UIConstraints "*PageSize B6 *InputSlot Tray3"
+  UIConstraints "*PageRegion B6 *InputSlot Tray3"
+  UIConstraints "*PageSize B6 *InputSlot Tray4"
+  UIConstraints "*PageRegion B6 *InputSlot Tray4"
+  UIConstraints "*PageSize B6 *Duplex"
+  UIConstraints "*PageRegion B6 *Duplex"
+  UIConstraints "*PageSize Env10 *InputSlot Tray1"
+  UIConstraints "*PageRegion Env10 *InputSlot Tray1"
+  UIConstraints "*PageSize Env10 *InputSlot Tray2"
+  UIConstraints "*PageRegion Env10 *InputSlot Tray2"
+  UIConstraints "*PageSize Env10 *InputSlot Tray3"
+  UIConstraints "*PageRegion Env10 *InputSlot Tray3"
+  UIConstraints "*PageSize Env10 *InputSlot Tray4"
+  UIConstraints "*PageRegion Env10 *InputSlot Tray4"
+  UIConstraints "*PageSize Env10 *Duplex"
+  UIConstraints "*PageRegion Env10 *Duplex"
+  UIConstraints "*PageSize EnvC5 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvC5 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvC5 *InputSlot Tray2"
+  UIConstraints "*PageRegion EnvC5 *InputSlot Tray2"
+  UIConstraints "*PageSize EnvC5 *InputSlot Tray3"
+  UIConstraints "*PageRegion EnvC5 *InputSlot Tray3"
+  UIConstraints "*PageSize EnvC5 *InputSlot Tray4"
+  UIConstraints "*PageRegion EnvC5 *InputSlot Tray4"
+  UIConstraints "*PageSize EnvC5 *Duplex"
+  UIConstraints "*PageRegion EnvC5 *Duplex"
+  UIConstraints "*PageSize EnvChou3 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvChou3 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvChou3 *InputSlot Tray2"
+  UIConstraints "*PageRegion EnvChou3 *InputSlot Tray2"
+  UIConstraints "*PageSize EnvChou3 *InputSlot Tray3"
+  UIConstraints "*PageRegion EnvChou3 *InputSlot Tray3"
+  UIConstraints "*PageSize EnvChou3 *InputSlot Tray4"
+  UIConstraints "*PageRegion EnvChou3 *InputSlot Tray4"
+  UIConstraints "*PageSize EnvChou3 *Duplex"
+  UIConstraints "*PageRegion EnvChou3 *Duplex"
+  UIConstraints "*PageSize EnvChou4 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvChou4 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvChou4 *InputSlot Tray2"
+  UIConstraints "*PageRegion EnvChou4 *InputSlot Tray2"
+  UIConstraints "*PageSize EnvChou4 *InputSlot Tray3"
+  UIConstraints "*PageRegion EnvChou4 *InputSlot Tray3"
+  UIConstraints "*PageSize EnvChou4 *InputSlot Tray4"
+  UIConstraints "*PageRegion EnvChou4 *InputSlot Tray4"
+  UIConstraints "*PageSize EnvChou4 *Duplex"
+  UIConstraints "*PageRegion EnvChou4 *Duplex"
+  UIConstraints "*PageSize EnvDL *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvDL *InputSlot Tray1"
+  UIConstraints "*PageSize EnvDL *InputSlot Tray2"
+  UIConstraints "*PageRegion EnvDL *InputSlot Tray2"
+  UIConstraints "*PageSize EnvDL *InputSlot Tray3"
+  UIConstraints "*PageRegion EnvDL *InputSlot Tray3"
+  UIConstraints "*PageSize EnvDL *InputSlot Tray4"
+  UIConstraints "*PageRegion EnvDL *InputSlot Tray4"
+  UIConstraints "*PageSize EnvDL *Duplex"
+  UIConstraints "*PageRegion EnvDL *Duplex"
+  UIConstraints "*PageSize EnvMonarch *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvMonarch *InputSlot Tray1"
+  UIConstraints "*PageSize EnvMonarch *InputSlot Tray2"
+  UIConstraints "*PageRegion EnvMonarch *InputSlot Tray2"
+  UIConstraints "*PageSize EnvMonarch *InputSlot Tray3"
+  UIConstraints "*PageRegion EnvMonarch *InputSlot Tray3"
+  UIConstraints "*PageSize EnvMonarch *InputSlot Tray4"
+  UIConstraints "*PageRegion EnvMonarch *InputSlot Tray4"
+  UIConstraints "*PageSize EnvMonarch *Duplex"
+  UIConstraints "*PageRegion EnvMonarch *Duplex"
+  UIConstraints "*PageSize EnvYou4 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvYou4 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvYou4 *InputSlot Tray2"
+  UIConstraints "*PageRegion EnvYou4 *InputSlot Tray2"
+  UIConstraints "*PageSize EnvYou4 *InputSlot Tray3"
+  UIConstraints "*PageRegion EnvYou4 *InputSlot Tray3"
+  UIConstraints "*PageSize EnvYou4 *InputSlot Tray4"
+  UIConstraints "*PageRegion EnvYou4 *InputSlot Tray4"
+  UIConstraints "*PageSize EnvYou4 *Duplex"
+  UIConstraints "*PageRegion EnvYou4 *Duplex"
+  UIConstraints "*PageSize Executive *Duplex"
+  UIConstraints "*PageRegion Executive *Duplex"
+  UIConstraints "*PageSize ISOB5 *InputSlot Tray1"
+  UIConstraints "*PageRegion ISOB5 *InputSlot Tray1"
+  UIConstraints "*PageSize ISOB5 *Duplex"
+  UIConstraints "*PageRegion ISOB5 *Duplex"
+  UIConstraints "*PageSize Postcard *InputSlot Tray2"
+  UIConstraints "*PageRegion Postcard *InputSlot Tray2"
+  UIConstraints "*PageSize Postcard *InputSlot Tray3"
+  UIConstraints "*PageRegion Postcard *InputSlot Tray3"
+  UIConstraints "*PageSize Postcard *InputSlot Tray4"
+  UIConstraints "*PageRegion Postcard *InputSlot Tray4"
+  UIConstraints "*PageSize Postcard *Duplex"
+  UIConstraints "*PageRegion Postcard *Duplex"
+  {
+    ModelName "HL-5595DN"
+    Attribute "NickName" "" "Brother HL-5595DN, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-5595DN"
+    PCFileName "br5595dn.ppd"
+  }
+
+  {
+    ModelName "HL-5595DNH"
+    Attribute "NickName" "" "Brother HL-5595DNH, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-5595DNH"
+    PCFileName "br5595dnh.ppd"
+  }
+
+  {
+    ModelName "HL-L6200DW series"
+    Attribute "NickName" "" "Brother HL-L6200DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L6200DW series"
+    PCFileName "brl6200dw.ppd"
+  }
+
+  {
+    ModelName "HL-L6250DN series"
+    Attribute "NickName" "" "Brother HL-L6250DN series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L6250DN series"
+    PCFileName "brl6250dn.ppd"
+  }
+
+  {
+    ModelName "HL-L6202DW"
+    Attribute "NickName" "" "Brother HL-L6202DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L6202DW"
+    PCFileName "brl6202dw.ppd"
+  }
+
+  {
+    ModelName "HL-L6250DW series"
+    Attribute "NickName" "" "Brother HL-L6250DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L6250DW series"
+    PCFileName "brl6250dw.ppd"
+  }
+
+  // [models 5000 91ae2266]
+}
+
+// Group 99ce273c of rastertobrother5000
+{
+  HWMargins 12 12 12 12
+  *MediaSize A4
+  MediaSize Letter
+  MediaSize Legal
+  MediaSize IndiaLegal
+  MediaSize MexicanLegal
+  MediaSize Executive
+  MediaSize A5
+  MediaSize A5Rotated
+  MediaSize A6
+  MediaSize ISOB5
+  MediaSize B5
+  MediaSize B6
+  MediaSize EnvDL
+  MediaSize EnvC5
+  MediaSize Env10
+  MediaSize EnvMonarch
+  MediaSize 3x5
+  MediaSize FanFoldGermanLegal
+  MediaSize Postcard
+  MediaSize EnvYou4
+  MediaSize EnvChou3
+  MediaSize EnvChou4
+  MediaSize 210x270mm
+  MediaSize 195x270mm
+  MediaSize 184x260mm
+  MediaSize 197x273mm
+
+  *MediaType 0 "REGULAR/Plain Paper"
+  MediaType 1 "THIN/Thin Paper"
+  MediaType 2 "THICK/Thick Paper"
+  MediaType 3 "THICK2/Thicker Paper"
+  MediaType 4 "BOND/Bond Paper"
+  MediaType 5 "ENVELOPES/Envelopes"
+  MediaType 6 "ENVTHICK/Env. Thick"
+  MediaType 7 "ENVTHIN/Env. Thin"
+  MediaType 8 "RECYCLED/Recycled Paper"
+  MediaType 9 "LABEL/Label"
+  MediaType 10 "POSTCARD/Postcard"
+  MediaType 11 "LETTERHEAD/Letterhead"
+  MediaType 12 "COLOR/Colored Paper"
+
+  *InputSlot 0 "Auto/Printer Auto-Select"
+  InputSlot 1 "Tray1/Tray1"
+  InputSlot 2 "Tray2/Tray2"
+  InputSlot 3 "Tray3/Tray3"
+  InputSlot 6 "MPTray/MP Tray"
+
+  Option "Resolution/Print Quality" PickOne AnySetup 10
+    Choice "300dpi/300 dpi" "$BR300_5000/$BRLASER_JOB_STYLE 6/$BRLASER_FLAGS 1>>setpagedevice"
+    *Choice "600dpi/600 dpi" "$BR600_5000/$BRLASER_JOB_STYLE 6/$BRLASER_FLAGS 1>>setpagedevice"
+    Choice "1200x600dpi/HQ 1200" "$BRHQ_5000/$BRLASER_JOB_STYLE 6/$BRLASER_FLAGS 1>>setpagedevice"
+    Choice "1200x1200dpi/1200 dpi" "$BRFULL_5000/$BRLASER_JOB_STYLE 6/$BRLASER_FLAGS 1>>setpagedevice"
+
+  Option "BRHalfTonePattern/Graphics Quality" PickOne AnySetup 22
+    *Choice "Brother/Graphics" "<</$BRLASER_HALFTONE_MODE 0>>setpagedevice"
+    Choice "Brother4/Text" "<</$BRLASER_HALFTONE_MODE 1>>setpagedevice"
+
+  Option "BRImproveOutput/Improvement Settings" PickOne AnySetup 30
+    *Choice "OFF/Off" "<</$BRLASER_IMPROVE_OUTPUT 0>>setpagedevice"
+    Choice "BRLessPaperCurl/Reduce Paper Curl" "<</$BRLASER_IMPROVE_OUTPUT 1>>setpagedevice"
+    Choice "BRFixIntensity/Improve Toner Fixing" "<</$BRLASER_IMPROVE_OUTPUT 2>>setpagedevice"
+
+  Option "TonerSaveMode/Toner Save Mode" Boolean AnySetup 10
+    *Choice False/Off "<</$BRLASER_ECONOMODE 0>>setpagedevice"
+    Choice True/On "<</$BRLASER_ECONOMODE 1>>setpagedevice"
+
+  Option "BRQuietMode/Quiet Mode" PickOne AnySetup 35
+    *Choice "UseDeviceSettings/Use device settings" "<</$BRLASER_QUIET_MODE 0>>setpagedevice"
+    Choice "ON/Quiet Mode On" "<</$BRLASER_QUIET_MODE 1>>setpagedevice"
+
+  Option "BRDensityAdjustment/Density Adjustment" PickOne AnySetup 40
+    *Choice "Default/Printer Default" "<</$BRLASER_TONER_DENSITY 0>>setpagedevice"
+    Choice "Minus6/-6 (lighter)" "<</$BRLASER_TONER_DENSITY 94>>setpagedevice"
+    Choice "Minus5/-5 (lighter)" "<</$BRLASER_TONER_DENSITY 95>>setpagedevice"
+    Choice "Minus4/-4 (lighter)" "<</$BRLASER_TONER_DENSITY 96>>setpagedevice"
+    Choice "Minus3/-3 (lighter)" "<</$BRLASER_TONER_DENSITY 97>>setpagedevice"
+    Choice "Minus2/-2 (lighter)" "<</$BRLASER_TONER_DENSITY 98>>setpagedevice"
+    Choice "Minus1/-1 (lighter)" "<</$BRLASER_TONER_DENSITY 99>>setpagedevice"
+    Choice "Zero/0" "<</$BRLASER_TONER_DENSITY 100>>setpagedevice"
+    Choice "Plus1/+1 (darker)" "<</$BRLASER_TONER_DENSITY 101>>setpagedevice"
+    Choice "Plus2/+2 (darker)" "<</$BRLASER_TONER_DENSITY 102>>setpagedevice"
+    Choice "Plus3/+3 (darker)" "<</$BRLASER_TONER_DENSITY 103>>setpagedevice"
+    Choice "Plus4/+4 (darker)" "<</$BRLASER_TONER_DENSITY 104>>setpagedevice"
+    Choice "Plus5/+5 (darker)" "<</$BRLASER_TONER_DENSITY 105>>setpagedevice"
+    Choice "Plus6/+6 (darker)" "<</$BRLASER_TONER_DENSITY 106>>setpagedevice"
+
+  Option "Duplex/Two-Sided Printing" PickOne AnySetup 25
+    Choice "DuplexTumble/Short-Edge Binding" "<</Duplex true/Tumble true>>setpagedevice"
+    Choice "DuplexNoTumble/Long-Edge Binding" "<</Duplex true/Tumble false>>setpagedevice"
+    *Choice "None/Off" "<</Duplex false/Tumble false>>setpagedevice"
+
+  UIConstraints "*MediaType ENVELOPES *Duplex"
+  UIConstraints "*MediaType ENVTHICK *Duplex"
+  UIConstraints "*MediaType ENVTHIN *Duplex"
+  UIConstraints "*MediaType LABEL *Duplex"
+  UIConstraints "*MediaType POSTCARD *Duplex"
+  UIConstraints "*PageSize 184x260mm *Duplex"
+  UIConstraints "*PageRegion 184x260mm *Duplex"
+  UIConstraints "*PageSize 195x270mm *Duplex"
+  UIConstraints "*PageRegion 195x270mm *Duplex"
+  UIConstraints "*PageSize 197x273mm *Duplex"
+  UIConstraints "*PageRegion 197x273mm *Duplex"
+  UIConstraints "*PageSize 210x270mm *InputSlot Tray2"
+  UIConstraints "*PageRegion 210x270mm *InputSlot Tray2"
+  UIConstraints "*PageSize 210x270mm *InputSlot Tray3"
+  UIConstraints "*PageRegion 210x270mm *InputSlot Tray3"
+  UIConstraints "*PageSize 3x5 *InputSlot Tray1"
+  UIConstraints "*PageRegion 3x5 *InputSlot Tray1"
+  UIConstraints "*PageSize 3x5 *InputSlot Tray2"
+  UIConstraints "*PageRegion 3x5 *InputSlot Tray2"
+  UIConstraints "*PageSize 3x5 *InputSlot Tray3"
+  UIConstraints "*PageRegion 3x5 *InputSlot Tray3"
+  UIConstraints "*PageSize 3x5 *Duplex"
+  UIConstraints "*PageRegion 3x5 *Duplex"
+  UIConstraints "*PageSize A5 *Duplex"
+  UIConstraints "*PageRegion A5 *Duplex"
+  UIConstraints "*PageSize A5Rotated *InputSlot Tray2"
+  UIConstraints "*PageRegion A5Rotated *InputSlot Tray2"
+  UIConstraints "*PageSize A5Rotated *InputSlot Tray3"
+  UIConstraints "*PageRegion A5Rotated *InputSlot Tray3"
+  UIConstraints "*PageSize A5Rotated *Duplex"
+  UIConstraints "*PageRegion A5Rotated *Duplex"
+  UIConstraints "*PageSize A6 *InputSlot Tray2"
+  UIConstraints "*PageRegion A6 *InputSlot Tray2"
+  UIConstraints "*PageSize A6 *InputSlot Tray3"
+  UIConstraints "*PageRegion A6 *InputSlot Tray3"
+  UIConstraints "*PageSize A6 *Duplex"
+  UIConstraints "*PageRegion A6 *Duplex"
+  UIConstraints "*PageSize B5 *Duplex"
+  UIConstraints "*PageRegion B5 *Duplex"
+  UIConstraints "*PageSize B6 *InputSlot Tray1"
+  UIConstraints "*PageRegion B6 *InputSlot Tray1"
+  UIConstraints "*PageSize B6 *InputSlot Tray2"
+  UIConstraints "*PageRegion B6 *InputSlot Tray2"
+  UIConstraints "*PageSize B6 *InputSlot Tray3"
+  UIConstraints "*PageRegion B6 *InputSlot Tray3"
+  UIConstraints "*PageSize B6 *Duplex"
+  UIConstraints "*PageRegion B6 *Duplex"
+  UIConstraints "*PageSize Env10 *InputSlot Tray1"
+  UIConstraints "*PageRegion Env10 *InputSlot Tray1"
+  UIConstraints "*PageSize Env10 *InputSlot Tray2"
+  UIConstraints "*PageRegion Env10 *InputSlot Tray2"
+  UIConstraints "*PageSize Env10 *InputSlot Tray3"
+  UIConstraints "*PageRegion Env10 *InputSlot Tray3"
+  UIConstraints "*PageSize Env10 *Duplex"
+  UIConstraints "*PageRegion Env10 *Duplex"
+  UIConstraints "*PageSize EnvC5 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvC5 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvC5 *InputSlot Tray2"
+  UIConstraints "*PageRegion EnvC5 *InputSlot Tray2"
+  UIConstraints "*PageSize EnvC5 *InputSlot Tray3"
+  UIConstraints "*PageRegion EnvC5 *InputSlot Tray3"
+  UIConstraints "*PageSize EnvC5 *Duplex"
+  UIConstraints "*PageRegion EnvC5 *Duplex"
+  UIConstraints "*PageSize EnvChou3 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvChou3 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvChou3 *InputSlot Tray2"
+  UIConstraints "*PageRegion EnvChou3 *InputSlot Tray2"
+  UIConstraints "*PageSize EnvChou3 *InputSlot Tray3"
+  UIConstraints "*PageRegion EnvChou3 *InputSlot Tray3"
+  UIConstraints "*PageSize EnvChou3 *Duplex"
+  UIConstraints "*PageRegion EnvChou3 *Duplex"
+  UIConstraints "*PageSize EnvChou4 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvChou4 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvChou4 *InputSlot Tray2"
+  UIConstraints "*PageRegion EnvChou4 *InputSlot Tray2"
+  UIConstraints "*PageSize EnvChou4 *InputSlot Tray3"
+  UIConstraints "*PageRegion EnvChou4 *InputSlot Tray3"
+  UIConstraints "*PageSize EnvChou4 *Duplex"
+  UIConstraints "*PageRegion EnvChou4 *Duplex"
+  UIConstraints "*PageSize EnvDL *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvDL *InputSlot Tray1"
+  UIConstraints "*PageSize EnvDL *InputSlot Tray2"
+  UIConstraints "*PageRegion EnvDL *InputSlot Tray2"
+  UIConstraints "*PageSize EnvDL *InputSlot Tray3"
+  UIConstraints "*PageRegion EnvDL *InputSlot Tray3"
+  UIConstraints "*PageSize EnvDL *Duplex"
+  UIConstraints "*PageRegion EnvDL *Duplex"
+  UIConstraints "*PageSize EnvMonarch *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvMonarch *InputSlot Tray1"
+  UIConstraints "*PageSize EnvMonarch *InputSlot Tray2"
+  UIConstraints "*PageRegion EnvMonarch *InputSlot Tray2"
+  UIConstraints "*PageSize EnvMonarch *InputSlot Tray3"
+  UIConstraints "*PageRegion EnvMonarch *InputSlot Tray3"
+  UIConstraints "*PageSize EnvMonarch *Duplex"
+  UIConstraints "*PageRegion EnvMonarch *Duplex"
+  UIConstraints "*PageSize EnvYou4 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvYou4 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvYou4 *InputSlot Tray2"
+  UIConstraints "*PageRegion EnvYou4 *InputSlot Tray2"
+  UIConstraints "*PageSize EnvYou4 *InputSlot Tray3"
+  UIConstraints "*PageRegion EnvYou4 *InputSlot Tray3"
+  UIConstraints "*PageSize EnvYou4 *Duplex"
+  UIConstraints "*PageRegion EnvYou4 *Duplex"
+  UIConstraints "*PageSize Executive *Duplex"
+  UIConstraints "*PageRegion Executive *Duplex"
+  UIConstraints "*PageSize ISOB5 *InputSlot Tray1"
+  UIConstraints "*PageRegion ISOB5 *InputSlot Tray1"
+  UIConstraints "*PageSize ISOB5 *Duplex"
+  UIConstraints "*PageRegion ISOB5 *Duplex"
+  UIConstraints "*PageSize Postcard *InputSlot Tray2"
+  UIConstraints "*PageRegion Postcard *InputSlot Tray2"
+  UIConstraints "*PageSize Postcard *InputSlot Tray3"
+  UIConstraints "*PageRegion Postcard *InputSlot Tray3"
+  UIConstraints "*PageSize Postcard *Duplex"
+  UIConstraints "*PageRegion Postcard *Duplex"
+  {
+    ModelName "MFC-8530DN"
+    Attribute "NickName" "" "Brother MFC-8530DN, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-8530DN"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br8530dn.ppd"
+  }
+
+  {
+    ModelName "MFC-L5800DW series"
+    Attribute "NickName" "" "Brother MFC-L5800DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L5800DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl5800dw.ppd"
+  }
+
+  {
+    ModelName "MFC-L5850DW series"
+    Attribute "NickName" "" "Brother MFC-L5850DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L5850DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl5850dw.ppd"
+  }
+
+  {
+    ModelName "MFC-L5755DW series"
+    Attribute "NickName" "" "Brother MFC-L5755DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L5755DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl5755dw.ppd"
+  }
+
+  {
+    ModelName "MFC-L6702DW"
+    Attribute "NickName" "" "Brother MFC-L6702DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L6702DW"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl6702dw.ppd"
+  }
+
+  {
+    ModelName "MFC-L5802DW"
+    Attribute "NickName" "" "Brother MFC-L5802DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L5802DW"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl5802dw.ppd"
+  }
+
+  {
+    ModelName "MFC-L5902DW"
+    Attribute "NickName" "" "Brother MFC-L5902DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L5902DW"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl5902dw.ppd"
+  }
+
+  {
+    ModelName "MFC-8540DN"
+    Attribute "NickName" "" "Brother MFC-8540DN, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-8540DN"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br8540dn.ppd"
+  }
+
+  {
+    ModelName "DCP-L5502DN"
+    Attribute "NickName" "" "Brother DCP-L5502DN, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-L5502DN"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl5502dn.ppd"
+  }
+
+  {
+    ModelName "MFC-L5700DN series"
+    Attribute "NickName" "" "Brother MFC-L5700DN series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L5700DN series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl5700dn.ppd"
+  }
+
+  {
+    ModelName "MFC-8535DN"
+    Attribute "NickName" "" "Brother MFC-8535DN, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-8535DN"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br8535dn.ppd"
+  }
+
+  {
+    ModelName "MFC-L5702DW"
+    Attribute "NickName" "" "Brother MFC-L5702DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L5702DW"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl5702dw.ppd"
+  }
+
+  {
+    ModelName "DCP-L5500DN series"
+    Attribute "NickName" "" "Brother DCP-L5500DN series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-L5500DN series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl5500dn.ppd"
+  }
+
+  {
+    ModelName "MFC-L5900DW series"
+    Attribute "NickName" "" "Brother MFC-L5900DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L5900DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl5900dw.ppd"
+  }
+
+  {
+    ModelName "DCP-L5652DN"
+    Attribute "NickName" "" "Brother DCP-L5652DN, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-L5652DN"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl5652dn.ppd"
+  }
+
+  {
+    ModelName "MFC-L6750DW series"
+    Attribute "NickName" "" "Brother MFC-L6750DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L6750DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl6750dw.ppd"
+  }
+
+  {
+    ModelName "MFC-L6700DW series"
+    Attribute "NickName" "" "Brother MFC-L6700DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L6700DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl6700dw.ppd"
+  }
+
+  {
+    ModelName "DCP-L5500D series"
+    Attribute "NickName" "" "Brother DCP-L5500D series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-L5500D series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl5500d.ppd"
+  }
+
+  {
+    ModelName "DCP-L5600DN series"
+    Attribute "NickName" "" "Brother DCP-L5600DN series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-L5600DN series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl5600dn.ppd"
+  }
+
+  {
+    ModelName "DCP-L5650DN series"
+    Attribute "NickName" "" "Brother DCP-L5650DN series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-L5650DN series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl5650dn.ppd"
+  }
+
+  {
+    ModelName "DCP-L5602DN"
+    Attribute "NickName" "" "Brother DCP-L5602DN, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-L5602DN"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl5602dn.ppd"
+  }
+
+  {
+    ModelName "MFC-L5750DW series"
+    Attribute "NickName" "" "Brother MFC-L5750DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L5750DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl5750dw.ppd"
+  }
+
+  {
+    ModelName "MFC-L5700DW series"
+    Attribute "NickName" "" "Brother MFC-L5700DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L5700DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl5700dw.ppd"
+  }
+
+  // [models 5000 99ce273c]
+}
+
+// Group b0900be4 of rastertobrother5000
+{
+  HWMargins 12 12 12 12
+  *MediaSize A4
+  MediaSize Letter
+  MediaSize Legal
+  MediaSize IndiaLegal
+  MediaSize MexicanLegal
+  MediaSize Executive
+  MediaSize A5
+  MediaSize A5Rotated
+  MediaSize A6
+  MediaSize ISOB5
+  MediaSize B5
+  MediaSize B6
+  MediaSize EnvDL
+  MediaSize EnvC5
+  MediaSize Env10
+  MediaSize EnvMonarch
+  MediaSize 3x5
+  MediaSize FanFoldGermanLegal
+  MediaSize Postcard
+  MediaSize EnvYou4
+  MediaSize EnvChou3
+  MediaSize EnvChou4
+  MediaSize 210x270mm
+  MediaSize 195x270mm
+  MediaSize 184x260mm
+  MediaSize 197x273mm
+
+  *MediaType 0 "REGULAR/Plain Paper"
+  MediaType 1 "THIN/Thin Paper"
+  MediaType 2 "THICK/Thick Paper"
+  MediaType 3 "THICK2/Thicker Paper"
+  MediaType 4 "BOND/Bond Paper"
+  MediaType 5 "ENVELOPES/Envelopes"
+  MediaType 6 "ENVTHICK/Env. Thick"
+  MediaType 7 "ENVTHIN/Env. Thin"
+  MediaType 8 "RECYCLED/Recycled Paper"
+  MediaType 9 "LABEL/Label"
+  MediaType 10 "POSTCARD/Postcard"
+  MediaType 11 "LETTERHEAD/Letterhead"
+  MediaType 12 "COLOR/Colored Paper"
+
+  *InputSlot 0 "Auto/Printer Auto-Select"
+  InputSlot 1 "Tray1/Tray1"
+  InputSlot 2 "Tray2/Tray2"
+  InputSlot 3 "Tray3/Tray3"
+  InputSlot 4 "Tray4/Tray4"
+  InputSlot 5 "Tray5/Tray5"
+  InputSlot 6 "MPTray/MP Tray"
+
+  Option "Resolution/Print Quality" PickOne AnySetup 10
+    Choice "300dpi/300 dpi" "$BR300_5000/$BRLASER_JOB_STYLE 6/$BRLASER_FLAGS 1>>setpagedevice"
+    *Choice "600dpi/600 dpi" "$BR600_5000/$BRLASER_JOB_STYLE 6/$BRLASER_FLAGS 1>>setpagedevice"
+    Choice "1200x600dpi/HQ 1200" "$BRHQ_5000/$BRLASER_JOB_STYLE 6/$BRLASER_FLAGS 1>>setpagedevice"
+    Choice "1200x1200dpi/1200 dpi" "$BRFULL_5000/$BRLASER_JOB_STYLE 6/$BRLASER_FLAGS 1>>setpagedevice"
+
+  Option "BRHalfTonePattern/Graphics Quality" PickOne AnySetup 22
+    *Choice "Brother/Graphics" "<</$BRLASER_HALFTONE_MODE 0>>setpagedevice"
+    Choice "Brother4/Text" "<</$BRLASER_HALFTONE_MODE 1>>setpagedevice"
+
+  Option "BRImproveOutput/Improvement Settings" PickOne AnySetup 30
+    *Choice "OFF/Off" "<</$BRLASER_IMPROVE_OUTPUT 0>>setpagedevice"
+    Choice "BRLessPaperCurl/Reduce Paper Curl" "<</$BRLASER_IMPROVE_OUTPUT 1>>setpagedevice"
+    Choice "BRFixIntensity/Improve Toner Fixing" "<</$BRLASER_IMPROVE_OUTPUT 2>>setpagedevice"
+
+  Option "TonerSaveMode/Toner Save Mode" Boolean AnySetup 10
+    *Choice False/Off "<</$BRLASER_ECONOMODE 0>>setpagedevice"
+    Choice True/On "<</$BRLASER_ECONOMODE 1>>setpagedevice"
+
+  Option "BRQuietMode/Quiet Mode" PickOne AnySetup 35
+    *Choice "UseDeviceSettings/Use device settings" "<</$BRLASER_QUIET_MODE 0>>setpagedevice"
+    Choice "ON/Quiet Mode On" "<</$BRLASER_QUIET_MODE 1>>setpagedevice"
+
+  Option "BRDensityAdjustment/Density Adjustment" PickOne AnySetup 40
+    *Choice "Default/Printer Default" "<</$BRLASER_TONER_DENSITY 0>>setpagedevice"
+    Choice "Minus6/-6 (lighter)" "<</$BRLASER_TONER_DENSITY 94>>setpagedevice"
+    Choice "Minus5/-5 (lighter)" "<</$BRLASER_TONER_DENSITY 95>>setpagedevice"
+    Choice "Minus4/-4 (lighter)" "<</$BRLASER_TONER_DENSITY 96>>setpagedevice"
+    Choice "Minus3/-3 (lighter)" "<</$BRLASER_TONER_DENSITY 97>>setpagedevice"
+    Choice "Minus2/-2 (lighter)" "<</$BRLASER_TONER_DENSITY 98>>setpagedevice"
+    Choice "Minus1/-1 (lighter)" "<</$BRLASER_TONER_DENSITY 99>>setpagedevice"
+    Choice "Zero/0" "<</$BRLASER_TONER_DENSITY 100>>setpagedevice"
+    Choice "Plus1/+1 (darker)" "<</$BRLASER_TONER_DENSITY 101>>setpagedevice"
+    Choice "Plus2/+2 (darker)" "<</$BRLASER_TONER_DENSITY 102>>setpagedevice"
+    Choice "Plus3/+3 (darker)" "<</$BRLASER_TONER_DENSITY 103>>setpagedevice"
+    Choice "Plus4/+4 (darker)" "<</$BRLASER_TONER_DENSITY 104>>setpagedevice"
+    Choice "Plus5/+5 (darker)" "<</$BRLASER_TONER_DENSITY 105>>setpagedevice"
+    Choice "Plus6/+6 (darker)" "<</$BRLASER_TONER_DENSITY 106>>setpagedevice"
+
+  Option "Duplex/Two-Sided Printing" PickOne AnySetup 25
+    Choice "DuplexTumble/Short-Edge Binding" "<</Duplex true/Tumble true>>setpagedevice"
+    Choice "DuplexNoTumble/Long-Edge Binding" "<</Duplex true/Tumble false>>setpagedevice"
+    *Choice "None/Off" "<</Duplex false/Tumble false>>setpagedevice"
+
+  UIConstraints "*MediaType ENVELOPES *Duplex"
+  UIConstraints "*MediaType ENVTHICK *Duplex"
+  UIConstraints "*MediaType ENVTHIN *Duplex"
+  UIConstraints "*MediaType LABEL *Duplex"
+  UIConstraints "*MediaType POSTCARD *Duplex"
+  UIConstraints "*PageSize 184x260mm *Duplex"
+  UIConstraints "*PageRegion 184x260mm *Duplex"
+  UIConstraints "*PageSize 195x270mm *Duplex"
+  UIConstraints "*PageRegion 195x270mm *Duplex"
+  UIConstraints "*PageSize 197x273mm *Duplex"
+  UIConstraints "*PageRegion 197x273mm *Duplex"
+  UIConstraints "*PageSize 210x270mm *InputSlot Tray2"
+  UIConstraints "*PageRegion 210x270mm *InputSlot Tray2"
+  UIConstraints "*PageSize 210x270mm *InputSlot Tray3"
+  UIConstraints "*PageRegion 210x270mm *InputSlot Tray3"
+  UIConstraints "*PageSize 210x270mm *InputSlot Tray4"
+  UIConstraints "*PageRegion 210x270mm *InputSlot Tray4"
+  UIConstraints "*PageSize 210x270mm *InputSlot Tray5"
+  UIConstraints "*PageRegion 210x270mm *InputSlot Tray5"
+  UIConstraints "*PageSize 3x5 *InputSlot Tray1"
+  UIConstraints "*PageRegion 3x5 *InputSlot Tray1"
+  UIConstraints "*PageSize 3x5 *InputSlot Tray2"
+  UIConstraints "*PageRegion 3x5 *InputSlot Tray2"
+  UIConstraints "*PageSize 3x5 *InputSlot Tray3"
+  UIConstraints "*PageRegion 3x5 *InputSlot Tray3"
+  UIConstraints "*PageSize 3x5 *InputSlot Tray4"
+  UIConstraints "*PageRegion 3x5 *InputSlot Tray4"
+  UIConstraints "*PageSize 3x5 *InputSlot Tray5"
+  UIConstraints "*PageRegion 3x5 *InputSlot Tray5"
+  UIConstraints "*PageSize 3x5 *Duplex"
+  UIConstraints "*PageRegion 3x5 *Duplex"
+  UIConstraints "*PageSize A5 *Duplex"
+  UIConstraints "*PageRegion A5 *Duplex"
+  UIConstraints "*PageSize A5Rotated *InputSlot Tray2"
+  UIConstraints "*PageRegion A5Rotated *InputSlot Tray2"
+  UIConstraints "*PageSize A5Rotated *InputSlot Tray3"
+  UIConstraints "*PageRegion A5Rotated *InputSlot Tray3"
+  UIConstraints "*PageSize A5Rotated *InputSlot Tray4"
+  UIConstraints "*PageRegion A5Rotated *InputSlot Tray4"
+  UIConstraints "*PageSize A5Rotated *InputSlot Tray5"
+  UIConstraints "*PageRegion A5Rotated *InputSlot Tray5"
+  UIConstraints "*PageSize A5Rotated *Duplex"
+  UIConstraints "*PageRegion A5Rotated *Duplex"
+  UIConstraints "*PageSize A6 *InputSlot Tray2"
+  UIConstraints "*PageRegion A6 *InputSlot Tray2"
+  UIConstraints "*PageSize A6 *InputSlot Tray3"
+  UIConstraints "*PageRegion A6 *InputSlot Tray3"
+  UIConstraints "*PageSize A6 *InputSlot Tray4"
+  UIConstraints "*PageRegion A6 *InputSlot Tray4"
+  UIConstraints "*PageSize A6 *InputSlot Tray5"
+  UIConstraints "*PageRegion A6 *InputSlot Tray5"
+  UIConstraints "*PageSize A6 *Duplex"
+  UIConstraints "*PageRegion A6 *Duplex"
+  UIConstraints "*PageSize B5 *Duplex"
+  UIConstraints "*PageRegion B5 *Duplex"
+  UIConstraints "*PageSize B6 *InputSlot Tray1"
+  UIConstraints "*PageRegion B6 *InputSlot Tray1"
+  UIConstraints "*PageSize B6 *InputSlot Tray2"
+  UIConstraints "*PageRegion B6 *InputSlot Tray2"
+  UIConstraints "*PageSize B6 *InputSlot Tray3"
+  UIConstraints "*PageRegion B6 *InputSlot Tray3"
+  UIConstraints "*PageSize B6 *InputSlot Tray4"
+  UIConstraints "*PageRegion B6 *InputSlot Tray4"
+  UIConstraints "*PageSize B6 *InputSlot Tray5"
+  UIConstraints "*PageRegion B6 *InputSlot Tray5"
+  UIConstraints "*PageSize B6 *Duplex"
+  UIConstraints "*PageRegion B6 *Duplex"
+  UIConstraints "*PageSize Env10 *InputSlot Tray1"
+  UIConstraints "*PageRegion Env10 *InputSlot Tray1"
+  UIConstraints "*PageSize Env10 *InputSlot Tray2"
+  UIConstraints "*PageRegion Env10 *InputSlot Tray2"
+  UIConstraints "*PageSize Env10 *InputSlot Tray3"
+  UIConstraints "*PageRegion Env10 *InputSlot Tray3"
+  UIConstraints "*PageSize Env10 *InputSlot Tray4"
+  UIConstraints "*PageRegion Env10 *InputSlot Tray4"
+  UIConstraints "*PageSize Env10 *InputSlot Tray5"
+  UIConstraints "*PageRegion Env10 *InputSlot Tray5"
+  UIConstraints "*PageSize Env10 *Duplex"
+  UIConstraints "*PageRegion Env10 *Duplex"
+  UIConstraints "*PageSize EnvC5 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvC5 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvC5 *InputSlot Tray2"
+  UIConstraints "*PageRegion EnvC5 *InputSlot Tray2"
+  UIConstraints "*PageSize EnvC5 *InputSlot Tray3"
+  UIConstraints "*PageRegion EnvC5 *InputSlot Tray3"
+  UIConstraints "*PageSize EnvC5 *InputSlot Tray4"
+  UIConstraints "*PageRegion EnvC5 *InputSlot Tray4"
+  UIConstraints "*PageSize EnvC5 *InputSlot Tray5"
+  UIConstraints "*PageRegion EnvC5 *InputSlot Tray5"
+  UIConstraints "*PageSize EnvC5 *Duplex"
+  UIConstraints "*PageRegion EnvC5 *Duplex"
+  UIConstraints "*PageSize EnvChou3 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvChou3 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvChou3 *InputSlot Tray2"
+  UIConstraints "*PageRegion EnvChou3 *InputSlot Tray2"
+  UIConstraints "*PageSize EnvChou3 *InputSlot Tray3"
+  UIConstraints "*PageRegion EnvChou3 *InputSlot Tray3"
+  UIConstraints "*PageSize EnvChou3 *InputSlot Tray4"
+  UIConstraints "*PageRegion EnvChou3 *InputSlot Tray4"
+  UIConstraints "*PageSize EnvChou3 *InputSlot Tray5"
+  UIConstraints "*PageRegion EnvChou3 *InputSlot Tray5"
+  UIConstraints "*PageSize EnvChou3 *Duplex"
+  UIConstraints "*PageRegion EnvChou3 *Duplex"
+  UIConstraints "*PageSize EnvChou4 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvChou4 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvChou4 *InputSlot Tray2"
+  UIConstraints "*PageRegion EnvChou4 *InputSlot Tray2"
+  UIConstraints "*PageSize EnvChou4 *InputSlot Tray3"
+  UIConstraints "*PageRegion EnvChou4 *InputSlot Tray3"
+  UIConstraints "*PageSize EnvChou4 *InputSlot Tray4"
+  UIConstraints "*PageRegion EnvChou4 *InputSlot Tray4"
+  UIConstraints "*PageSize EnvChou4 *InputSlot Tray5"
+  UIConstraints "*PageRegion EnvChou4 *InputSlot Tray5"
+  UIConstraints "*PageSize EnvChou4 *Duplex"
+  UIConstraints "*PageRegion EnvChou4 *Duplex"
+  UIConstraints "*PageSize EnvDL *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvDL *InputSlot Tray1"
+  UIConstraints "*PageSize EnvDL *InputSlot Tray2"
+  UIConstraints "*PageRegion EnvDL *InputSlot Tray2"
+  UIConstraints "*PageSize EnvDL *InputSlot Tray3"
+  UIConstraints "*PageRegion EnvDL *InputSlot Tray3"
+  UIConstraints "*PageSize EnvDL *InputSlot Tray4"
+  UIConstraints "*PageRegion EnvDL *InputSlot Tray4"
+  UIConstraints "*PageSize EnvDL *InputSlot Tray5"
+  UIConstraints "*PageRegion EnvDL *InputSlot Tray5"
+  UIConstraints "*PageSize EnvDL *Duplex"
+  UIConstraints "*PageRegion EnvDL *Duplex"
+  UIConstraints "*PageSize EnvMonarch *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvMonarch *InputSlot Tray1"
+  UIConstraints "*PageSize EnvMonarch *InputSlot Tray2"
+  UIConstraints "*PageRegion EnvMonarch *InputSlot Tray2"
+  UIConstraints "*PageSize EnvMonarch *InputSlot Tray3"
+  UIConstraints "*PageRegion EnvMonarch *InputSlot Tray3"
+  UIConstraints "*PageSize EnvMonarch *InputSlot Tray4"
+  UIConstraints "*PageRegion EnvMonarch *InputSlot Tray4"
+  UIConstraints "*PageSize EnvMonarch *InputSlot Tray5"
+  UIConstraints "*PageRegion EnvMonarch *InputSlot Tray5"
+  UIConstraints "*PageSize EnvMonarch *Duplex"
+  UIConstraints "*PageRegion EnvMonarch *Duplex"
+  UIConstraints "*PageSize EnvYou4 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvYou4 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvYou4 *InputSlot Tray2"
+  UIConstraints "*PageRegion EnvYou4 *InputSlot Tray2"
+  UIConstraints "*PageSize EnvYou4 *InputSlot Tray3"
+  UIConstraints "*PageRegion EnvYou4 *InputSlot Tray3"
+  UIConstraints "*PageSize EnvYou4 *InputSlot Tray4"
+  UIConstraints "*PageRegion EnvYou4 *InputSlot Tray4"
+  UIConstraints "*PageSize EnvYou4 *InputSlot Tray5"
+  UIConstraints "*PageRegion EnvYou4 *InputSlot Tray5"
+  UIConstraints "*PageSize EnvYou4 *Duplex"
+  UIConstraints "*PageRegion EnvYou4 *Duplex"
+  UIConstraints "*PageSize Executive *Duplex"
+  UIConstraints "*PageRegion Executive *Duplex"
+  UIConstraints "*PageSize ISOB5 *InputSlot Tray1"
+  UIConstraints "*PageRegion ISOB5 *InputSlot Tray1"
+  UIConstraints "*PageSize ISOB5 *Duplex"
+  UIConstraints "*PageRegion ISOB5 *Duplex"
+  UIConstraints "*PageSize Postcard *InputSlot Tray2"
+  UIConstraints "*PageRegion Postcard *InputSlot Tray2"
+  UIConstraints "*PageSize Postcard *InputSlot Tray3"
+  UIConstraints "*PageRegion Postcard *InputSlot Tray3"
+  UIConstraints "*PageSize Postcard *InputSlot Tray4"
+  UIConstraints "*PageRegion Postcard *InputSlot Tray4"
+  UIConstraints "*PageSize Postcard *InputSlot Tray5"
+  UIConstraints "*PageRegion Postcard *InputSlot Tray5"
+  UIConstraints "*PageSize Postcard *Duplex"
+  UIConstraints "*PageRegion Postcard *Duplex"
+  {
+    ModelName "MFC-L6902DW"
+    Attribute "NickName" "" "Brother MFC-L6902DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L6902DW"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl6902dw.ppd"
+  }
+
+  {
+    ModelName "MFC-L6800DW series"
+    Attribute "NickName" "" "Brother MFC-L6800DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L6800DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl6800dw.ppd"
+  }
+
+  {
+    ModelName "MFC-L6900DW series"
+    Attribute "NickName" "" "Brother MFC-L6900DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L6900DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl6900dw.ppd"
+  }
+
+  {
+    ModelName "DCP-L6600DW series"
+    Attribute "NickName" "" "Brother DCP-L6600DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-L6600DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl6600dw.ppd"
+  }
+
+  // [models 5000 b0900be4]
+}
+
+// Group d8dc3601 of rastertobrother5000
+{
+  HWMargins 12 12 12 12
+  *MediaSize A4
+  MediaSize Letter
+  MediaSize Legal
+  MediaSize IndiaLegal
+  MediaSize MexicanLegal
+  MediaSize Executive
+  MediaSize A5
+  MediaSize A5Rotated
+  MediaSize A6
+  MediaSize ISOB5
+  MediaSize B5
+  MediaSize B6
+  MediaSize EnvDL
+  MediaSize EnvC5
+  MediaSize Env10
+  MediaSize EnvMonarch
+  MediaSize 3x5
+  MediaSize FanFoldGermanLegal
+  MediaSize Postcard
+  MediaSize EnvYou4
+  MediaSize EnvChou3
+  MediaSize EnvChou4
+  MediaSize 210x270mm
+  MediaSize 195x270mm
+  MediaSize 184x260mm
+  MediaSize 197x273mm
+
+  *MediaType 0 "REGULAR/Plain Paper"
+  MediaType 1 "THIN/Thin Paper"
+  MediaType 2 "THICK/Thick Paper"
+  MediaType 3 "THICK2/Thicker Paper"
+  MediaType 4 "BOND/Bond Paper"
+  MediaType 5 "ENVELOPES/Envelopes"
+  MediaType 6 "ENVTHICK/Env. Thick"
+  MediaType 7 "ENVTHIN/Env. Thin"
+  MediaType 8 "RECYCLED/Recycled Paper"
+  MediaType 9 "LABEL/Label"
+  MediaType 10 "POSTCARD/Postcard"
+  MediaType 11 "LETTERHEAD/Letterhead"
+  MediaType 12 "COLOR/Colored Paper"
+
+  *InputSlot 0 "Auto/Printer Auto-Select"
+  InputSlot 1 "Tray1/Tray1"
+  InputSlot 2 "Tray2/Tray2"
+  InputSlot 3 "Tray3/Tray3"
+  InputSlot 6 "MPTray/MP Tray"
+
+  Option "Resolution/Print Quality" PickOne AnySetup 10
+    Choice "300dpi/300 dpi" "$BR300_5000/$BRLASER_JOB_STYLE 6/$BRLASER_FLAGS 0>>setpagedevice"
+    *Choice "600dpi/600 dpi" "$BR600_5000/$BRLASER_JOB_STYLE 6/$BRLASER_FLAGS 0>>setpagedevice"
+    Choice "1200x600dpi/HQ 1200" "$BRHQ_5000/$BRLASER_JOB_STYLE 6/$BRLASER_FLAGS 0>>setpagedevice"
+    Choice "1200x1200dpi/1200 dpi" "$BRFULL_5000/$BRLASER_JOB_STYLE 6/$BRLASER_FLAGS 0>>setpagedevice"
+
+  Option "BRHalfTonePattern/Graphics Quality" PickOne AnySetup 22
+    *Choice "Brother/Graphics" "<</$BRLASER_HALFTONE_MODE 0>>setpagedevice"
+    Choice "Brother4/Text" "<</$BRLASER_HALFTONE_MODE 1>>setpagedevice"
+
+  Option "BRImproveOutput/Improvement Settings" PickOne AnySetup 30
+    *Choice "OFF/Off" "<</$BRLASER_IMPROVE_OUTPUT 0>>setpagedevice"
+    Choice "BRLessPaperCurl/Reduce Paper Curl" "<</$BRLASER_IMPROVE_OUTPUT 1>>setpagedevice"
+    Choice "BRFixIntensity/Improve Toner Fixing" "<</$BRLASER_IMPROVE_OUTPUT 2>>setpagedevice"
+
+  Option "TonerSaveMode/Toner Save Mode" Boolean AnySetup 10
+    *Choice False/Off "<</$BRLASER_ECONOMODE 0>>setpagedevice"
+    Choice True/On "<</$BRLASER_ECONOMODE 1>>setpagedevice"
+
+  Option "BRQuietMode/Quiet Mode" PickOne AnySetup 35
+    *Choice "UseDeviceSettings/Use device settings" "<</$BRLASER_QUIET_MODE 0>>setpagedevice"
+    Choice "ON/Quiet Mode On" "<</$BRLASER_QUIET_MODE 1>>setpagedevice"
+
+  Option "BRDensityAdjustment/Density Adjustment" PickOne AnySetup 40
+    *Choice "Default/Printer Default" "<</$BRLASER_TONER_DENSITY 0>>setpagedevice"
+    Choice "Minus6/-6 (lighter)" "<</$BRLASER_TONER_DENSITY 94>>setpagedevice"
+    Choice "Minus5/-5 (lighter)" "<</$BRLASER_TONER_DENSITY 95>>setpagedevice"
+    Choice "Minus4/-4 (lighter)" "<</$BRLASER_TONER_DENSITY 96>>setpagedevice"
+    Choice "Minus3/-3 (lighter)" "<</$BRLASER_TONER_DENSITY 97>>setpagedevice"
+    Choice "Minus2/-2 (lighter)" "<</$BRLASER_TONER_DENSITY 98>>setpagedevice"
+    Choice "Minus1/-1 (lighter)" "<</$BRLASER_TONER_DENSITY 99>>setpagedevice"
+    Choice "Zero/0" "<</$BRLASER_TONER_DENSITY 100>>setpagedevice"
+    Choice "Plus1/+1 (darker)" "<</$BRLASER_TONER_DENSITY 101>>setpagedevice"
+    Choice "Plus2/+2 (darker)" "<</$BRLASER_TONER_DENSITY 102>>setpagedevice"
+    Choice "Plus3/+3 (darker)" "<</$BRLASER_TONER_DENSITY 103>>setpagedevice"
+    Choice "Plus4/+4 (darker)" "<</$BRLASER_TONER_DENSITY 104>>setpagedevice"
+    Choice "Plus5/+5 (darker)" "<</$BRLASER_TONER_DENSITY 105>>setpagedevice"
+    Choice "Plus6/+6 (darker)" "<</$BRLASER_TONER_DENSITY 106>>setpagedevice"
+
+  Option "Duplex/Two-Sided Printing" PickOne AnySetup 25
+    Choice "DuplexTumble/Short-Edge Binding" "<</Duplex true/Tumble true>>setpagedevice"
+    Choice "DuplexNoTumble/Long-Edge Binding" "<</Duplex true/Tumble false>>setpagedevice"
+    *Choice "None/Off" "<</Duplex false/Tumble false>>setpagedevice"
+
+  UIConstraints "*MediaType ENVELOPES *Duplex"
+  UIConstraints "*MediaType ENVTHICK *Duplex"
+  UIConstraints "*MediaType ENVTHIN *Duplex"
+  UIConstraints "*MediaType LABEL *Duplex"
+  UIConstraints "*MediaType POSTCARD *Duplex"
+  UIConstraints "*PageSize 184x260mm *Duplex"
+  UIConstraints "*PageRegion 184x260mm *Duplex"
+  UIConstraints "*PageSize 195x270mm *Duplex"
+  UIConstraints "*PageRegion 195x270mm *Duplex"
+  UIConstraints "*PageSize 197x273mm *Duplex"
+  UIConstraints "*PageRegion 197x273mm *Duplex"
+  UIConstraints "*PageSize 210x270mm *InputSlot Tray2"
+  UIConstraints "*PageRegion 210x270mm *InputSlot Tray2"
+  UIConstraints "*PageSize 210x270mm *InputSlot Tray3"
+  UIConstraints "*PageRegion 210x270mm *InputSlot Tray3"
+  UIConstraints "*PageSize 3x5 *InputSlot Tray1"
+  UIConstraints "*PageRegion 3x5 *InputSlot Tray1"
+  UIConstraints "*PageSize 3x5 *InputSlot Tray2"
+  UIConstraints "*PageRegion 3x5 *InputSlot Tray2"
+  UIConstraints "*PageSize 3x5 *InputSlot Tray3"
+  UIConstraints "*PageRegion 3x5 *InputSlot Tray3"
+  UIConstraints "*PageSize 3x5 *Duplex"
+  UIConstraints "*PageRegion 3x5 *Duplex"
+  UIConstraints "*PageSize A5 *Duplex"
+  UIConstraints "*PageRegion A5 *Duplex"
+  UIConstraints "*PageSize A5Rotated *InputSlot Tray2"
+  UIConstraints "*PageRegion A5Rotated *InputSlot Tray2"
+  UIConstraints "*PageSize A5Rotated *InputSlot Tray3"
+  UIConstraints "*PageRegion A5Rotated *InputSlot Tray3"
+  UIConstraints "*PageSize A5Rotated *Duplex"
+  UIConstraints "*PageRegion A5Rotated *Duplex"
+  UIConstraints "*PageSize A6 *InputSlot Tray2"
+  UIConstraints "*PageRegion A6 *InputSlot Tray2"
+  UIConstraints "*PageSize A6 *InputSlot Tray3"
+  UIConstraints "*PageRegion A6 *InputSlot Tray3"
+  UIConstraints "*PageSize A6 *Duplex"
+  UIConstraints "*PageRegion A6 *Duplex"
+  UIConstraints "*PageSize B5 *Duplex"
+  UIConstraints "*PageRegion B5 *Duplex"
+  UIConstraints "*PageSize B6 *InputSlot Tray1"
+  UIConstraints "*PageRegion B6 *InputSlot Tray1"
+  UIConstraints "*PageSize B6 *InputSlot Tray2"
+  UIConstraints "*PageRegion B6 *InputSlot Tray2"
+  UIConstraints "*PageSize B6 *InputSlot Tray3"
+  UIConstraints "*PageRegion B6 *InputSlot Tray3"
+  UIConstraints "*PageSize B6 *Duplex"
+  UIConstraints "*PageRegion B6 *Duplex"
+  UIConstraints "*PageSize Env10 *InputSlot Tray1"
+  UIConstraints "*PageRegion Env10 *InputSlot Tray1"
+  UIConstraints "*PageSize Env10 *InputSlot Tray2"
+  UIConstraints "*PageRegion Env10 *InputSlot Tray2"
+  UIConstraints "*PageSize Env10 *InputSlot Tray3"
+  UIConstraints "*PageRegion Env10 *InputSlot Tray3"
+  UIConstraints "*PageSize Env10 *Duplex"
+  UIConstraints "*PageRegion Env10 *Duplex"
+  UIConstraints "*PageSize EnvC5 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvC5 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvC5 *InputSlot Tray2"
+  UIConstraints "*PageRegion EnvC5 *InputSlot Tray2"
+  UIConstraints "*PageSize EnvC5 *InputSlot Tray3"
+  UIConstraints "*PageRegion EnvC5 *InputSlot Tray3"
+  UIConstraints "*PageSize EnvC5 *Duplex"
+  UIConstraints "*PageRegion EnvC5 *Duplex"
+  UIConstraints "*PageSize EnvChou3 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvChou3 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvChou3 *InputSlot Tray2"
+  UIConstraints "*PageRegion EnvChou3 *InputSlot Tray2"
+  UIConstraints "*PageSize EnvChou3 *InputSlot Tray3"
+  UIConstraints "*PageRegion EnvChou3 *InputSlot Tray3"
+  UIConstraints "*PageSize EnvChou3 *Duplex"
+  UIConstraints "*PageRegion EnvChou3 *Duplex"
+  UIConstraints "*PageSize EnvChou4 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvChou4 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvChou4 *InputSlot Tray2"
+  UIConstraints "*PageRegion EnvChou4 *InputSlot Tray2"
+  UIConstraints "*PageSize EnvChou4 *InputSlot Tray3"
+  UIConstraints "*PageRegion EnvChou4 *InputSlot Tray3"
+  UIConstraints "*PageSize EnvChou4 *Duplex"
+  UIConstraints "*PageRegion EnvChou4 *Duplex"
+  UIConstraints "*PageSize EnvDL *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvDL *InputSlot Tray1"
+  UIConstraints "*PageSize EnvDL *InputSlot Tray2"
+  UIConstraints "*PageRegion EnvDL *InputSlot Tray2"
+  UIConstraints "*PageSize EnvDL *InputSlot Tray3"
+  UIConstraints "*PageRegion EnvDL *InputSlot Tray3"
+  UIConstraints "*PageSize EnvDL *Duplex"
+  UIConstraints "*PageRegion EnvDL *Duplex"
+  UIConstraints "*PageSize EnvMonarch *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvMonarch *InputSlot Tray1"
+  UIConstraints "*PageSize EnvMonarch *InputSlot Tray2"
+  UIConstraints "*PageRegion EnvMonarch *InputSlot Tray2"
+  UIConstraints "*PageSize EnvMonarch *InputSlot Tray3"
+  UIConstraints "*PageRegion EnvMonarch *InputSlot Tray3"
+  UIConstraints "*PageSize EnvMonarch *Duplex"
+  UIConstraints "*PageRegion EnvMonarch *Duplex"
+  UIConstraints "*PageSize EnvYou4 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvYou4 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvYou4 *InputSlot Tray2"
+  UIConstraints "*PageRegion EnvYou4 *InputSlot Tray2"
+  UIConstraints "*PageSize EnvYou4 *InputSlot Tray3"
+  UIConstraints "*PageRegion EnvYou4 *InputSlot Tray3"
+  UIConstraints "*PageSize EnvYou4 *Duplex"
+  UIConstraints "*PageRegion EnvYou4 *Duplex"
+  UIConstraints "*PageSize Executive *Duplex"
+  UIConstraints "*PageRegion Executive *Duplex"
+  UIConstraints "*PageSize ISOB5 *InputSlot Tray1"
+  UIConstraints "*PageRegion ISOB5 *InputSlot Tray1"
+  UIConstraints "*PageSize ISOB5 *Duplex"
+  UIConstraints "*PageRegion ISOB5 *Duplex"
+  UIConstraints "*PageSize Postcard *InputSlot Tray2"
+  UIConstraints "*PageRegion Postcard *InputSlot Tray2"
+  UIConstraints "*PageSize Postcard *InputSlot Tray3"
+  UIConstraints "*PageRegion Postcard *InputSlot Tray3"
+  UIConstraints "*PageSize Postcard *Duplex"
+  UIConstraints "*PageRegion Postcard *Duplex"
+  {
+    ModelName "HL-L5202DW"
+    Attribute "NickName" "" "Brother HL-L5202DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L5202DW"
+    PCFileName "brl5202dw.ppd"
+  }
+
+  {
+    ModelName "HL-L5102DW"
+    Attribute "NickName" "" "Brother HL-L5102DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L5102DW"
+    PCFileName "brl5102dw.ppd"
+  }
+
+  {
+    ModelName "HL-L5000D series"
+    Attribute "NickName" "" "Brother HL-L5000D series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L5000D series"
+    PCFileName "brl5000d.ppd"
+  }
+
+  {
+    ModelName "HL-5590DN"
+    Attribute "NickName" "" "Brother HL-5590DN, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-5590DN"
+    PCFileName "br5590dn.ppd"
+  }
+
+  {
+    ModelName "HL-5580D"
+    Attribute "NickName" "" "Brother HL-5580D, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-5580D"
+    PCFileName "br5580d.ppd"
+  }
+
+  {
+    ModelName "HL-L5200DW series"
+    Attribute "NickName" "" "Brother HL-L5200DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L5200DW series"
+    PCFileName "brl5200dw.ppd"
+  }
+
+  {
+    ModelName "HL-L5100DN series"
+    Attribute "NickName" "" "Brother HL-L5100DN series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L5100DN series"
+    PCFileName "brl5100dn.ppd"
+  }
+
+  {
+    ModelName "HL-5585D"
+    Attribute "NickName" "" "Brother HL-5585D, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-5585D"
+    PCFileName "br5585d.ppd"
+  }
+
+  // [models 5000 d8dc3601]
+}
+
+// [generated groups]

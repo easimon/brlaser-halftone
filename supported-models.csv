@@ -1,0 +1,290 @@
+model,filter,missing
+DCP-1510 series,1110,
+DCP-1600 series,1210,
+DCP-1608,1210,
+DCP-1610NW series,1210,
+DCP-1610W series,1210,
+DCP-1618W,1210,
+DCP-1619,1210,
+DCP-7010,2030,
+DCP-7020,2030,
+DCP-7025,2030,
+DCP-7030,2140,
+DCP-7040,2140,
+DCP-7045N,2140,
+DCP-7055,2130,
+DCP-7055W,2130,
+DCP-7057,2130,
+DCP-7057W,2130,
+DCP-7060D,2130,
+DCP-7065DN,2130,
+DCP-7070DW,2130,
+DCP-7080,2300,
+DCP-7080D,2300,
+DCP-7090,2290,
+DCP-7095D,2290,
+DCP-7180DN,2300,
+DCP-7189DW,2300,
+DCP-7190DN,2290,
+DCP-7195DW,2290,
+DCP-8060,5240,
+DCP-8065DN,5240,
+DCP-8070D,5340,
+DCP-8080DN,5340,
+DCP-8085DN,5340,
+DCP-8110D,5450,
+DCP-8110DN,5450,
+DCP-8112DN,5450,
+DCP-8150DN,5450,
+DCP-8152DN,5450,
+DCP-8155DN,5450,
+DCP-8157DN,5450,
+DCP-8250DN,5450,
+DCP-B7500D series,2290,
+DCP-B7520DW series,2290,
+DCP-B7530DN series,2290,
+DCP-B7535DW series,2290,
+DCP-L2500D series,2300,
+DCP-L2510D series,2290,
+DCP-L2520D series,2300,
+DCP-L2520DW series,2300,
+DCP-L2530DW series,2290,
+DCP-L2535D series,2290,
+DCP-L2535DW series,2290,
+DCP-L2537DW,2290,
+DCP-L2540DN series,2300,
+DCP-L2540DW series,2300,
+DCP-L2550DN series,2290,
+DCP-L2550DW series,2290,
+DCP-L2551DN series,2290,
+DCP-L2560DW series,2300,
+DCP-L5500D series,5000,
+DCP-L5500DN series,5000,
+DCP-L5502DN,5000,
+DCP-L5600DN series,5000,
+DCP-L5602DN,5000,
+DCP-L5650DN series,5000,
+DCP-L5652DN,5000,
+DCP-L6600DW series,5000,
+FAX-2810,2030,send-fax
+FAX-2810N,2030,send-fax
+FAX-2820,2030,send-fax
+FAX-2840,2130,send-fax
+FAX-2845,2130,
+FAX-2890,2130,send-fax
+FAX-2920,2030,send-fax
+FAX-2930,2030,send-fax
+FAX-2940,2130,send-fax
+FAX-2950,2130,send-fax
+FAX-2990,2130,send-fax
+FAX-7860DW,2130,send-fax
+FAX-L2700DN series,2300,send-fax
+FAX-L2710DN,2290,send-fax
+HL-1110 series,1110P,
+HL-1200 series,1200P,
+HL-1208,1200P,
+HL-1210W series,1210,
+HL-1218W,1210,
+HL-1240 series,1030,sleep-time
+HL-1250 series,1030,sleep-time
+HL-1270N series,1030,sleep-time
+HL-1430 series,1030,sleep-time
+HL-1435 series,1030,sleep-time
+HL-1440 series,1030,sleep-time
+HL-1450 series,1030,sleep-time
+HL-1470N series,1030,sleep-time
+HL-1650/1670N series,1030,sleep-time
+HL-1850/1870N series,1030,sleep-time
+HL-2030 series,2030,sleep-time
+HL-2040 series,2030,sleep-time
+HL-2045 series,2030,sleep-time
+HL-2070N series,2030,sleep-time
+HL-2075N series,2030,sleep-time
+HL-2130 series,2130,sleep-time
+HL-2140 series,2140,sleep-time
+HL-2150N series,2140,sleep-time
+HL-2170W series,2140,sleep-time
+HL-2220 series,2130,sleep-time
+HL-2230 series,2130,sleep-time
+HL-2240 series,2130,sleep-time
+HL-2240D series,2130,sleep-time;hq-duplex
+HL-2250DN series,2130,sleep-time
+HL-2260,2300,sleep-time
+HL-2260D,2300,sleep-time
+HL-2270DW series,2130,sleep-time
+HL-2280DW,2130,
+HL-2290,2290,sleep-time
+HL-2295D,2290,sleep-time
+HL-2560DN,2300,sleep-time
+HL-2569DW,2300,sleep-time
+HL-2590DN,2290,sleep-time
+HL-2595DW,2290,sleep-time
+HL-5030 series,1030,sleep-time
+HL-5040 series,1030,sleep-time
+HL-5050 series,1030,sleep-time
+HL-5070DN series,1030,sleep-time
+HL-5070N series,1030,sleep-time
+HL-5130 series,1030,sleep-time
+HL-5140 series,1030,sleep-time
+HL-5150D series,1030,sleep-time
+HL-5170DN series,1030,sleep-time
+HL-5240 series,5240,sleep-time
+HL-5250DN series,5240,sleep-time
+HL-5270DN series,5240,sleep-time
+HL-5280DW series,5240,sleep-time
+HL-5340D series,5340,sleep-time
+HL-5350DN series,5340,sleep-time
+HL-5370DW series,5340,sleep-time
+HL-5380DN series,5340,sleep-time
+HL-5440D series,5450,sleep-time
+HL-5450DN series,5450,sleep-time
+HL-5470DW series,5450,sleep-time
+HL-5580D,5000,sleep-time
+HL-5585D,5000,sleep-time
+HL-5590DN,5000,sleep-time
+HL-5595DN,5000,sleep-time
+HL-5595DNH,5000,sleep-time
+HL-6050 series,5240,sleep-time
+HL-6050D/DN series,5240,sleep-time
+HL-6050DN series,5240,sleep-time
+HL-6180DW series,5450,sleep-time
+HL-B2000D series,2290,sleep-time
+HL-B2050DN series,2290,sleep-time
+HL-B2080DW series,2290,sleep-time
+HL-L2300 series,2300,sleep-time
+HL-L2300D series,2300,sleep-time
+HL-L2305 series,2300,sleep-time
+HL-L2310D series,2290,sleep-time
+HL-L2315D series,2300,sleep-time
+HL-L2320D series,2300,sleep-time
+HL-L2325DW,2290,sleep-time
+HL-L2330D series,2290,sleep-time
+HL-L2335D series,2290,sleep-time
+HL-L2340D series,2300,sleep-time
+HL-L2350DW series,2290,sleep-time
+HL-L2357DW,2290,sleep-time
+HL-L2360D series,2300,sleep-time
+HL-L2370DN series,2290,sleep-time
+HL-L2370DW series,2290,sleep-time
+HL-L2371DN,2290,sleep-time
+HL-L2375DW series,2290,sleep-time
+HL-L2380DW series,2300,
+HL-L2385DW series,2290,sleep-time
+HL-L2390DW,2290,
+HL-L2395DW series,2290,
+HL-L5000D series,5000,sleep-time
+HL-L5100DN series,5000,sleep-time
+HL-L5102DW,5000,sleep-time
+HL-L5200DW series,5000,sleep-time
+HL-L5202DW,5000,sleep-time
+HL-L6200DW series,5000,sleep-time
+HL-L6202DW,5000,sleep-time
+HL-L6250DN series,5000,sleep-time
+HL-L6250DW series,5000,sleep-time
+HL-L6300DW series,5000,sleep-time
+HL-L6400DW series,5000,sleep-time
+HL-L6402DW,5000,sleep-time
+HL-P2500 series,1030,sleep-time
+MFC-1810 series,1110,send-fax
+MFC-1900 series,1210,send-fax
+MFC-1906,1210,send-fax
+MFC-1908,1210,send-fax
+MFC-1910NW series,1210,send-fax
+MFC-1910W series,1210,send-fax
+MFC-1919NW,1210,send-fax
+MFC-7220,2030,send-fax
+MFC-7225N,2030,send-fax
+MFC-7240,2130,send-fax
+MFC-7290,2130,send-fax
+MFC-7320,2140,send-fax
+MFC-7340,2140,send-fax
+MFC-7345N,2140,send-fax
+MFC-7360,2130,send-fax
+MFC-7360N,2130,send-fax
+MFC-7362N,2130,send-fax
+MFC-7365DN,2130,send-fax
+MFC-7380,2300,send-fax
+MFC-7390,2290,send-fax
+MFC-7420,2030,send-fax
+MFC-7440N,2140,send-fax
+MFC-7450,2140,send-fax
+MFC-7460DN,2130,send-fax
+MFC-7470D,2130,send-fax
+MFC-7480D,2300,send-fax
+MFC-7490D,2290,send-fax
+MFC-7820N,2030,send-fax
+MFC-7840N,2140,send-fax
+MFC-7840W,2140,send-fax
+MFC-7860DN,2130,send-fax
+MFC-7860DW,2130,send-fax
+MFC-7880DN,2300,send-fax
+MFC-7889DW,2300,send-fax
+MFC-7890DN,2290,send-fax
+MFC-7895DW,2290,send-fax
+MFC-8370DN,5340,send-fax
+MFC-8380DN,5340,send-fax
+MFC-8460N,5240,send-fax
+MFC-8480DN,5340,send-fax
+MFC-8510DN,5450,send-fax
+MFC-8512DN,5450,send-fax
+MFC-8515DN,5450,send-fax
+MFC-8520DN,5450,send-fax
+MFC-8530DN,5000,send-fax
+MFC-8535DN,5000,send-fax
+MFC-8540DN,5000,send-fax
+MFC-8660DN,5240,send-fax
+MFC-8670DN,5240,send-fax
+MFC-8680DN,5340,send-fax
+MFC-8690DW,5340,send-fax
+MFC-8710DW,5450,send-fax
+MFC-8712DW,5450,send-fax
+MFC-8810DW,5450,send-fax
+MFC-8860DN,5240,send-fax
+MFC-8870DW,5240,send-fax
+MFC-8880DN,5340,send-fax
+MFC-8890DW,5340,send-fax
+MFC-8910DW,5450,send-fax
+MFC-8912DW,5450,send-fax
+MFC-8950DW,5450,send-fax
+MFC-8952DW,5450,send-fax
+MFC-B7700D,2290,send-fax
+MFC-B7715DW series,2290,send-fax
+MFC-B7720DN,2290,send-fax
+MFC-L2680W,2300,send-fax
+MFC-L2685DW,2300,send-fax
+MFC-L2690DW,2290,send-fax
+MFC-L2700D series,2300,send-fax
+MFC-L2700DN series,2300,send-fax
+MFC-L2700DW series,2300,send-fax
+MFC-L2705DW,2300,send-fax
+MFC-L2707DW,2300,send-fax
+MFC-L2710DN series,2290,send-fax
+MFC-L2710DW series,2290,send-fax
+MFC-L2713DW,2290,send-fax
+MFC-L2715D series,2290,send-fax
+MFC-L2715DW series,2290,send-fax
+MFC-L2717DW,2290,send-fax
+MFC-L2720DN series,2300,send-fax
+MFC-L2720DW series,2300,send-fax
+MFC-L2730DN,2290,send-fax
+MFC-L2730DW series,2290,send-fax
+MFC-L2740DW series,2300,send-fax
+MFC-L2750DW series,2290,send-fax
+MFC-L2770DW series,2290,send-fax
+MFC-L5700DN series,5000,send-fax
+MFC-L5700DW series,5000,send-fax
+MFC-L5702DW,5000,send-fax
+MFC-L5750DW series,5000,send-fax
+MFC-L5755DW series,5000,send-fax
+MFC-L5800DW series,5000,send-fax
+MFC-L5802DW,5000,send-fax
+MFC-L5850DW series,5000,send-fax
+MFC-L5900DW series,5000,send-fax
+MFC-L5902DW,5000,send-fax
+MFC-L6700DW series,5000,send-fax
+MFC-L6702DW,5000,send-fax
+MFC-L6750DW series,5000,send-fax
+MFC-L6800DW series,5000,send-fax
+MFC-L6900DW series,5000,send-fax
+MFC-L6902DW,5000,send-fax
+MFC-P2500 series,1030,sleep-time

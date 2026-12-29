@@ -1,0 +1,490 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright 2013 Peter De Wachter and the brlaser contributors
+// Copyright 2026 Markus Dobel
+// See COPYRIGHT.md.
+
+// Models of Brother's rastertobrother5240 filter; included by brlaser.drv.
+// The macros ending in X are for the models whose tables differ (suffix -old).
+// This filter has no LUT files in Brother's package: its halftone tables are in the
+// filter program and are cut out by scripts/lut-extraction/extract-luts.sh. The
+// filter names the table <cupsString0>-<cupsString1><filter><cupsString3>.bin (the
+// Resolution choice sets the first part, the halftone choice the letter P, G, C or T
+// for Photo, Graphics, Chart/Graph or Text, for example 0600-G5240.bin, or
+// 0600-P1030-old.bin for the older models).
+// The left padding is the shift the original adds in front of every line (32, 72
+// and 144 pixels). Each use appends ">>setpagedevice".
+#define BR300_5240 "<</HWResolution[300 300]/$BRLASER_GRAPHICS_LUT (0300)/$BRLASER_PADDING (32,0,0,0)"
+#define BR600_5240 "<</HWResolution[600 600]/$BRLASER_GRAPHICS_LUT (0600)/$BRLASER_PADDING (72,0,0,0)"
+#define BRHQ_5240 "<</HWResolution[1200 1200]/$BRLASER_RESOLUTION_MODE 2/$BRLASER_GRAPHICS_LUT (HQ1200)/$BRLASER_PADDING (144,0,0,0)"
+#define BR1200_5240 "<</HWResolution[1200 1200]/$BRLASER_RESOLUTION_MODE 5/$BRLASER_GRAPHICS_LUT (1200)/$BRLASER_PADDING (144,0,0,0)"
+
+// Models of Brother's rastertobrother5240 filter (job style 11).
+// This file is written by a generator script: one block per
+// group of models with the same PPD content, then the models of the group.
+// Do not edit by hand.
+
+// Group d38700de of rastertobrother5240
+{
+  // behavior class: feeder tray commands, 1200 dpi: HQ 1200, 1200 dpi
+  HWMargins 18 12 18 12
+  *MediaSize A4
+  MediaSize Letter
+  MediaSize Legal
+  MediaSize Executive
+  MediaSize A5
+  MediaSize A6
+  MediaSize ISOB5
+  MediaSize ISOB6
+  MediaSize Env10
+  MediaSize EnvDL
+  MediaSize EnvC5
+  MediaSize EnvMonarch
+  MediaSize 2.75x5
+  MediaSize 3.75x6.75
+  MediaSize Statement
+  MediaSize 3x5
+  MediaSize 210x405mm
+  MediaSize B5
+  MediaSize Postcard
+  MediaSize EnvYou4
+  MediaSize EnvChou3
+
+  *MediaType 0 "REGULAR/Plain Paper"
+  MediaType 1 "THIN/Thin Paper"
+  MediaType 2 "THICK/Thick Paper"
+  MediaType 3 "THICK2/Thicker Paper"
+  MediaType 4 "BOND/Bond Paper"
+  MediaType 5 "TRANSPARENCY/Transparencies"
+  MediaType 6 "ENVELOPES/Envelopes"
+  MediaType 7 "ENVTHICK/Env. Thick"
+  MediaType 8 "ENVTHIN/Env. Thin"
+  MediaType 9 "RECYCLED/Recycled Paper"
+
+  *InputSlot 1 "Tray1/Tray1"
+  InputSlot 2 "Tray2/Tray2"
+  InputSlot 6 "MPTray/MP Tray"
+  InputSlot 7 "Manual/Manual"
+
+  Option "Resolution/Resolution" PickOne AnySetup 11
+    Choice "300dpi/300 dpi" "$BR300_5240>>setpagedevice"
+    *Choice "600dpi/600 dpi" "$BR600_5240>>setpagedevice"
+    Choice "2400x600dpi/HQ 1200" "$BRHQ_5240>>setpagedevice"
+    Choice "1200dpi/1200 dpi" "$BR1200_5240>>setpagedevice"
+
+  Option "BRHalfTonePattern/Print Quality" PickOne AnySetup 22
+    *Choice "Brother/Brother Photo" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (P)/$BRLASER_JOB_STYLE 11/$BRLASER_FLAGS 4>>setpagedevice"
+    Choice "Brother2/Brother Graphics" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (G)/$BRLASER_JOB_STYLE 11/$BRLASER_FLAGS 4>>setpagedevice"
+    Choice "Generic/Generic" "<</cupsColorSpace 3/cupsBitsPerColor 1/$BRLASER_JOB_STYLE 11/$BRLASER_FLAGS 4>>setpagedevice"
+
+  Option "TonerSaveMode/Toner Save Mode" Boolean AnySetup 10
+    *Choice False/Off "<</$BRLASER_ECONOMODE 0>>setpagedevice"
+    Choice True/On "<</$BRLASER_ECONOMODE 1>>setpagedevice"
+
+  Option "Duplex/Two-Sided Printing" PickOne AnySetup 25
+    Choice "DuplexTumble/Short-Edge Binding" "<</Duplex true/Tumble true>>setpagedevice"
+    Choice "DuplexNoTumble/Long-Edge Binding" "<</Duplex true/Tumble false>>setpagedevice"
+    *Choice "None/Off" "<</Duplex false/Tumble false>>setpagedevice"
+  {
+    ModelName "MFC-8660DN"
+    Attribute "NickName" "" "Brother MFC-8660DN, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-8660DN"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br8660dn.ppd"
+  }
+
+  {
+    ModelName "MFC-8670DN"
+    Attribute "NickName" "" "Brother MFC-8670DN, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-8670DN"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br8670dn.ppd"
+  }
+
+  {
+    ModelName "MFC-8860DN"
+    Attribute "NickName" "" "Brother MFC-8860DN, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-8860DN"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br8860dn.ppd"
+  }
+
+  {
+    ModelName "MFC-8870DW"
+    Attribute "NickName" "" "Brother MFC-8870DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-8870DW"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br8870dw.ppd"
+  }
+
+  {
+    ModelName "DCP-8065DN"
+    Attribute "NickName" "" "Brother DCP-8065DN, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-8065DN"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br8065dn.ppd"
+  }
+
+  // [models 5240 d38700de]
+}
+
+// Group df5dd5d4 of rastertobrother5240
+{
+  // behavior class: plain tray commands, 1200 dpi: HQ 1200
+  HWMargins 18 12 18 12
+  *MediaSize A4
+  MediaSize Letter
+  MediaSize Legal
+  MediaSize Executive
+  MediaSize A5
+  MediaSize A6
+  MediaSize ISOB5
+  MediaSize ISOB6
+  MediaSize Env10
+  MediaSize EnvDL
+  MediaSize EnvC5
+  MediaSize EnvMonarch
+  MediaSize 2.75x5
+  MediaSize 3.75x6.75
+  MediaSize Statement
+  MediaSize 3x5
+  MediaSize 210x405mm
+  MediaSize B5
+  MediaSize Postcard
+  MediaSize EnvYou4
+  MediaSize EnvChou3
+
+  *MediaType 0 "REGULAR/Plain Paper"
+  MediaType 1 "THIN/Thin Paper"
+  MediaType 2 "THICK/Thick Paper"
+  MediaType 3 "THICK2/Thicker Paper"
+  MediaType 4 "BOND/Bond Paper"
+  MediaType 5 "TRANSPARENCY/Transparencies"
+
+  *InputSlot 1 "Tray1/Tray1"
+  InputSlot 2 "Tray2/Tray2"
+  InputSlot 6 "MPTray/MP Tray"
+  InputSlot 7 "Manual/Manual"
+
+  Option "Resolution/Resolution" PickOne AnySetup 11
+    Choice "300dpi/300 dpi" "$BR300_5240>>setpagedevice"
+    *Choice "600dpi/600 dpi" "$BR600_5240>>setpagedevice"
+    Choice "1200dpi/HQ 1200" "$BR1200_5240>>setpagedevice"
+
+  Option "BRHalfTonePattern/Halftone Pattern" PickOne AnySetup 22
+    *Choice "Brother/Brother" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (P)/$BRLASER_JOB_STYLE 11/$BRLASER_FLAGS 4>>setpagedevice"
+    Choice "Generic/Generic" "<</cupsColorSpace 3/cupsBitsPerColor 1/$BRLASER_JOB_STYLE 11/$BRLASER_FLAGS 4>>setpagedevice"
+
+  Option "TonerSaveMode/Toner Save Mode" Boolean AnySetup 10
+    *Choice False/Off "<</$BRLASER_ECONOMODE 0>>setpagedevice"
+    Choice True/On "<</$BRLASER_ECONOMODE 1>>setpagedevice"
+
+  Option "Duplex/Two-Sided Printing" PickOne AnySetup 25
+    Choice "DuplexTumble/Short-Edge Binding" "<</Duplex true/Tumble true>>setpagedevice"
+    Choice "DuplexNoTumble/Long-Edge Binding" "<</Duplex true/Tumble false>>setpagedevice"
+    *Choice "None/Off" "<</Duplex false/Tumble false>>setpagedevice"
+  {
+    ModelName "HL-6050DN series"
+    Attribute "NickName" "" "Brother HL-6050DN series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-6050DN series"
+    PCFileName "br6050dn.ppd"
+  }
+
+  {
+    ModelName "HL-6050D/DN series"
+    Attribute "NickName" "" "Brother HL-6050D_DN series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-6050D_DN series"
+    PCFileName "br6050ddn.ppd"
+  }
+
+  // [models 5240 df5dd5d4]
+}
+
+// Group aa59d0b6 of rastertobrother5240
+{
+  // behavior class: feeder tray commands, 1200 dpi: HQ 1200, 1200 dpi
+  HWMargins 18 12 18 12
+  *MediaSize A4
+  MediaSize Letter
+  MediaSize Legal
+  MediaSize Executive
+  MediaSize A5
+  MediaSize A6
+  MediaSize ISOB5
+  MediaSize ISOB6
+  MediaSize Env10
+  MediaSize EnvDL
+  MediaSize EnvC5
+  MediaSize EnvMonarch
+  MediaSize 2.75x5
+  MediaSize 3.75x6.75
+  MediaSize Statement
+  MediaSize 3x5
+  MediaSize 210x405mm
+  MediaSize B5
+  MediaSize Postcard
+  MediaSize EnvYou4
+  MediaSize EnvChou3
+
+  *MediaType 0 "REGULAR/Plain Paper"
+  MediaType 1 "THIN/Thin Paper"
+  MediaType 2 "THICK/Thick Paper"
+  MediaType 3 "THICK2/Thicker Paper"
+  MediaType 4 "BOND/Bond Paper"
+  MediaType 5 "TRANSPARENCY/Transparencies"
+  MediaType 6 "ENVELOPES/Envelopes"
+  MediaType 7 "ENVTHICK/Env. Thick"
+  MediaType 8 "ENVTHIN/Env. Thin"
+  MediaType 9 "RECYCLED/Recycled Paper"
+
+  *InputSlot 1 "Tray1/Tray1"
+  InputSlot 2 "Tray2/Tray2"
+  InputSlot 3 "Tray3/Tray3"
+  InputSlot 6 "MPTray/MP Tray"
+  InputSlot 7 "Manual/Manual"
+
+  Option "Resolution/Resolution" PickOne AnySetup 11
+    Choice "300dpi/300 dpi" "$BR300_5240>>setpagedevice"
+    *Choice "600dpi/600 dpi" "$BR600_5240>>setpagedevice"
+    Choice "2400x600dpi/HQ 1200" "$BRHQ_5240>>setpagedevice"
+    Choice "1200dpi/1200 dpi" "$BR1200_5240>>setpagedevice"
+
+  Option "BRHalfTonePattern/Print Quality" PickOne AnySetup 22
+    *Choice "Brother/Brother Photo" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (P)/$BRLASER_JOB_STYLE 11/$BRLASER_FLAGS 4>>setpagedevice"
+    Choice "Brother2/Brother Graphics" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (G)/$BRLASER_JOB_STYLE 11/$BRLASER_FLAGS 4>>setpagedevice"
+    Choice "Generic/Generic" "<</cupsColorSpace 3/cupsBitsPerColor 1/$BRLASER_JOB_STYLE 11/$BRLASER_FLAGS 4>>setpagedevice"
+
+  Option "TonerSaveMode/Toner Save Mode" Boolean AnySetup 10
+    *Choice False/Off "<</$BRLASER_ECONOMODE 0>>setpagedevice"
+    Choice True/On "<</$BRLASER_ECONOMODE 1>>setpagedevice"
+
+  Option "Duplex/Two-Sided Printing" PickOne AnySetup 25
+    Choice "DuplexTumble/Short-Edge Binding" "<</Duplex true/Tumble true>>setpagedevice"
+    Choice "DuplexNoTumble/Long-Edge Binding" "<</Duplex true/Tumble false>>setpagedevice"
+    *Choice "None/Off" "<</Duplex false/Tumble false>>setpagedevice"
+  {
+    ModelName "HL-5270DN series"
+    Attribute "NickName" "" "Brother HL-5270DN series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-5270DN series"
+    PCFileName "br5270dn.ppd"
+  }
+
+  {
+    ModelName "HL-5280DW series"
+    Attribute "NickName" "" "Brother HL-5280DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-5280DW series"
+    PCFileName "br5280dw.ppd"
+  }
+
+  {
+    ModelName "HL-5250DN series"
+    Attribute "NickName" "" "Brother HL-5250DN series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-5250DN series"
+    PCFileName "br5250dn.ppd"
+  }
+
+  // [models 5240 aa59d0b6]
+}
+
+// Group 35029960 of rastertobrother5240
+{
+  // behavior class: feeder tray commands, 1200 dpi: HQ 1200, 1200 dpi
+  HWMargins 18 12 18 12
+  *MediaSize A4
+  MediaSize Letter
+  MediaSize Legal
+  MediaSize Executive
+  MediaSize A5
+  MediaSize A6
+  MediaSize ISOB5
+  MediaSize ISOB6
+  MediaSize Env10
+  MediaSize EnvDL
+  MediaSize EnvC5
+  MediaSize EnvMonarch
+  MediaSize 2.75x5
+  MediaSize 3.75x6.75
+  MediaSize Statement
+  MediaSize 3x5
+  MediaSize 210x405mm
+  MediaSize B5
+  MediaSize Postcard
+  MediaSize EnvYou4
+  MediaSize EnvChou3
+
+  *MediaType 0 "REGULAR/Plain Paper"
+  MediaType 1 "THIN/Thin Paper"
+  MediaType 2 "THICK/Thick Paper"
+  MediaType 3 "THICK2/Thicker Paper"
+  MediaType 4 "BOND/Bond Paper"
+  MediaType 5 "TRANSPARENCY/Transparencies"
+  MediaType 6 "ENVELOPES/Envelopes"
+  MediaType 7 "ENVTHICK/Env. Thick"
+  MediaType 8 "ENVTHIN/Env. Thin"
+  MediaType 9 "RECYCLED/Recycled Paper"
+
+  *InputSlot 1 "Tray1/Tray1"
+  InputSlot 2 "Tray2/Tray2"
+  InputSlot 3 "Tray3/Tray3"
+  InputSlot 6 "MPTray/MP Tray"
+  InputSlot 7 "Manual/Manual"
+
+  Option "Resolution/Resolution" PickOne AnySetup 11
+    Choice "300dpi/300 dpi" "$BR300_5240>>setpagedevice"
+    *Choice "600dpi/600 dpi" "$BR600_5240>>setpagedevice"
+    Choice "2400x600dpi/HQ 1200" "$BRHQ_5240>>setpagedevice"
+    Choice "1200dpi/1200 dpi" "$BR1200_5240>>setpagedevice"
+
+  Option "BRHalfTonePattern/Print Quality" PickOne AnySetup 22
+    *Choice "Brother/Brother Photo" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (P)/$BRLASER_JOB_STYLE 11/$BRLASER_FLAGS 4>>setpagedevice"
+    Choice "Brother2/Brother Graphics" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (G)/$BRLASER_JOB_STYLE 11/$BRLASER_FLAGS 4>>setpagedevice"
+    Choice "Generic/Generic" "<</cupsColorSpace 3/cupsBitsPerColor 1/$BRLASER_JOB_STYLE 11/$BRLASER_FLAGS 4>>setpagedevice"
+
+  Option "TonerSaveMode/Toner Save Mode" Boolean AnySetup 10
+    *Choice False/Off "<</$BRLASER_ECONOMODE 0>>setpagedevice"
+    Choice True/On "<</$BRLASER_ECONOMODE 1>>setpagedevice"
+  {
+    ModelName "HL-5240 series"
+    Attribute "NickName" "" "Brother HL-5240 series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-5240 series"
+    PCFileName "br5240.ppd"
+  }
+
+  // [models 5240 35029960]
+}
+
+// Group d700ca2f of rastertobrother5240
+{
+  // behavior class: plain tray commands, 1200 dpi: HQ 1200
+  HWMargins 18 12 18 12
+  *MediaSize A4
+  MediaSize Letter
+  MediaSize Legal
+  MediaSize Executive
+  MediaSize A5
+  MediaSize A6
+  MediaSize ISOB5
+  MediaSize ISOB6
+  MediaSize Env10
+  MediaSize EnvDL
+  MediaSize EnvC5
+  MediaSize EnvMonarch
+  MediaSize 2.75x5
+  MediaSize 3.75x6.75
+  MediaSize Statement
+  MediaSize 3x5
+  MediaSize 210x405mm
+  MediaSize B5
+  MediaSize Postcard
+  MediaSize EnvYou4
+  MediaSize EnvChou3
+
+  *MediaType 0 "REGULAR/Plain Paper"
+  MediaType 1 "THIN/Thin Paper"
+  MediaType 2 "THICK/Thick Paper"
+  MediaType 3 "THICK2/Thicker Paper"
+  MediaType 4 "BOND/Bond Paper"
+  MediaType 5 "TRANSPARENCY/Transparencies"
+
+  *InputSlot 1 "Tray1/Tray1"
+  InputSlot 2 "Tray2/Tray2"
+  InputSlot 6 "MPTray/MP Tray"
+  InputSlot 7 "Manual/Manual"
+
+  Option "Resolution/Resolution" PickOne AnySetup 11
+    Choice "300dpi/300 dpi" "$BR300_5240>>setpagedevice"
+    *Choice "600dpi/600 dpi" "$BR600_5240>>setpagedevice"
+    Choice "1200dpi/HQ 1200" "$BR1200_5240>>setpagedevice"
+
+  Option "BRHalfTonePattern/Halftone Pattern" PickOne AnySetup 22
+    *Choice "Brother/Brother" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (P)/$BRLASER_JOB_STYLE 11/$BRLASER_FLAGS 4>>setpagedevice"
+    Choice "Generic/Generic" "<</cupsColorSpace 3/cupsBitsPerColor 1/$BRLASER_JOB_STYLE 11/$BRLASER_FLAGS 4>>setpagedevice"
+
+  Option "TonerSaveMode/Toner Save Mode" Boolean AnySetup 10
+    *Choice False/Off "<</$BRLASER_ECONOMODE 0>>setpagedevice"
+    Choice True/On "<</$BRLASER_ECONOMODE 1>>setpagedevice"
+  {
+    ModelName "HL-6050 series"
+    Attribute "NickName" "" "Brother HL-6050 series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-6050 series"
+    PCFileName "br6050.ppd"
+  }
+
+  // [models 5240 d700ca2f]
+}
+
+// Group 62ddaf26 of rastertobrother5240
+{
+  // behavior class: feeder tray commands, 1200 dpi: HQ 1200, 1200 dpi
+  HWMargins 18 12 18 12
+  *MediaSize A4
+  MediaSize Letter
+  MediaSize Legal
+  MediaSize Executive
+  MediaSize A5
+  MediaSize A6
+  MediaSize ISOB5
+  MediaSize ISOB6
+  MediaSize Env10
+  MediaSize EnvDL
+  MediaSize EnvC5
+  MediaSize EnvMonarch
+  MediaSize 2.75x5
+  MediaSize 3.75x6.75
+  MediaSize Statement
+  MediaSize 3x5
+  MediaSize 210x405mm
+  MediaSize B5
+  MediaSize Postcard
+  MediaSize EnvYou4
+  MediaSize EnvChou3
+
+  *MediaType 0 "REGULAR/Plain Paper"
+  MediaType 1 "THIN/Thin Paper"
+  MediaType 2 "THICK/Thick Paper"
+  MediaType 3 "THICK2/Thicker Paper"
+  MediaType 4 "BOND/Bond Paper"
+  MediaType 5 "TRANSPARENCY/Transparencies"
+  MediaType 6 "ENVELOPES/Envelopes"
+  MediaType 7 "ENVTHICK/Env. Thick"
+  MediaType 8 "ENVTHIN/Env. Thin"
+  MediaType 9 "RECYCLED/Recycled Paper"
+
+  *InputSlot 1 "Tray1/Tray1"
+  InputSlot 2 "Tray2/Tray2"
+  InputSlot 6 "MPTray/MP Tray"
+  InputSlot 7 "Manual/Manual"
+
+  Option "Resolution/Resolution" PickOne AnySetup 11
+    Choice "300dpi/300 dpi" "$BR300_5240>>setpagedevice"
+    *Choice "600dpi/600 dpi" "$BR600_5240>>setpagedevice"
+    Choice "2400x600dpi/HQ 1200" "$BRHQ_5240>>setpagedevice"
+    Choice "1200dpi/1200 dpi" "$BR1200_5240>>setpagedevice"
+
+  Option "BRHalfTonePattern/Print Quality" PickOne AnySetup 22
+    *Choice "Brother/Brother Photo" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (P)/$BRLASER_JOB_STYLE 11/$BRLASER_FLAGS 4>>setpagedevice"
+    Choice "Brother2/Brother Graphics" "<</cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_TEXT_LUT (G)/$BRLASER_JOB_STYLE 11/$BRLASER_FLAGS 4>>setpagedevice"
+    Choice "Generic/Generic" "<</cupsColorSpace 3/cupsBitsPerColor 1/$BRLASER_JOB_STYLE 11/$BRLASER_FLAGS 4>>setpagedevice"
+
+  Option "TonerSaveMode/Toner Save Mode" Boolean AnySetup 10
+    *Choice False/Off "<</$BRLASER_ECONOMODE 0>>setpagedevice"
+    Choice True/On "<</$BRLASER_ECONOMODE 1>>setpagedevice"
+  {
+    ModelName "MFC-8460N"
+    Attribute "NickName" "" "Brother MFC-8460N, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-8460N"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br8460n.ppd"
+  }
+
+  {
+    ModelName "DCP-8060"
+    Attribute "NickName" "" "Brother DCP-8060, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-8060"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br8060.ppd"
+  }
+
+  // [models 5240 62ddaf26]
+}
+
+// [generated groups]

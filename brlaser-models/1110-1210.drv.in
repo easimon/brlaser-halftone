@@ -1,0 +1,298 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright 2013 Peter De Wachter and the brlaser contributors
+// Copyright 2026 Markus Dobel
+// See COPYRIGHT.md.
+
+// Models of Brother's rastertobrother1110, 1110P, 1200P and 1210 filters (LUT family 12); included by brlaser.drv.
+
+// Family 12 (rastertobrother1110, 1110P, 1200P, 1210). The tables are not generated
+// in memory: the original LUT files must be supplied in the LUT directory.
+// Padding (measured from the originals' output): 16 px at 300 dpi, 24 px at 600 dpi and
+// in the 300x600dpi modes (on the 600 dpi grid), 40 px at HQ1200. Resolution mode 3 and 4
+// are the 300x600dpi modes (see src/smooth.h); BRLASER_JOB_STYLE selects the job header
+// (src/job.cc) and is appended where a macro is used.
+#define BR300_12 "<</HWResolution[300 300]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 0/$BRLASER_GRAPHICS_LUT (0300-G12.bin)/$BRLASER_TEXT_LUT (0300-T12.bin)/$BRLASER_PADDING (16,0,0,0)"
+#define BR300X600_12 "<</HWResolution[300 300]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 3/$BRLASER_GRAPHICS_LUT (0600-G12.bin)/$BRLASER_TEXT_LUT (0600-T12.bin)/$BRLASER_PADDING (24,0,0,0)"
+#define BR300X600_12P "<</HWResolution[300 300]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 4/$BRLASER_GRAPHICS_LUT (0300x0600-G12.bin)/$BRLASER_TEXT_LUT (0300x0600-T12.bin)/$BRLASER_PADDING (24,0,0,0)"
+#define BR600_12 "<</HWResolution[600 600]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 0/$BRLASER_GRAPHICS_LUT (0600-G12.bin)/$BRLASER_TEXT_LUT (0600-T12.bin)/$BRLASER_PADDING (24,0,0,0)"
+#define BRHQ_12 "<</HWResolution[1200 1200]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 2/$BRLASER_GRAPHICS_LUT (HQ1200-G12.bin)/$BRLASER_TEXT_LUT (HQ1200-T12.bin)/$BRLASER_PADDING (40,0,0,0)"
+
+// Family 12: rastertobrother1110, 1110P, 1200P and 1210 (LUT family 12). These models
+// have no trays, only Plain and Recycled paper and a density option. The original
+// LUT files (0300-, 0600-, 0300x0600- and HQ1200-G12/T12) must be supplied in the
+// LUT directory; no tables are generated for this family (unsupported for now).
+{
+  HWMargins 12 12 12 12
+  *MediaType 0 "REGULAR/Plain Paper"
+  MediaType 1 "RECYCLED/Recycled Paper"
+
+  Option "BRHalfTonePattern/Graphics Quality" PickOne AnySetup 22
+    *Choice "Brother/Graphics" "<</$BRLASER_HALFTONE_MODE 0>>setpagedevice"
+    Choice "Brother4/Text" "<</$BRLASER_HALFTONE_MODE 1>>setpagedevice"
+
+  Option "BRImproveOutput/Improvement Settings" PickOne AnySetup 30
+    *Choice "OFF/Off" "<</$BRLASER_IMPROVE_OUTPUT 0>>setpagedevice"
+    Choice "BRLessPaperCurl/Reduce Paper Curl" "<</$BRLASER_IMPROVE_OUTPUT 1>>setpagedevice"
+    Choice "BRFixIntensity/Improve Toner Fixing" "<</$BRLASER_IMPROVE_OUTPUT 2>>setpagedevice"
+
+  Option "TonerSaveMode/Toner Save Mode" Boolean AnySetup 10
+    *Choice False/Off "<</$BRLASER_ECONOMODE 0>>setpagedevice"
+    Choice True/On "<</$BRLASER_ECONOMODE 1>>setpagedevice"
+
+  Option "BRDensityAdjustment/Density Adjustment" PickOne AnySetup 40
+    *Choice "Default/Printer Default" "<</$BRLASER_TONER_DENSITY 0>>setpagedevice"
+    Choice "Minus6/-6 (lighter)" "<</$BRLASER_TONER_DENSITY 94>>setpagedevice"
+    Choice "Minus5/-5 (lighter)" "<</$BRLASER_TONER_DENSITY 95>>setpagedevice"
+    Choice "Minus4/-4 (lighter)" "<</$BRLASER_TONER_DENSITY 96>>setpagedevice"
+    Choice "Minus3/-3 (lighter)" "<</$BRLASER_TONER_DENSITY 97>>setpagedevice"
+    Choice "Minus2/-2 (lighter)" "<</$BRLASER_TONER_DENSITY 98>>setpagedevice"
+    Choice "Minus1/-1 (lighter)" "<</$BRLASER_TONER_DENSITY 99>>setpagedevice"
+    Choice "Zero/0" "<</$BRLASER_TONER_DENSITY 100>>setpagedevice"
+    Choice "Plus1/+1 (darker)" "<</$BRLASER_TONER_DENSITY 101>>setpagedevice"
+    Choice "Plus2/+2 (darker)" "<</$BRLASER_TONER_DENSITY 102>>setpagedevice"
+    Choice "Plus3/+3 (darker)" "<</$BRLASER_TONER_DENSITY 103>>setpagedevice"
+    Choice "Plus4/+4 (darker)" "<</$BRLASER_TONER_DENSITY 104>>setpagedevice"
+    Choice "Plus5/+5 (darker)" "<</$BRLASER_TONER_DENSITY 105>>setpagedevice"
+    Choice "Plus6/+6 (darker)" "<</$BRLASER_TONER_DENSITY 106>>setpagedevice"
+
+  // rastertobrother1110 (job style 1)
+  {
+    *MediaSize A4
+    MediaSize Letter
+    MediaSize Legal
+    MediaSize FanFoldGermanLegal
+    // Draft, Normal and Fine
+    {
+      Option "Resolution/Print Quality" PickOne AnySetup 10
+        Choice "300dpi/Draft" "$BR300_12/$BRLASER_JOB_STYLE 1>>setpagedevice"
+        *Choice "300x600dpi/Normal" "$BR300X600_12/$BRLASER_JOB_STYLE 1>>setpagedevice"
+        Choice "1200x600dpi/Fine" "$BRHQ_12/$BRLASER_JOB_STYLE 1>>setpagedevice"
+      {
+        ModelName "DCP-1510 series"
+        Attribute "NickName" "" "Brother DCP-1510 series, $USING"
+        Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-1510 series"
+        Attribute "APICADriver" "" "True"
+        PCFileName "br1510.ppd"
+      }
+
+      {
+        ModelName "MFC-1810 series"
+        Attribute "NickName" "" "Brother MFC-1810 series, $USING"
+        Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-1810 series"
+        Attribute "APICADriver" "" "True"
+        PCFileName "br1810.ppd"
+      }
+
+      // [models 1110 draft]
+    }
+  }
+
+  // rastertobrother1110P (job style 2)
+  {
+    *MediaSize A4
+    MediaSize Letter
+    MediaSize Legal
+    MediaSize FanFoldGermanLegal
+    // Draft, Normal and Fine
+    {
+      Option "Resolution/Print Quality" PickOne AnySetup 10
+        Choice "300dpi/Draft" "$BR300_12/$BRLASER_JOB_STYLE 2>>setpagedevice"
+        *Choice "300x600dpi/Normal" "$BR300X600_12P/$BRLASER_JOB_STYLE 2>>setpagedevice"
+        Choice "600dpi/Fine" "$BR600_12/$BRLASER_JOB_STYLE 2>>setpagedevice"
+      {
+        ModelName "HL-1110 series"
+        Attribute "NickName" "" "Brother HL-1110 series, $USING"
+        Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-1110 series"
+        PCFileName "br1110.ppd"
+      }
+
+      // [models 1110P draft]
+    }
+  }
+
+  // rastertobrother1200P (job style 3)
+  {
+    *MediaSize A4
+    MediaSize Letter
+    MediaSize Legal
+    MediaSize Executive
+    MediaSize A5
+    MediaSize A5Rotated
+    MediaSize ISOB5
+    MediaSize B5
+    MediaSize FanFoldGermanLegal
+    MediaSize 210x270mm
+    MediaSize 195x270mm
+    MediaSize 184x260mm
+    MediaSize 197x273mm
+    // Draft, Normal and Fine
+    {
+      Option "Resolution/Print Quality" PickOne AnySetup 10
+        Choice "300dpi/Draft" "$BR300_12/$BRLASER_JOB_STYLE 3>>setpagedevice"
+        *Choice "300x600dpi/Normal" "$BR300X600_12P/$BRLASER_JOB_STYLE 3>>setpagedevice"
+        Choice "1200x600dpi/Fine" "$BRHQ_12/$BRLASER_JOB_STYLE 3>>setpagedevice"
+      {
+        ModelName "HL-1200 series"
+        Attribute "NickName" "" "Brother HL-1200 series, $USING"
+        Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-1200 series"
+        Attribute "APICADriver" "" "True"
+        PCFileName "br1200.ppd"
+      }
+
+      {
+        ModelName "HL-1208"
+        Attribute "NickName" "" "Brother HL-1208, $USING"
+        Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-1208"
+        Attribute "APICADriver" "" "True"
+        PCFileName "br1208.ppd"
+      }
+
+      // [models 1200P draft]
+    }
+  }
+
+  // rastertobrother1210 (job style 1)
+  {
+    *MediaSize A4
+    MediaSize Letter
+    MediaSize Legal
+    MediaSize Executive
+    MediaSize A5
+    MediaSize A5Rotated
+    MediaSize ISOB5
+    MediaSize B5
+    MediaSize FanFoldGermanLegal
+    MediaSize 210x270mm
+    MediaSize 195x270mm
+    MediaSize 184x260mm
+    MediaSize 197x273mm
+    // Draft, Normal and Fine
+    {
+      Option "Resolution/Print Quality" PickOne AnySetup 10
+        Choice "300dpi/Draft" "$BR300_12/$BRLASER_JOB_STYLE 1>>setpagedevice"
+        *Choice "300x600dpi/Normal" "$BR300X600_12/$BRLASER_JOB_STYLE 1>>setpagedevice"
+        Choice "1200x600dpi/Fine" "$BRHQ_12/$BRLASER_JOB_STYLE 1>>setpagedevice"
+      {
+        ModelName "DCP-1600 series"
+        Attribute "NickName" "" "Brother DCP-1600 series, $USING"
+        Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-1600 series"
+        Attribute "APICADriver" "" "True"
+        PCFileName "br1600.ppd"
+      }
+
+      {
+        ModelName "MFC-1900 series"
+        Attribute "NickName" "" "Brother MFC-1900 series, $USING"
+        Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-1900 series"
+        Attribute "APICADriver" "" "True"
+        PCFileName "br1900.ppd"
+      }
+
+      {
+        ModelName "DCP-1608"
+        Attribute "NickName" "" "Brother DCP-1608, $USING"
+        Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-1608"
+        Attribute "APICADriver" "" "True"
+        PCFileName "br1608.ppd"
+      }
+
+      {
+        ModelName "DCP-1619"
+        Attribute "NickName" "" "Brother DCP-1619, $USING"
+        Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-1619"
+        Attribute "APICADriver" "" "True"
+        PCFileName "br1619.ppd"
+      }
+
+      {
+        ModelName "MFC-1906"
+        Attribute "NickName" "" "Brother MFC-1906, $USING"
+        Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-1906"
+        Attribute "APICADriver" "" "True"
+        PCFileName "br1906.ppd"
+      }
+
+      {
+        ModelName "MFC-1908"
+        Attribute "NickName" "" "Brother MFC-1908, $USING"
+        Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-1908"
+        Attribute "APICADriver" "" "True"
+        PCFileName "br1908.ppd"
+      }
+
+      // [models 1210 draft]
+    }
+    // 300 dpi, 600 dpi and HQ 1200
+    {
+      Option Resolution PickOne AnySetup 10
+        Choice "300dpi/300 dpi" "$BR300_12/$BRLASER_JOB_STYLE 1>>setpagedevice"
+        *Choice "300x600dpi/600 dpi" "$BR300X600_12/$BRLASER_JOB_STYLE 1>>setpagedevice"
+        Choice "1200x600dpi/HQ 1200" "$BRHQ_12/$BRLASER_JOB_STYLE 1>>setpagedevice"
+      {
+        ModelName "DCP-1610W series"
+        Attribute "NickName" "" "Brother DCP-1610W series, $USING"
+        Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-1610W series"
+        Attribute "APICADriver" "" "True"
+        PCFileName "br1610w.ppd"
+      }
+
+      {
+        ModelName "MFC-1910NW series"
+        Attribute "NickName" "" "Brother MFC-1910NW series, $USING"
+        Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-1910NW series"
+        Attribute "APICADriver" "" "True"
+        PCFileName "br1910nw.ppd"
+      }
+
+      {
+        ModelName "DCP-1610NW series"
+        Attribute "NickName" "" "Brother DCP-1610NW series, $USING"
+        Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-1610NW series"
+        Attribute "APICADriver" "" "True"
+        PCFileName "br1610nw.ppd"
+      }
+
+      {
+        ModelName "DCP-1618W"
+        Attribute "NickName" "" "Brother DCP-1618W, $USING"
+        Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-1618W"
+        Attribute "APICADriver" "" "True"
+        PCFileName "br1618w.ppd"
+      }
+
+      {
+        ModelName "HL-1210W series"
+        Attribute "NickName" "" "Brother HL-1210W series, $USING"
+        Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-1210W series"
+        Attribute "APICADriver" "" "True"
+        PCFileName "br1210w.ppd"
+      }
+
+      {
+        ModelName "HL-1218W"
+        Attribute "NickName" "" "Brother HL-1218W, $USING"
+        Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-1218W"
+        Attribute "APICADriver" "" "True"
+        PCFileName "br1218w.ppd"
+      }
+
+      {
+        ModelName "MFC-1910W series"
+        Attribute "NickName" "" "Brother MFC-1910W series, $USING"
+        Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-1910W series"
+        Attribute "APICADriver" "" "True"
+        PCFileName "br1910w.ppd"
+      }
+
+      {
+        ModelName "MFC-1919NW"
+        Attribute "NickName" "" "Brother MFC-1919NW, $USING"
+        Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-1919NW"
+        Attribute "APICADriver" "" "True"
+        PCFileName "br1919nw.ppd"
+      }
+
+      // [models 1210 hq] 
+    }
+  }
+}

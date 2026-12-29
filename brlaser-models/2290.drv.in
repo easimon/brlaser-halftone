@@ -1,0 +1,1273 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+// Copyright 2013 Peter De Wachter and the brlaser contributors
+// Copyright 2026 Markus Dobel
+// See COPYRIGHT.md.
+
+// Models of Brother's rastertobrother2290 filter; included by brlaser.drv.
+// Resolution macros (LUT family 17; left padding as captured). Mode 2 is HQ1200, mode 5
+// true 1200 dpi (the plain 1200-* tables). Each use appends the job style, the flags and
+// ">>setpagedevice".
+#define BR300_2290 "<</HWResolution[300 300]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 0/$BRLASER_GRAPHICS_LUT (0300-G17.bin)/$BRLASER_TEXT_LUT (0300-T17.bin)/$BRLASER_PADDING (16,0,0,0)"
+#define BR600_2290 "<</HWResolution[600 600]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 0/$BRLASER_GRAPHICS_LUT (0600-G17.bin)/$BRLASER_TEXT_LUT (0600-T17.bin)/$BRLASER_PADDING (24,0,0,0)"
+#define BRHQ_2290 "<</HWResolution[1200 1200]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 2/$BRLASER_GRAPHICS_LUT (HQ1200-G17.bin)/$BRLASER_TEXT_LUT (HQ1200-T17.bin)/$BRLASER_PADDING (48,0,0,0)"
+#define BRFULL_2290 "<</HWResolution[1200 1200]/cupsColorSpace 3/cupsBitsPerColor 8/$BRLASER_RESOLUTION_MODE 5/$BRLASER_GRAPHICS_LUT (1200-G17.bin)/$BRLASER_TEXT_LUT (1200-T17.bin)/$BRLASER_PADDING (48,0,0,0)"
+
+
+// Models of Brother's rastertobrother2290 filter (job style generated below).
+// This file is written by a generator script: one block per
+// group of models with the same PPD content, then the models of the group.
+// Do not edit by hand.
+
+// Group 25168808 of rastertobrother2290
+{
+  HWMargins 12 12 12 12
+  *MediaSize A4
+  MediaSize Letter
+  MediaSize Legal
+  MediaSize IndiaLegal
+  MediaSize MexicanLegal
+  MediaSize Executive
+  MediaSize A5
+  MediaSize A5Rotated
+  MediaSize A6
+  MediaSize ISOB5
+  MediaSize B5
+  MediaSize B6
+  MediaSize EnvDL
+  MediaSize EnvC5
+  MediaSize Env10
+  MediaSize EnvMonarch
+  MediaSize 3x5
+  MediaSize FanFoldGermanLegal
+  MediaSize Postcard
+  MediaSize EnvYou4
+  MediaSize EnvChou3
+  MediaSize EnvChou4
+  MediaSize 210x270mm
+  MediaSize 195x270mm
+
+  *MediaType 0 "REGULAR/Plain Paper"
+  MediaType 1 "THIN/Thin Paper"
+  MediaType 2 "THICK/Thick Paper"
+  MediaType 3 "THICK2/Thicker Paper"
+  MediaType 4 "BOND/Bond Paper"
+  MediaType 5 "ENVELOPES/Envelopes"
+  MediaType 6 "ENVTHICK/Env. Thick"
+  MediaType 7 "ENVTHIN/Env. Thin"
+  MediaType 8 "RECYCLED/Recycled Paper"
+  MediaType 9 "LABEL/Label"
+  MediaType 10 "POSTCARD/Postcard"
+
+  *InputSlot 0 "Auto/Printer Auto-Select"
+  InputSlot 1 "Tray1/Tray1"
+  InputSlot 7 "Manual/Manual"
+
+  Option "Resolution/Print Quality" PickOne AnySetup 10
+    Choice "300dpi/300 dpi" "$BR300_2290/$BRLASER_JOB_STYLE 4/$BRLASER_FLAGS 0>>setpagedevice"
+    *Choice "600dpi/600 dpi" "$BR600_2290/$BRLASER_JOB_STYLE 4/$BRLASER_FLAGS 0>>setpagedevice"
+    Choice "1200x600dpi/HQ 1200" "$BRHQ_2290/$BRLASER_JOB_STYLE 4/$BRLASER_FLAGS 0>>setpagedevice"
+    Choice "1200x1200dpi/1200 dpi" "$BRFULL_2290/$BRLASER_JOB_STYLE 4/$BRLASER_FLAGS 0>>setpagedevice"
+
+  Option "BRHalfTonePattern/Graphics Quality" PickOne AnySetup 22
+    *Choice "Brother/Graphics" "<</$BRLASER_HALFTONE_MODE 0>>setpagedevice"
+    Choice "Brother4/Text" "<</$BRLASER_HALFTONE_MODE 1>>setpagedevice"
+
+  Option "BRImproveOutput/Improvement Settings" PickOne AnySetup 30
+    *Choice "OFF/Off" "<</$BRLASER_IMPROVE_OUTPUT 0>>setpagedevice"
+    Choice "BRLessPaperCurl/Reduce Paper Curl" "<</$BRLASER_IMPROVE_OUTPUT 1>>setpagedevice"
+    Choice "BRFixIntensity/Improve Toner Fixing" "<</$BRLASER_IMPROVE_OUTPUT 2>>setpagedevice"
+
+  Option "TonerSaveMode/Toner Save Mode" Boolean AnySetup 10
+    *Choice False/Off "<</$BRLASER_ECONOMODE 0>>setpagedevice"
+    Choice True/On "<</$BRLASER_ECONOMODE 1>>setpagedevice"
+
+  Option "BRQuietMode/Quiet Mode" PickOne AnySetup 35
+    *Choice "UseDeviceSettings/Use device settings" "<</$BRLASER_QUIET_MODE 0>>setpagedevice"
+    Choice "ON/Quiet Mode On" "<</$BRLASER_QUIET_MODE 1>>setpagedevice"
+
+  Option "BRDensityAdjustment/Density Adjustment" PickOne AnySetup 40
+    *Choice "Default/Printer Default" "<</$BRLASER_TONER_DENSITY 0>>setpagedevice"
+    Choice "Minus6/-6 (lighter)" "<</$BRLASER_TONER_DENSITY 94>>setpagedevice"
+    Choice "Minus5/-5 (lighter)" "<</$BRLASER_TONER_DENSITY 95>>setpagedevice"
+    Choice "Minus4/-4 (lighter)" "<</$BRLASER_TONER_DENSITY 96>>setpagedevice"
+    Choice "Minus3/-3 (lighter)" "<</$BRLASER_TONER_DENSITY 97>>setpagedevice"
+    Choice "Minus2/-2 (lighter)" "<</$BRLASER_TONER_DENSITY 98>>setpagedevice"
+    Choice "Minus1/-1 (lighter)" "<</$BRLASER_TONER_DENSITY 99>>setpagedevice"
+    Choice "Zero/0" "<</$BRLASER_TONER_DENSITY 100>>setpagedevice"
+    Choice "Plus1/+1 (darker)" "<</$BRLASER_TONER_DENSITY 101>>setpagedevice"
+    Choice "Plus2/+2 (darker)" "<</$BRLASER_TONER_DENSITY 102>>setpagedevice"
+    Choice "Plus3/+3 (darker)" "<</$BRLASER_TONER_DENSITY 103>>setpagedevice"
+    Choice "Plus4/+4 (darker)" "<</$BRLASER_TONER_DENSITY 104>>setpagedevice"
+    Choice "Plus5/+5 (darker)" "<</$BRLASER_TONER_DENSITY 105>>setpagedevice"
+    Choice "Plus6/+6 (darker)" "<</$BRLASER_TONER_DENSITY 106>>setpagedevice"
+
+  Option "Duplex/Two-Sided Printing" PickOne AnySetup 25
+    Choice "DuplexTumble/Short-Edge Binding" "<</Duplex true/Tumble true>>setpagedevice"
+    Choice "DuplexNoTumble/Long-Edge Binding" "<</Duplex true/Tumble false>>setpagedevice"
+    *Choice "None/Off" "<</Duplex false/Tumble false>>setpagedevice"
+
+  UIConstraints "*MediaType ENVELOPES *Duplex"
+  UIConstraints "*MediaType ENVTHICK *Duplex"
+  UIConstraints "*MediaType ENVTHIN *Duplex"
+  UIConstraints "*MediaType LABEL *Duplex"
+  UIConstraints "*MediaType POSTCARD *Duplex"
+  UIConstraints "*PageSize 195x270mm *Duplex"
+  UIConstraints "*PageRegion 195x270mm *Duplex"
+  UIConstraints "*PageSize 3x5 *InputSlot Tray1"
+  UIConstraints "*PageRegion 3x5 *InputSlot Tray1"
+  UIConstraints "*PageSize 3x5 *Duplex"
+  UIConstraints "*PageRegion 3x5 *Duplex"
+  UIConstraints "*PageSize A5 *Duplex"
+  UIConstraints "*PageRegion A5 *Duplex"
+  UIConstraints "*PageSize A5Rotated *Duplex"
+  UIConstraints "*PageRegion A5Rotated *Duplex"
+  UIConstraints "*PageSize A6 *Duplex"
+  UIConstraints "*PageRegion A6 *Duplex"
+  UIConstraints "*PageSize B5 *Duplex"
+  UIConstraints "*PageRegion B5 *Duplex"
+  UIConstraints "*PageSize B6 *InputSlot Tray1"
+  UIConstraints "*PageRegion B6 *InputSlot Tray1"
+  UIConstraints "*PageSize B6 *Duplex"
+  UIConstraints "*PageRegion B6 *Duplex"
+  UIConstraints "*PageSize Env10 *InputSlot Tray1"
+  UIConstraints "*PageRegion Env10 *InputSlot Tray1"
+  UIConstraints "*PageSize Env10 *Duplex"
+  UIConstraints "*PageRegion Env10 *Duplex"
+  UIConstraints "*PageSize EnvC5 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvC5 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvC5 *Duplex"
+  UIConstraints "*PageRegion EnvC5 *Duplex"
+  UIConstraints "*PageSize EnvChou3 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvChou3 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvChou3 *Duplex"
+  UIConstraints "*PageRegion EnvChou3 *Duplex"
+  UIConstraints "*PageSize EnvChou4 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvChou4 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvChou4 *Duplex"
+  UIConstraints "*PageRegion EnvChou4 *Duplex"
+  UIConstraints "*PageSize EnvDL *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvDL *InputSlot Tray1"
+  UIConstraints "*PageSize EnvDL *Duplex"
+  UIConstraints "*PageRegion EnvDL *Duplex"
+  UIConstraints "*PageSize EnvMonarch *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvMonarch *InputSlot Tray1"
+  UIConstraints "*PageSize EnvMonarch *Duplex"
+  UIConstraints "*PageRegion EnvMonarch *Duplex"
+  UIConstraints "*PageSize EnvYou4 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvYou4 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvYou4 *Duplex"
+  UIConstraints "*PageRegion EnvYou4 *Duplex"
+  UIConstraints "*PageSize Executive *Duplex"
+  UIConstraints "*PageRegion Executive *Duplex"
+  UIConstraints "*PageSize ISOB5 *InputSlot Tray1"
+  UIConstraints "*PageRegion ISOB5 *InputSlot Tray1"
+  UIConstraints "*PageSize ISOB5 *Duplex"
+  UIConstraints "*PageRegion ISOB5 *Duplex"
+  UIConstraints "*PageSize Postcard *Duplex"
+  UIConstraints "*PageRegion Postcard *Duplex"
+  {
+    ModelName "HL-2590DN"
+    Attribute "NickName" "" "Brother HL-2590DN, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-2590DN"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br2590dn.ppd"
+  }
+
+  {
+    ModelName "HL-L2370DN series"
+    Attribute "NickName" "" "Brother HL-L2370DN series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L2370DN series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2370dn.ppd"
+  }
+
+  {
+    ModelName "HL-L2370DW series"
+    Attribute "NickName" "" "Brother HL-L2370DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L2370DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2370dw.ppd"
+  }
+
+  {
+    ModelName "HL-L2371DN"
+    Attribute "NickName" "" "Brother HL-L2371DN, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L2371DN"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2371dn.ppd"
+  }
+
+  {
+    ModelName "HL-L2375DW series"
+    Attribute "NickName" "" "Brother HL-L2375DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L2375DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2375dw.ppd"
+  }
+
+  {
+    ModelName "HL-2295D"
+    Attribute "NickName" "" "Brother HL-2295D, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-2295D"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br2295d.ppd"
+  }
+
+  {
+    ModelName "HL-L2310D series"
+    Attribute "NickName" "" "Brother HL-L2310D series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L2310D series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2310d.ppd"
+  }
+
+  {
+    ModelName "HL-L2330D series"
+    Attribute "NickName" "" "Brother HL-L2330D series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L2330D series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2330d.ppd"
+  }
+
+  {
+    ModelName "HL-L2335D series"
+    Attribute "NickName" "" "Brother HL-L2335D series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L2335D series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2335d.ppd"
+  }
+
+  {
+    ModelName "HL-L2325DW"
+    Attribute "NickName" "" "Brother HL-L2325DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L2325DW"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2325dw.ppd"
+  }
+
+  {
+    ModelName "HL-L2350DW series"
+    Attribute "NickName" "" "Brother HL-L2350DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L2350DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2350dw.ppd"
+  }
+
+  {
+    ModelName "HL-L2357DW"
+    Attribute "NickName" "" "Brother HL-L2357DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L2357DW"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2357dw.ppd"
+  }
+
+  {
+    ModelName "HL-B2050DN series"
+    Attribute "NickName" "" "Brother HL-B2050DN series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-B2050DN series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brb2050dn.ppd"
+  }
+
+  {
+    ModelName "HL-B2080DW series"
+    Attribute "NickName" "" "Brother HL-B2080DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-B2080DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brb2080dw.ppd"
+  }
+
+  {
+    ModelName "HL-B2000D series"
+    Attribute "NickName" "" "Brother HL-B2000D series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-B2000D series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brb2000d.ppd"
+  }
+
+  // [models 2290 25168808]
+}
+
+// Group 49a0b077 of rastertobrother2290
+{
+  HWMargins 12 12 12 12
+  *MediaSize A4
+  MediaSize Letter
+  MediaSize Legal
+  MediaSize IndiaLegal
+  MediaSize MexicanLegal
+  MediaSize Executive
+  MediaSize A5
+  MediaSize A5Rotated
+  MediaSize A6
+  MediaSize ISOB5
+  MediaSize B5
+  MediaSize B6
+  MediaSize EnvDL
+  MediaSize EnvC5
+  MediaSize Env10
+  MediaSize EnvMonarch
+  MediaSize 3x5
+  MediaSize FanFoldGermanLegal
+  MediaSize Postcard
+  MediaSize EnvYou4
+  MediaSize EnvChou3
+  MediaSize EnvChou4
+  MediaSize 210x270mm
+  MediaSize 195x270mm
+
+  *MediaType 0 "REGULAR/Plain Paper"
+  MediaType 1 "THIN/Thin Paper"
+  MediaType 2 "THICK/Thick Paper"
+  MediaType 3 "THICK2/Thicker Paper"
+  MediaType 4 "BOND/Bond Paper"
+  MediaType 5 "ENVELOPES/Envelopes"
+  MediaType 6 "ENVTHICK/Env. Thick"
+  MediaType 7 "ENVTHIN/Env. Thin"
+  MediaType 8 "RECYCLED/Recycled Paper"
+  MediaType 9 "LABEL/Label"
+  MediaType 10 "POSTCARD/Postcard"
+
+  *InputSlot 0 "Auto/Printer Auto-Select"
+  InputSlot 1 "Tray1/Tray1"
+  InputSlot 7 "Manual/Manual"
+
+  Option "Resolution/Print Quality" PickOne AnySetup 10
+    Choice "300dpi/300 dpi" "$BR300_2290/$BRLASER_JOB_STYLE 4/$BRLASER_FLAGS 1>>setpagedevice"
+    *Choice "600dpi/600 dpi" "$BR600_2290/$BRLASER_JOB_STYLE 4/$BRLASER_FLAGS 1>>setpagedevice"
+    Choice "1200x600dpi/HQ 1200" "$BRHQ_2290/$BRLASER_JOB_STYLE 4/$BRLASER_FLAGS 1>>setpagedevice"
+    Choice "1200x1200dpi/1200 dpi" "$BRFULL_2290/$BRLASER_JOB_STYLE 4/$BRLASER_FLAGS 1>>setpagedevice"
+
+  Option "BRHalfTonePattern/Graphics Quality" PickOne AnySetup 22
+    *Choice "Brother/Graphics" "<</$BRLASER_HALFTONE_MODE 0>>setpagedevice"
+    Choice "Brother4/Text" "<</$BRLASER_HALFTONE_MODE 1>>setpagedevice"
+
+  Option "BRImproveOutput/Improvement Settings" PickOne AnySetup 30
+    *Choice "OFF/Off" "<</$BRLASER_IMPROVE_OUTPUT 0>>setpagedevice"
+    Choice "BRLessPaperCurl/Reduce Paper Curl" "<</$BRLASER_IMPROVE_OUTPUT 1>>setpagedevice"
+    Choice "BRFixIntensity/Improve Toner Fixing" "<</$BRLASER_IMPROVE_OUTPUT 2>>setpagedevice"
+
+  Option "TonerSaveMode/Toner Save Mode" Boolean AnySetup 10
+    *Choice False/Off "<</$BRLASER_ECONOMODE 0>>setpagedevice"
+    Choice True/On "<</$BRLASER_ECONOMODE 1>>setpagedevice"
+
+  Option "BRQuietMode/Quiet Mode" PickOne AnySetup 35
+    *Choice "UseDeviceSettings/Use device settings" "<</$BRLASER_QUIET_MODE 0>>setpagedevice"
+    Choice "ON/Quiet Mode On" "<</$BRLASER_QUIET_MODE 1>>setpagedevice"
+
+  Option "BRDensityAdjustment/Density Adjustment" PickOne AnySetup 40
+    *Choice "Default/Printer Default" "<</$BRLASER_TONER_DENSITY 0>>setpagedevice"
+    Choice "Minus6/-6 (lighter)" "<</$BRLASER_TONER_DENSITY 94>>setpagedevice"
+    Choice "Minus5/-5 (lighter)" "<</$BRLASER_TONER_DENSITY 95>>setpagedevice"
+    Choice "Minus4/-4 (lighter)" "<</$BRLASER_TONER_DENSITY 96>>setpagedevice"
+    Choice "Minus3/-3 (lighter)" "<</$BRLASER_TONER_DENSITY 97>>setpagedevice"
+    Choice "Minus2/-2 (lighter)" "<</$BRLASER_TONER_DENSITY 98>>setpagedevice"
+    Choice "Minus1/-1 (lighter)" "<</$BRLASER_TONER_DENSITY 99>>setpagedevice"
+    Choice "Zero/0" "<</$BRLASER_TONER_DENSITY 100>>setpagedevice"
+    Choice "Plus1/+1 (darker)" "<</$BRLASER_TONER_DENSITY 101>>setpagedevice"
+    Choice "Plus2/+2 (darker)" "<</$BRLASER_TONER_DENSITY 102>>setpagedevice"
+    Choice "Plus3/+3 (darker)" "<</$BRLASER_TONER_DENSITY 103>>setpagedevice"
+    Choice "Plus4/+4 (darker)" "<</$BRLASER_TONER_DENSITY 104>>setpagedevice"
+    Choice "Plus5/+5 (darker)" "<</$BRLASER_TONER_DENSITY 105>>setpagedevice"
+    Choice "Plus6/+6 (darker)" "<</$BRLASER_TONER_DENSITY 106>>setpagedevice"
+
+  Option "Duplex/Two-Sided Printing" PickOne AnySetup 25
+    Choice "DuplexTumble/Short-Edge Binding" "<</Duplex true/Tumble true>>setpagedevice"
+    Choice "DuplexNoTumble/Long-Edge Binding" "<</Duplex true/Tumble false>>setpagedevice"
+    *Choice "None/Off" "<</Duplex false/Tumble false>>setpagedevice"
+
+  UIConstraints "*MediaType ENVELOPES *Duplex"
+  UIConstraints "*MediaType ENVTHICK *Duplex"
+  UIConstraints "*MediaType ENVTHIN *Duplex"
+  UIConstraints "*MediaType LABEL *Duplex"
+  UIConstraints "*MediaType POSTCARD *Duplex"
+  UIConstraints "*PageSize 195x270mm *Duplex"
+  UIConstraints "*PageRegion 195x270mm *Duplex"
+  UIConstraints "*PageSize 3x5 *InputSlot Tray1"
+  UIConstraints "*PageRegion 3x5 *InputSlot Tray1"
+  UIConstraints "*PageSize 3x5 *Duplex"
+  UIConstraints "*PageRegion 3x5 *Duplex"
+  UIConstraints "*PageSize A5 *Duplex"
+  UIConstraints "*PageRegion A5 *Duplex"
+  UIConstraints "*PageSize A5Rotated *Duplex"
+  UIConstraints "*PageRegion A5Rotated *Duplex"
+  UIConstraints "*PageSize A6 *Duplex"
+  UIConstraints "*PageRegion A6 *Duplex"
+  UIConstraints "*PageSize B5 *Duplex"
+  UIConstraints "*PageRegion B5 *Duplex"
+  UIConstraints "*PageSize B6 *InputSlot Tray1"
+  UIConstraints "*PageRegion B6 *InputSlot Tray1"
+  UIConstraints "*PageSize B6 *Duplex"
+  UIConstraints "*PageRegion B6 *Duplex"
+  UIConstraints "*PageSize Env10 *InputSlot Tray1"
+  UIConstraints "*PageRegion Env10 *InputSlot Tray1"
+  UIConstraints "*PageSize Env10 *Duplex"
+  UIConstraints "*PageRegion Env10 *Duplex"
+  UIConstraints "*PageSize EnvC5 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvC5 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvC5 *Duplex"
+  UIConstraints "*PageRegion EnvC5 *Duplex"
+  UIConstraints "*PageSize EnvChou3 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvChou3 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvChou3 *Duplex"
+  UIConstraints "*PageRegion EnvChou3 *Duplex"
+  UIConstraints "*PageSize EnvChou4 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvChou4 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvChou4 *Duplex"
+  UIConstraints "*PageRegion EnvChou4 *Duplex"
+  UIConstraints "*PageSize EnvDL *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvDL *InputSlot Tray1"
+  UIConstraints "*PageSize EnvDL *Duplex"
+  UIConstraints "*PageRegion EnvDL *Duplex"
+  UIConstraints "*PageSize EnvMonarch *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvMonarch *InputSlot Tray1"
+  UIConstraints "*PageSize EnvMonarch *Duplex"
+  UIConstraints "*PageRegion EnvMonarch *Duplex"
+  UIConstraints "*PageSize EnvYou4 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvYou4 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvYou4 *Duplex"
+  UIConstraints "*PageRegion EnvYou4 *Duplex"
+  UIConstraints "*PageSize Executive *Duplex"
+  UIConstraints "*PageRegion Executive *Duplex"
+  UIConstraints "*PageSize ISOB5 *InputSlot Tray1"
+  UIConstraints "*PageRegion ISOB5 *InputSlot Tray1"
+  UIConstraints "*PageSize ISOB5 *Duplex"
+  UIConstraints "*PageRegion ISOB5 *Duplex"
+  UIConstraints "*PageSize Postcard *Duplex"
+  UIConstraints "*PageRegion Postcard *Duplex"
+  {
+    ModelName "FAX-L2710DN"
+    Attribute "NickName" "" "Brother FAX-L2710DN, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:FAX-L2710DN"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2710dn.ppd"
+  }
+
+  {
+    ModelName "MFC-7490D"
+    Attribute "NickName" "" "Brother MFC-7490D, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-7490D"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7490d.ppd"
+  }
+
+  {
+    ModelName "MFC-L2690DW"
+    Attribute "NickName" "" "Brother MFC-L2690DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L2690DW"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2690dw.ppd"
+  }
+
+  {
+    ModelName "MFC-L2710DN series"
+    Attribute "NickName" "" "Brother MFC-L2710DN series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L2710DN series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brmfcl2710dnseries.ppd"
+  }
+
+  {
+    ModelName "MFC-L2710DW series"
+    Attribute "NickName" "" "Brother MFC-L2710DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L2710DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2710dw.ppd"
+  }
+
+  {
+    ModelName "MFC-L2713DW"
+    Attribute "NickName" "" "Brother MFC-L2713DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L2713DW"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2713dw.ppd"
+  }
+
+  {
+    ModelName "MFC-L2715D series"
+    Attribute "NickName" "" "Brother MFC-L2715D series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L2715D series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2715d.ppd"
+  }
+
+  {
+    ModelName "MFC-L2715DW series"
+    Attribute "NickName" "" "Brother MFC-L2715DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L2715DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2715dw.ppd"
+  }
+
+  {
+    ModelName "MFC-L2717DW"
+    Attribute "NickName" "" "Brother MFC-L2717DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L2717DW"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2717dw.ppd"
+  }
+
+  {
+    ModelName "DCP-7095D"
+    Attribute "NickName" "" "Brother DCP-7095D, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-7095D"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7095d.ppd"
+  }
+
+  {
+    ModelName "DCP-L2510D series"
+    Attribute "NickName" "" "Brother DCP-L2510D series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-L2510D series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2510d.ppd"
+  }
+
+  {
+    ModelName "DCP-L2530DW series"
+    Attribute "NickName" "" "Brother DCP-L2530DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-L2530DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2530dw.ppd"
+  }
+
+  {
+    ModelName "DCP-L2535D series"
+    Attribute "NickName" "" "Brother DCP-L2535D series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-L2535D series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2535d.ppd"
+  }
+
+  {
+    ModelName "DCP-L2535DW series"
+    Attribute "NickName" "" "Brother DCP-L2535DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-L2535DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2535dw.ppd"
+  }
+
+  {
+    ModelName "DCP-L2537DW"
+    Attribute "NickName" "" "Brother DCP-L2537DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-L2537DW"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2537dw.ppd"
+  }
+
+  {
+    ModelName "HL-L2390DW"
+    Attribute "NickName" "" "Brother HL-L2390DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L2390DW"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2390dw.ppd"
+  }
+
+  {
+    ModelName "DCP-7190DN"
+    Attribute "NickName" "" "Brother DCP-7190DN, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-7190DN"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7190dn.ppd"
+  }
+
+  {
+    ModelName "DCP-L2550DN series"
+    Attribute "NickName" "" "Brother DCP-L2550DN series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-L2550DN series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2550dn.ppd"
+  }
+
+  {
+    ModelName "DCP-L2551DN series"
+    Attribute "NickName" "" "Brother DCP-L2551DN series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-L2551DN series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2551dn.ppd"
+  }
+
+  {
+    ModelName "MFC-B7700D"
+    Attribute "NickName" "" "Brother MFC-B7700D, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-B7700D"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brb7700d.ppd"
+  }
+
+  {
+    ModelName "MFC-B7715DW series"
+    Attribute "NickName" "" "Brother MFC-B7715DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-B7715DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brb7715dw.ppd"
+  }
+
+  {
+    ModelName "MFC-B7720DN"
+    Attribute "NickName" "" "Brother MFC-B7720DN, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-B7720DN"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brb7720dn.ppd"
+  }
+
+  {
+    ModelName "DCP-B7500D series"
+    Attribute "NickName" "" "Brother DCP-B7500D series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-B7500D series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brb7500d.ppd"
+  }
+
+  {
+    ModelName "DCP-B7520DW series"
+    Attribute "NickName" "" "Brother DCP-B7520DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-B7520DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brb7520dw.ppd"
+  }
+
+  {
+    ModelName "MFC-L2730DN"
+    Attribute "NickName" "" "Brother MFC-L2730DN, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L2730DN"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2730dn.ppd"
+  }
+
+  {
+    ModelName "MFC-L2730DW series"
+    Attribute "NickName" "" "Brother MFC-L2730DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L2730DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2730dw.ppd"
+  }
+
+  {
+    ModelName "DCP-B7530DN series"
+    Attribute "NickName" "" "Brother DCP-B7530DN series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-B7530DN series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brb7530dn.ppd"
+  }
+
+  {
+    ModelName "DCP-B7535DW series"
+    Attribute "NickName" "" "Brother DCP-B7535DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-B7535DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brb7535dw.ppd"
+  }
+
+  {
+    ModelName "MFC-7890DN"
+    Attribute "NickName" "" "Brother MFC-7890DN, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-7890DN"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7890dn.ppd"
+  }
+
+  {
+    ModelName "HL-L2395DW series"
+    Attribute "NickName" "" "Brother HL-L2395DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L2395DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2395dw.ppd"
+  }
+
+  {
+    ModelName "DCP-L2550DW series"
+    Attribute "NickName" "" "Brother DCP-L2550DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-L2550DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2550dw.ppd"
+  }
+
+  {
+    ModelName "MFC-L2750DW series"
+    Attribute "NickName" "" "Brother MFC-L2750DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L2750DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2750dw.ppd"
+  }
+
+  // [models 2290 49a0b077]
+}
+
+// Group 8dacc3fc of rastertobrother2290
+{
+  HWMargins 12 12 12 12
+  *MediaSize A4
+  MediaSize Letter
+  MediaSize Legal
+  MediaSize IndiaLegal
+  MediaSize MexicanLegal
+  MediaSize Executive
+  MediaSize A5
+  MediaSize A5Rotated
+  MediaSize A6
+  MediaSize ISOB5
+  MediaSize B5
+  MediaSize B6
+  MediaSize EnvDL
+  MediaSize EnvC5
+  MediaSize Env10
+  MediaSize EnvMonarch
+  MediaSize 3x5
+  MediaSize FanFoldGermanLegal
+  MediaSize Postcard
+  MediaSize EnvYou4
+  MediaSize EnvChou3
+  MediaSize EnvChou4
+  MediaSize 210x270mm
+  MediaSize 195x270mm
+
+  *MediaType 0 "REGULAR/Plain Paper"
+  MediaType 1 "THIN/Thin Paper"
+  MediaType 2 "THICK/Thick Paper"
+  MediaType 3 "THICK2/Thicker Paper"
+  MediaType 4 "BOND/Bond Paper"
+  MediaType 5 "ENVELOPES/Envelopes"
+  MediaType 6 "ENVTHICK/Env. Thick"
+  MediaType 7 "ENVTHIN/Env. Thin"
+  MediaType 8 "RECYCLED/Recycled Paper"
+  MediaType 9 "LABEL/Label"
+  MediaType 10 "POSTCARD/Postcard"
+
+  *InputSlot 0 "Auto/Printer Auto-Select"
+  InputSlot 1 "Tray1/Tray1"
+  InputSlot 6 "MPTray/MP Tray"
+
+  Option "Resolution/Print Quality" PickOne AnySetup 10
+    Choice "300dpi/300 dpi" "$BR300_2290/$BRLASER_JOB_STYLE 4/$BRLASER_FLAGS 0>>setpagedevice"
+    *Choice "600dpi/600 dpi" "$BR600_2290/$BRLASER_JOB_STYLE 4/$BRLASER_FLAGS 0>>setpagedevice"
+    Choice "1200x600dpi/HQ 1200" "$BRHQ_2290/$BRLASER_JOB_STYLE 4/$BRLASER_FLAGS 0>>setpagedevice"
+    Choice "1200x1200dpi/1200 dpi" "$BRFULL_2290/$BRLASER_JOB_STYLE 4/$BRLASER_FLAGS 0>>setpagedevice"
+
+  Option "BRHalfTonePattern/Graphics Quality" PickOne AnySetup 22
+    *Choice "Brother/Graphics" "<</$BRLASER_HALFTONE_MODE 0>>setpagedevice"
+    Choice "Brother4/Text" "<</$BRLASER_HALFTONE_MODE 1>>setpagedevice"
+
+  Option "BRImproveOutput/Improvement Settings" PickOne AnySetup 30
+    *Choice "OFF/Off" "<</$BRLASER_IMPROVE_OUTPUT 0>>setpagedevice"
+    Choice "BRLessPaperCurl/Reduce Paper Curl" "<</$BRLASER_IMPROVE_OUTPUT 1>>setpagedevice"
+    Choice "BRFixIntensity/Improve Toner Fixing" "<</$BRLASER_IMPROVE_OUTPUT 2>>setpagedevice"
+
+  Option "TonerSaveMode/Toner Save Mode" Boolean AnySetup 10
+    *Choice False/Off "<</$BRLASER_ECONOMODE 0>>setpagedevice"
+    Choice True/On "<</$BRLASER_ECONOMODE 1>>setpagedevice"
+
+  Option "BRQuietMode/Quiet Mode" PickOne AnySetup 35
+    *Choice "UseDeviceSettings/Use device settings" "<</$BRLASER_QUIET_MODE 0>>setpagedevice"
+    Choice "ON/Quiet Mode On" "<</$BRLASER_QUIET_MODE 1>>setpagedevice"
+
+  Option "BRDensityAdjustment/Density Adjustment" PickOne AnySetup 40
+    *Choice "Default/Printer Default" "<</$BRLASER_TONER_DENSITY 0>>setpagedevice"
+    Choice "Minus6/-6 (lighter)" "<</$BRLASER_TONER_DENSITY 94>>setpagedevice"
+    Choice "Minus5/-5 (lighter)" "<</$BRLASER_TONER_DENSITY 95>>setpagedevice"
+    Choice "Minus4/-4 (lighter)" "<</$BRLASER_TONER_DENSITY 96>>setpagedevice"
+    Choice "Minus3/-3 (lighter)" "<</$BRLASER_TONER_DENSITY 97>>setpagedevice"
+    Choice "Minus2/-2 (lighter)" "<</$BRLASER_TONER_DENSITY 98>>setpagedevice"
+    Choice "Minus1/-1 (lighter)" "<</$BRLASER_TONER_DENSITY 99>>setpagedevice"
+    Choice "Zero/0" "<</$BRLASER_TONER_DENSITY 100>>setpagedevice"
+    Choice "Plus1/+1 (darker)" "<</$BRLASER_TONER_DENSITY 101>>setpagedevice"
+    Choice "Plus2/+2 (darker)" "<</$BRLASER_TONER_DENSITY 102>>setpagedevice"
+    Choice "Plus3/+3 (darker)" "<</$BRLASER_TONER_DENSITY 103>>setpagedevice"
+    Choice "Plus4/+4 (darker)" "<</$BRLASER_TONER_DENSITY 104>>setpagedevice"
+    Choice "Plus5/+5 (darker)" "<</$BRLASER_TONER_DENSITY 105>>setpagedevice"
+    Choice "Plus6/+6 (darker)" "<</$BRLASER_TONER_DENSITY 106>>setpagedevice"
+
+  Option "Duplex/Two-Sided Printing" PickOne AnySetup 25
+    Choice "DuplexTumble/Short-Edge Binding" "<</Duplex true/Tumble true>>setpagedevice"
+    Choice "DuplexNoTumble/Long-Edge Binding" "<</Duplex true/Tumble false>>setpagedevice"
+    *Choice "None/Off" "<</Duplex false/Tumble false>>setpagedevice"
+
+  UIConstraints "*MediaType ENVELOPES *Duplex"
+  UIConstraints "*MediaType ENVTHICK *Duplex"
+  UIConstraints "*MediaType ENVTHIN *Duplex"
+  UIConstraints "*MediaType LABEL *Duplex"
+  UIConstraints "*MediaType POSTCARD *Duplex"
+  UIConstraints "*PageSize 195x270mm *Duplex"
+  UIConstraints "*PageRegion 195x270mm *Duplex"
+  UIConstraints "*PageSize 3x5 *InputSlot Tray1"
+  UIConstraints "*PageRegion 3x5 *InputSlot Tray1"
+  UIConstraints "*PageSize 3x5 *Duplex"
+  UIConstraints "*PageRegion 3x5 *Duplex"
+  UIConstraints "*PageSize A5 *Duplex"
+  UIConstraints "*PageRegion A5 *Duplex"
+  UIConstraints "*PageSize A5Rotated *Duplex"
+  UIConstraints "*PageRegion A5Rotated *Duplex"
+  UIConstraints "*PageSize A6 *Duplex"
+  UIConstraints "*PageRegion A6 *Duplex"
+  UIConstraints "*PageSize B5 *Duplex"
+  UIConstraints "*PageRegion B5 *Duplex"
+  UIConstraints "*PageSize B6 *InputSlot Tray1"
+  UIConstraints "*PageRegion B6 *InputSlot Tray1"
+  UIConstraints "*PageSize B6 *Duplex"
+  UIConstraints "*PageRegion B6 *Duplex"
+  UIConstraints "*PageSize Env10 *InputSlot Tray1"
+  UIConstraints "*PageRegion Env10 *InputSlot Tray1"
+  UIConstraints "*PageSize Env10 *Duplex"
+  UIConstraints "*PageRegion Env10 *Duplex"
+  UIConstraints "*PageSize EnvC5 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvC5 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvC5 *Duplex"
+  UIConstraints "*PageRegion EnvC5 *Duplex"
+  UIConstraints "*PageSize EnvChou3 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvChou3 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvChou3 *Duplex"
+  UIConstraints "*PageRegion EnvChou3 *Duplex"
+  UIConstraints "*PageSize EnvChou4 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvChou4 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvChou4 *Duplex"
+  UIConstraints "*PageRegion EnvChou4 *Duplex"
+  UIConstraints "*PageSize EnvDL *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvDL *InputSlot Tray1"
+  UIConstraints "*PageSize EnvDL *Duplex"
+  UIConstraints "*PageRegion EnvDL *Duplex"
+  UIConstraints "*PageSize EnvMonarch *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvMonarch *InputSlot Tray1"
+  UIConstraints "*PageSize EnvMonarch *Duplex"
+  UIConstraints "*PageRegion EnvMonarch *Duplex"
+  UIConstraints "*PageSize EnvYou4 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvYou4 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvYou4 *Duplex"
+  UIConstraints "*PageRegion EnvYou4 *Duplex"
+  UIConstraints "*PageSize Executive *Duplex"
+  UIConstraints "*PageRegion Executive *Duplex"
+  UIConstraints "*PageSize ISOB5 *InputSlot Tray1"
+  UIConstraints "*PageRegion ISOB5 *InputSlot Tray1"
+  UIConstraints "*PageSize ISOB5 *Duplex"
+  UIConstraints "*PageRegion ISOB5 *Duplex"
+  UIConstraints "*PageSize Postcard *Duplex"
+  UIConstraints "*PageRegion Postcard *Duplex"
+  {
+    ModelName "HL-2595DW"
+    Attribute "NickName" "" "Brother HL-2595DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-2595DW"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br2595dw.ppd"
+  }
+
+  {
+    ModelName "HL-L2385DW series"
+    Attribute "NickName" "" "Brother HL-L2385DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-L2385DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2385dw.ppd"
+  }
+
+  // [models 2290 8dacc3fc]
+}
+
+// Group 9cf11f0f of rastertobrother2290
+{
+  HWMargins 12 12 12 12
+  *MediaSize A4
+  MediaSize Letter
+  MediaSize Legal
+  MediaSize IndiaLegal
+  MediaSize MexicanLegal
+  MediaSize Executive
+  MediaSize A5
+  MediaSize A5Rotated
+  MediaSize A6
+  MediaSize ISOB5
+  MediaSize B5
+  MediaSize B6
+  MediaSize EnvDL
+  MediaSize EnvC5
+  MediaSize Env10
+  MediaSize EnvMonarch
+  MediaSize 3x5
+  MediaSize FanFoldGermanLegal
+  MediaSize Postcard
+  MediaSize EnvYou4
+  MediaSize EnvChou3
+  MediaSize EnvChou4
+  MediaSize 210x270mm
+  MediaSize 195x270mm
+
+  *MediaType 0 "REGULAR/Plain Paper"
+  MediaType 1 "THIN/Thin Paper"
+  MediaType 2 "THICK/Thick Paper"
+  MediaType 3 "THICK2/Thicker Paper"
+  MediaType 4 "BOND/Bond Paper"
+  MediaType 5 "ENVELOPES/Envelopes"
+  MediaType 6 "ENVTHICK/Env. Thick"
+  MediaType 7 "ENVTHIN/Env. Thin"
+  MediaType 8 "RECYCLED/Recycled Paper"
+  MediaType 9 "LABEL/Label"
+  MediaType 10 "POSTCARD/Postcard"
+
+  *InputSlot 0 "Auto/Printer Auto-Select"
+  InputSlot 1 "Tray1/Tray1"
+  InputSlot 7 "Manual/Manual"
+
+  Option "Resolution/Print Quality" PickOne AnySetup 10
+    Choice "300dpi/300 dpi" "$BR300_2290/$BRLASER_JOB_STYLE 4/$BRLASER_FLAGS 1>>setpagedevice"
+    *Choice "600dpi/600 dpi" "$BR600_2290/$BRLASER_JOB_STYLE 4/$BRLASER_FLAGS 1>>setpagedevice"
+    Choice "1200x600dpi/HQ 1200" "$BRHQ_2290/$BRLASER_JOB_STYLE 4/$BRLASER_FLAGS 1>>setpagedevice"
+    Choice "1200x1200dpi/1200 dpi" "$BRFULL_2290/$BRLASER_JOB_STYLE 4/$BRLASER_FLAGS 1>>setpagedevice"
+
+  Option "BRHalfTonePattern/Graphics Quality" PickOne AnySetup 22
+    *Choice "Brother/Graphics" "<</$BRLASER_HALFTONE_MODE 0>>setpagedevice"
+    Choice "Brother4/Text" "<</$BRLASER_HALFTONE_MODE 1>>setpagedevice"
+
+  Option "BRImproveOutput/Improvement Settings" PickOne AnySetup 30
+    *Choice "OFF/Off" "<</$BRLASER_IMPROVE_OUTPUT 0>>setpagedevice"
+    Choice "BRLessPaperCurl/Reduce Paper Curl" "<</$BRLASER_IMPROVE_OUTPUT 1>>setpagedevice"
+    Choice "BRFixIntensity/Improve Toner Fixing" "<</$BRLASER_IMPROVE_OUTPUT 2>>setpagedevice"
+
+  Option "TonerSaveMode/Toner Save Mode" Boolean AnySetup 10
+    *Choice False/Off "<</$BRLASER_ECONOMODE 0>>setpagedevice"
+    Choice True/On "<</$BRLASER_ECONOMODE 1>>setpagedevice"
+
+  Option "BRQuietMode/Quiet Mode" PickOne AnySetup 35
+    *Choice "UseDeviceSettings/Use device settings" "<</$BRLASER_QUIET_MODE 0>>setpagedevice"
+    Choice "ON/Quiet Mode On" "<</$BRLASER_QUIET_MODE 1>>setpagedevice"
+
+  Option "BRDensityAdjustment/Density Adjustment" PickOne AnySetup 40
+    *Choice "Default/Printer Default" "<</$BRLASER_TONER_DENSITY 0>>setpagedevice"
+    Choice "Minus6/-6 (lighter)" "<</$BRLASER_TONER_DENSITY 94>>setpagedevice"
+    Choice "Minus5/-5 (lighter)" "<</$BRLASER_TONER_DENSITY 95>>setpagedevice"
+    Choice "Minus4/-4 (lighter)" "<</$BRLASER_TONER_DENSITY 96>>setpagedevice"
+    Choice "Minus3/-3 (lighter)" "<</$BRLASER_TONER_DENSITY 97>>setpagedevice"
+    Choice "Minus2/-2 (lighter)" "<</$BRLASER_TONER_DENSITY 98>>setpagedevice"
+    Choice "Minus1/-1 (lighter)" "<</$BRLASER_TONER_DENSITY 99>>setpagedevice"
+    Choice "Zero/0" "<</$BRLASER_TONER_DENSITY 100>>setpagedevice"
+    Choice "Plus1/+1 (darker)" "<</$BRLASER_TONER_DENSITY 101>>setpagedevice"
+    Choice "Plus2/+2 (darker)" "<</$BRLASER_TONER_DENSITY 102>>setpagedevice"
+    Choice "Plus3/+3 (darker)" "<</$BRLASER_TONER_DENSITY 103>>setpagedevice"
+    Choice "Plus4/+4 (darker)" "<</$BRLASER_TONER_DENSITY 104>>setpagedevice"
+    Choice "Plus5/+5 (darker)" "<</$BRLASER_TONER_DENSITY 105>>setpagedevice"
+    Choice "Plus6/+6 (darker)" "<</$BRLASER_TONER_DENSITY 106>>setpagedevice"
+
+  UIConstraints "*PageSize 3x5 *InputSlot Tray1"
+  UIConstraints "*PageRegion 3x5 *InputSlot Tray1"
+  UIConstraints "*PageSize B6 *InputSlot Tray1"
+  UIConstraints "*PageRegion B6 *InputSlot Tray1"
+  UIConstraints "*PageSize Env10 *InputSlot Tray1"
+  UIConstraints "*PageRegion Env10 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvC5 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvC5 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvChou3 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvChou3 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvChou4 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvChou4 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvDL *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvDL *InputSlot Tray1"
+  UIConstraints "*PageSize EnvMonarch *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvMonarch *InputSlot Tray1"
+  UIConstraints "*PageSize EnvYou4 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvYou4 *InputSlot Tray1"
+  UIConstraints "*PageSize ISOB5 *InputSlot Tray1"
+  UIConstraints "*PageRegion ISOB5 *InputSlot Tray1"
+  {
+    ModelName "MFC-7390"
+    Attribute "NickName" "" "Brother MFC-7390, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-7390"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7390.ppd"
+  }
+
+  {
+    ModelName "DCP-7090"
+    Attribute "NickName" "" "Brother DCP-7090, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-7090"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7090.ppd"
+  }
+
+  // [models 2290 9cf11f0f]
+}
+
+// Group d52373ad of rastertobrother2290
+{
+  HWMargins 12 12 12 12
+  *MediaSize A4
+  MediaSize Letter
+  MediaSize Legal
+  MediaSize IndiaLegal
+  MediaSize MexicanLegal
+  MediaSize Executive
+  MediaSize A5
+  MediaSize A5Rotated
+  MediaSize A6
+  MediaSize ISOB5
+  MediaSize B5
+  MediaSize B6
+  MediaSize EnvDL
+  MediaSize EnvC5
+  MediaSize Env10
+  MediaSize EnvMonarch
+  MediaSize 3x5
+  MediaSize FanFoldGermanLegal
+  MediaSize Postcard
+  MediaSize EnvYou4
+  MediaSize EnvChou3
+  MediaSize EnvChou4
+  MediaSize 210x270mm
+  MediaSize 195x270mm
+
+  *MediaType 0 "REGULAR/Plain Paper"
+  MediaType 1 "THIN/Thin Paper"
+  MediaType 2 "THICK/Thick Paper"
+  MediaType 3 "THICK2/Thicker Paper"
+  MediaType 4 "BOND/Bond Paper"
+  MediaType 5 "ENVELOPES/Envelopes"
+  MediaType 6 "ENVTHICK/Env. Thick"
+  MediaType 7 "ENVTHIN/Env. Thin"
+  MediaType 8 "RECYCLED/Recycled Paper"
+  MediaType 9 "LABEL/Label"
+  MediaType 10 "POSTCARD/Postcard"
+
+  *InputSlot 0 "Auto/Printer Auto-Select"
+  InputSlot 1 "Tray1/Tray1"
+  InputSlot 7 "Manual/Manual"
+
+  Option "Resolution/Print Quality" PickOne AnySetup 10
+    Choice "300dpi/300 dpi" "$BR300_2290/$BRLASER_JOB_STYLE 4/$BRLASER_FLAGS 0>>setpagedevice"
+    *Choice "600dpi/600 dpi" "$BR600_2290/$BRLASER_JOB_STYLE 4/$BRLASER_FLAGS 0>>setpagedevice"
+    Choice "1200x600dpi/HQ 1200" "$BRHQ_2290/$BRLASER_JOB_STYLE 4/$BRLASER_FLAGS 0>>setpagedevice"
+    Choice "1200x1200dpi/1200 dpi" "$BRFULL_2290/$BRLASER_JOB_STYLE 4/$BRLASER_FLAGS 0>>setpagedevice"
+
+  Option "BRHalfTonePattern/Graphics Quality" PickOne AnySetup 22
+    *Choice "Brother/Graphics" "<</$BRLASER_HALFTONE_MODE 0>>setpagedevice"
+    Choice "Brother4/Text" "<</$BRLASER_HALFTONE_MODE 1>>setpagedevice"
+
+  Option "BRImproveOutput/Improvement Settings" PickOne AnySetup 30
+    *Choice "OFF/Off" "<</$BRLASER_IMPROVE_OUTPUT 0>>setpagedevice"
+    Choice "BRLessPaperCurl/Reduce Paper Curl" "<</$BRLASER_IMPROVE_OUTPUT 1>>setpagedevice"
+    Choice "BRFixIntensity/Improve Toner Fixing" "<</$BRLASER_IMPROVE_OUTPUT 2>>setpagedevice"
+
+  Option "TonerSaveMode/Toner Save Mode" Boolean AnySetup 10
+    *Choice False/Off "<</$BRLASER_ECONOMODE 0>>setpagedevice"
+    Choice True/On "<</$BRLASER_ECONOMODE 1>>setpagedevice"
+
+  Option "BRQuietMode/Quiet Mode" PickOne AnySetup 35
+    *Choice "UseDeviceSettings/Use device settings" "<</$BRLASER_QUIET_MODE 0>>setpagedevice"
+    Choice "ON/Quiet Mode On" "<</$BRLASER_QUIET_MODE 1>>setpagedevice"
+
+  Option "BRDensityAdjustment/Density Adjustment" PickOne AnySetup 40
+    *Choice "Default/Printer Default" "<</$BRLASER_TONER_DENSITY 0>>setpagedevice"
+    Choice "Minus6/-6 (lighter)" "<</$BRLASER_TONER_DENSITY 94>>setpagedevice"
+    Choice "Minus5/-5 (lighter)" "<</$BRLASER_TONER_DENSITY 95>>setpagedevice"
+    Choice "Minus4/-4 (lighter)" "<</$BRLASER_TONER_DENSITY 96>>setpagedevice"
+    Choice "Minus3/-3 (lighter)" "<</$BRLASER_TONER_DENSITY 97>>setpagedevice"
+    Choice "Minus2/-2 (lighter)" "<</$BRLASER_TONER_DENSITY 98>>setpagedevice"
+    Choice "Minus1/-1 (lighter)" "<</$BRLASER_TONER_DENSITY 99>>setpagedevice"
+    Choice "Zero/0" "<</$BRLASER_TONER_DENSITY 100>>setpagedevice"
+    Choice "Plus1/+1 (darker)" "<</$BRLASER_TONER_DENSITY 101>>setpagedevice"
+    Choice "Plus2/+2 (darker)" "<</$BRLASER_TONER_DENSITY 102>>setpagedevice"
+    Choice "Plus3/+3 (darker)" "<</$BRLASER_TONER_DENSITY 103>>setpagedevice"
+    Choice "Plus4/+4 (darker)" "<</$BRLASER_TONER_DENSITY 104>>setpagedevice"
+    Choice "Plus5/+5 (darker)" "<</$BRLASER_TONER_DENSITY 105>>setpagedevice"
+    Choice "Plus6/+6 (darker)" "<</$BRLASER_TONER_DENSITY 106>>setpagedevice"
+
+  UIConstraints "*PageSize 3x5 *InputSlot Tray1"
+  UIConstraints "*PageRegion 3x5 *InputSlot Tray1"
+  UIConstraints "*PageSize B6 *InputSlot Tray1"
+  UIConstraints "*PageRegion B6 *InputSlot Tray1"
+  UIConstraints "*PageSize Env10 *InputSlot Tray1"
+  UIConstraints "*PageRegion Env10 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvC5 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvC5 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvChou3 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvChou3 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvChou4 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvChou4 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvDL *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvDL *InputSlot Tray1"
+  UIConstraints "*PageSize EnvMonarch *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvMonarch *InputSlot Tray1"
+  UIConstraints "*PageSize EnvYou4 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvYou4 *InputSlot Tray1"
+  UIConstraints "*PageSize ISOB5 *InputSlot Tray1"
+  UIConstraints "*PageRegion ISOB5 *InputSlot Tray1"
+  {
+    ModelName "HL-2290"
+    Attribute "NickName" "" "Brother HL-2290, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:HL-2290"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br2290.ppd"
+  }
+
+  // [models 2290 d52373ad]
+}
+
+// Group e3a97f1e of rastertobrother2290
+{
+  HWMargins 12 12 12 12
+  *MediaSize A4
+  MediaSize Letter
+  MediaSize Legal
+  MediaSize IndiaLegal
+  MediaSize MexicanLegal
+  MediaSize Executive
+  MediaSize A5
+  MediaSize A5Rotated
+  MediaSize A6
+  MediaSize ISOB5
+  MediaSize B5
+  MediaSize B6
+  MediaSize EnvDL
+  MediaSize EnvC5
+  MediaSize Env10
+  MediaSize EnvMonarch
+  MediaSize 3x5
+  MediaSize FanFoldGermanLegal
+  MediaSize Postcard
+  MediaSize EnvYou4
+  MediaSize EnvChou3
+  MediaSize EnvChou4
+  MediaSize 210x270mm
+  MediaSize 195x270mm
+
+  *MediaType 0 "REGULAR/Plain Paper"
+  MediaType 1 "THIN/Thin Paper"
+  MediaType 2 "THICK/Thick Paper"
+  MediaType 3 "THICK2/Thicker Paper"
+  MediaType 4 "BOND/Bond Paper"
+  MediaType 5 "ENVELOPES/Envelopes"
+  MediaType 6 "ENVTHICK/Env. Thick"
+  MediaType 7 "ENVTHIN/Env. Thin"
+  MediaType 8 "RECYCLED/Recycled Paper"
+  MediaType 9 "LABEL/Label"
+  MediaType 10 "POSTCARD/Postcard"
+
+  *InputSlot 0 "Auto/Printer Auto-Select"
+  InputSlot 1 "Tray1/Tray1"
+  InputSlot 6 "MPTray/MP Tray"
+
+  Option "Resolution/Print Quality" PickOne AnySetup 10
+    Choice "300dpi/300 dpi" "$BR300_2290/$BRLASER_JOB_STYLE 4/$BRLASER_FLAGS 1>>setpagedevice"
+    *Choice "600dpi/600 dpi" "$BR600_2290/$BRLASER_JOB_STYLE 4/$BRLASER_FLAGS 1>>setpagedevice"
+    Choice "1200x600dpi/HQ 1200" "$BRHQ_2290/$BRLASER_JOB_STYLE 4/$BRLASER_FLAGS 1>>setpagedevice"
+    Choice "1200x1200dpi/1200 dpi" "$BRFULL_2290/$BRLASER_JOB_STYLE 4/$BRLASER_FLAGS 1>>setpagedevice"
+
+  Option "BRHalfTonePattern/Graphics Quality" PickOne AnySetup 22
+    *Choice "Brother/Graphics" "<</$BRLASER_HALFTONE_MODE 0>>setpagedevice"
+    Choice "Brother4/Text" "<</$BRLASER_HALFTONE_MODE 1>>setpagedevice"
+
+  Option "BRImproveOutput/Improvement Settings" PickOne AnySetup 30
+    *Choice "OFF/Off" "<</$BRLASER_IMPROVE_OUTPUT 0>>setpagedevice"
+    Choice "BRLessPaperCurl/Reduce Paper Curl" "<</$BRLASER_IMPROVE_OUTPUT 1>>setpagedevice"
+    Choice "BRFixIntensity/Improve Toner Fixing" "<</$BRLASER_IMPROVE_OUTPUT 2>>setpagedevice"
+
+  Option "TonerSaveMode/Toner Save Mode" Boolean AnySetup 10
+    *Choice False/Off "<</$BRLASER_ECONOMODE 0>>setpagedevice"
+    Choice True/On "<</$BRLASER_ECONOMODE 1>>setpagedevice"
+
+  Option "BRQuietMode/Quiet Mode" PickOne AnySetup 35
+    *Choice "UseDeviceSettings/Use device settings" "<</$BRLASER_QUIET_MODE 0>>setpagedevice"
+    Choice "ON/Quiet Mode On" "<</$BRLASER_QUIET_MODE 1>>setpagedevice"
+
+  Option "BRDensityAdjustment/Density Adjustment" PickOne AnySetup 40
+    *Choice "Default/Printer Default" "<</$BRLASER_TONER_DENSITY 0>>setpagedevice"
+    Choice "Minus6/-6 (lighter)" "<</$BRLASER_TONER_DENSITY 94>>setpagedevice"
+    Choice "Minus5/-5 (lighter)" "<</$BRLASER_TONER_DENSITY 95>>setpagedevice"
+    Choice "Minus4/-4 (lighter)" "<</$BRLASER_TONER_DENSITY 96>>setpagedevice"
+    Choice "Minus3/-3 (lighter)" "<</$BRLASER_TONER_DENSITY 97>>setpagedevice"
+    Choice "Minus2/-2 (lighter)" "<</$BRLASER_TONER_DENSITY 98>>setpagedevice"
+    Choice "Minus1/-1 (lighter)" "<</$BRLASER_TONER_DENSITY 99>>setpagedevice"
+    Choice "Zero/0" "<</$BRLASER_TONER_DENSITY 100>>setpagedevice"
+    Choice "Plus1/+1 (darker)" "<</$BRLASER_TONER_DENSITY 101>>setpagedevice"
+    Choice "Plus2/+2 (darker)" "<</$BRLASER_TONER_DENSITY 102>>setpagedevice"
+    Choice "Plus3/+3 (darker)" "<</$BRLASER_TONER_DENSITY 103>>setpagedevice"
+    Choice "Plus4/+4 (darker)" "<</$BRLASER_TONER_DENSITY 104>>setpagedevice"
+    Choice "Plus5/+5 (darker)" "<</$BRLASER_TONER_DENSITY 105>>setpagedevice"
+    Choice "Plus6/+6 (darker)" "<</$BRLASER_TONER_DENSITY 106>>setpagedevice"
+
+  Option "Duplex/Two-Sided Printing" PickOne AnySetup 25
+    Choice "DuplexTumble/Short-Edge Binding" "<</Duplex true/Tumble true>>setpagedevice"
+    Choice "DuplexNoTumble/Long-Edge Binding" "<</Duplex true/Tumble false>>setpagedevice"
+    *Choice "None/Off" "<</Duplex false/Tumble false>>setpagedevice"
+
+  UIConstraints "*MediaType ENVELOPES *Duplex"
+  UIConstraints "*MediaType ENVTHICK *Duplex"
+  UIConstraints "*MediaType ENVTHIN *Duplex"
+  UIConstraints "*MediaType LABEL *Duplex"
+  UIConstraints "*MediaType POSTCARD *Duplex"
+  UIConstraints "*PageSize 195x270mm *Duplex"
+  UIConstraints "*PageRegion 195x270mm *Duplex"
+  UIConstraints "*PageSize 3x5 *InputSlot Tray1"
+  UIConstraints "*PageRegion 3x5 *InputSlot Tray1"
+  UIConstraints "*PageSize 3x5 *Duplex"
+  UIConstraints "*PageRegion 3x5 *Duplex"
+  UIConstraints "*PageSize A5 *Duplex"
+  UIConstraints "*PageRegion A5 *Duplex"
+  UIConstraints "*PageSize A5Rotated *Duplex"
+  UIConstraints "*PageRegion A5Rotated *Duplex"
+  UIConstraints "*PageSize A6 *Duplex"
+  UIConstraints "*PageRegion A6 *Duplex"
+  UIConstraints "*PageSize B5 *Duplex"
+  UIConstraints "*PageRegion B5 *Duplex"
+  UIConstraints "*PageSize B6 *InputSlot Tray1"
+  UIConstraints "*PageRegion B6 *InputSlot Tray1"
+  UIConstraints "*PageSize B6 *Duplex"
+  UIConstraints "*PageRegion B6 *Duplex"
+  UIConstraints "*PageSize Env10 *InputSlot Tray1"
+  UIConstraints "*PageRegion Env10 *InputSlot Tray1"
+  UIConstraints "*PageSize Env10 *Duplex"
+  UIConstraints "*PageRegion Env10 *Duplex"
+  UIConstraints "*PageSize EnvC5 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvC5 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvC5 *Duplex"
+  UIConstraints "*PageRegion EnvC5 *Duplex"
+  UIConstraints "*PageSize EnvChou3 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvChou3 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvChou3 *Duplex"
+  UIConstraints "*PageRegion EnvChou3 *Duplex"
+  UIConstraints "*PageSize EnvChou4 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvChou4 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvChou4 *Duplex"
+  UIConstraints "*PageRegion EnvChou4 *Duplex"
+  UIConstraints "*PageSize EnvDL *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvDL *InputSlot Tray1"
+  UIConstraints "*PageSize EnvDL *Duplex"
+  UIConstraints "*PageRegion EnvDL *Duplex"
+  UIConstraints "*PageSize EnvMonarch *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvMonarch *InputSlot Tray1"
+  UIConstraints "*PageSize EnvMonarch *Duplex"
+  UIConstraints "*PageRegion EnvMonarch *Duplex"
+  UIConstraints "*PageSize EnvYou4 *InputSlot Tray1"
+  UIConstraints "*PageRegion EnvYou4 *InputSlot Tray1"
+  UIConstraints "*PageSize EnvYou4 *Duplex"
+  UIConstraints "*PageRegion EnvYou4 *Duplex"
+  UIConstraints "*PageSize Executive *Duplex"
+  UIConstraints "*PageRegion Executive *Duplex"
+  UIConstraints "*PageSize ISOB5 *InputSlot Tray1"
+  UIConstraints "*PageRegion ISOB5 *InputSlot Tray1"
+  UIConstraints "*PageSize ISOB5 *Duplex"
+  UIConstraints "*PageRegion ISOB5 *Duplex"
+  UIConstraints "*PageSize Postcard *Duplex"
+  UIConstraints "*PageRegion Postcard *Duplex"
+  {
+    ModelName "MFC-7895DW"
+    Attribute "NickName" "" "Brother MFC-7895DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-7895DW"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7895dw.ppd"
+  }
+
+  {
+    ModelName "MFC-L2770DW series"
+    Attribute "NickName" "" "Brother MFC-L2770DW series, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:MFC-L2770DW series"
+    Attribute "APICADriver" "" "True"
+    PCFileName "brl2770dw.ppd"
+  }
+
+  {
+    ModelName "DCP-7195DW"
+    Attribute "NickName" "" "Brother DCP-7195DW, $USING"
+    Attribute "1284DeviceID" "" "MFG:Brother;MDL:DCP-7195DW"
+    Attribute "APICADriver" "" "True"
+    PCFileName "br7195dw.ppd"
+  }
+
+  // [models 2290 e3a97f1e]
+}
+
+// [generated groups]
