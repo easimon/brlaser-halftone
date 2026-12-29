@@ -23,7 +23,6 @@ FILTER=$3
 LUTDIR=$4
 FIXTURE=$5
 DECODER=$6
-GENERATOR=$7
 T=$(mktemp -d "${TMPDIR:-/tmp}/brlaser-screen-ppd.XXXXXX")
 created_luts=0
 cleanup() {
@@ -37,7 +36,6 @@ cleanup() {
     rm -f "$LUTDIR/0600-G09.bin" "$LUTDIR/0600-T09.bin" \
       "$LUTDIR/HQ1200-G09.bin" "$LUTDIR/HQ1200-T09.bin" \
       "$LUTDIR/custom-graphics.bin" "$LUTDIR/custom-text.bin" \
-      "$LUTDIR/generated-graphics.bin" "$LUTDIR/generated-text.bin" \
       "$LUTDIR/0600-G5240.bin" "$LUTDIR/0600-P1030-old.bin"
     rmdir "$LUTDIR"
   fi
@@ -276,8 +274,7 @@ cmp "$T/expected-graphics.pbm" "$T/switch-1.pbm"
 cmp "$T/expected-text.pbm" "$T/switch-2.pbm"
 
 # The older filters (job styles 8-12) compose the table name from cupsString0,
-# cupsString1 and cupsString3 and need the table file (no table is generated for
-# them): an existing 0600-G5240.bin is used, a missing table is an error
+# cupsString1 and cupsString3: an existing 0600-G5240.bin is used, a missing table is an error
 # that names the extraction script.
 cp "$LUTDIR/0600-T09.bin" "$LUTDIR/0600-G5240.bin"
 cp "$LUTDIR/0600-T09.bin" "$LUTDIR/0600-P1030-old.bin"
@@ -292,7 +289,7 @@ if "$FILTER" 1 user test 1 '' "$T/legacy-bad.ras" > "$T/legacy-bad.prn" 2> "$T/l
   echo "A missing table of an older filter was accepted" >&2
   exit 1
 fi
-grep -q 'no generated LUT is available for 0600-X5240.bin. Extract Brother.s tables with scripts/lut-extraction/extract-luts.sh' "$T/legacy-bad.log"
+grep -q 'Cannot load LUT: .*0600-X5240.bin does not exist. Extract Brother.s tables with scripts/lut-extraction/extract-luts.sh' "$T/legacy-bad.log"
 
 # Flag 4 of cupsInteger[8] rounds the raster width up to 32 pixels (10 -> 32).
 FIXTURE_FLAGS=4 "$FIXTURE" K custom-graphics.bin custom-text.bin > "$T/width32.ras"
@@ -304,45 +301,16 @@ head -c 7 "$T/width32-1.pbm" | grep -q '^P4 32 2'
 "$DECODER" "$T/width10.prn" "$T/width10" 2> "$T/width10-decode.log"
 head -c 7 "$T/width10-1.pbm" | grep -q '^P4 16 2'
 
-# A missing LUT file falls back to the generated approximation of the same name.
-for resolution in 0300 0600 HQ1200; do
-  "$GENERATOR" "$resolution-G09.bin" > "$LUTDIR/generated-graphics.bin"
-  "$GENERATOR" "$resolution-T09.bin" > "$LUTDIR/generated-text.bin"
-  for kind in G T; do
-    if [ -f "$LUTDIR/$resolution-${kind}09.bin" ]; then
-      mv "$LUTDIR/$resolution-${kind}09.bin" "$T/held-$resolution-$kind"
-    fi
-  done
-  for mode in 0 1; do
-    FIXTURE_HALFTONE=$mode "$FIXTURE" K \
-      "$resolution-G09.bin" "$resolution-T09.bin" > "$T/generated.ras"
-    "$FILTER" 1 user test 1 '' "$T/generated.ras" > "$T/generated.prn" 2> "$T/generated.log"
-    grep -q 'not found; using the generated approximation' "$T/generated.log"
-    FIXTURE_HALFTONE=$mode "$FIXTURE" K generated-graphics.bin generated-text.bin > "$T/generated-file.ras"
-    "$FILTER" 1 user test 1 '' "$T/generated-file.ras" > "$T/generated-file.prn" 2> "$T/generated-file.log"
-    cmp "$T/generated.prn" "$T/generated-file.prn"
-  done
-  for kind in G T; do
-    if [ -f "$T/held-$resolution-$kind" ]; then
-      mv "$T/held-$resolution-$kind" "$LUTDIR/$resolution-${kind}09.bin"
-    fi
-  done
+# A missing LUT file is an error that names the extraction script; the 0300
+# tables are not in the fixture directory.
+for mode in 0 1; do
+  FIXTURE_HALFTONE=$mode "$FIXTURE" K 0300-G09.bin 0300-T09.bin > "$T/missing-lut.ras"
+  if "$FILTER" 1 user test 1 '' "$T/missing-lut.ras" > "$T/missing-lut.prn" 2> "$T/missing-lut.log"; then
+    echo "A missing LUT file was accepted" >&2
+    exit 1
+  fi
+  grep -q 'Cannot load LUT: .*0300-[GT]09.bin does not exist. Extract Brother.s tables with scripts/lut-extraction/extract-luts.sh' "$T/missing-lut.log"
 done
-# 0300 LUTs are absent from the fixture directory: page 1 is generated, page 2 a file.
-"$FIXTURE" K 0300-G09.bin 0600-T09.bin 0300-G09.bin > "$T/generated-only.ras"
-"$FIXTURE" K 0300-G09.bin 0600-T09.bin 0600-G09.bin > "$T/generated-switch.ras"
-"$FILTER" 1 user test 1 '' "$T/generated-only.ras" > "$T/generated-only.prn" 2> "$T/generated-only.log"
-"$FILTER" 1 user test 1 '' "$T/generated-switch.ras" > "$T/generated-switch.prn" 2> "$T/generated-switch.log"
-"$DECODER" "$T/generated-only.prn" "$T/generated-only" 2> "$T/generated-only-decode.log"
-"$DECODER" "$T/generated-switch.prn" "$T/generated-switch" 2> "$T/generated-switch-decode.log"
-cmp "$T/generated-only-1.pbm" "$T/generated-switch-1.pbm"
-cmp "$T/expected-graphics.pbm" "$T/generated-switch-2.pbm"
-"$FIXTURE" K unknown.bin 0600-T09.bin > "$T/unknown-generated.ras"
-if "$FILTER" 1 user test 1 '' "$T/unknown-generated.ras" > /dev/null 2> "$T/unknown-generated.log"; then
-  echo "Unknown missing LUT was accepted" >&2
-  exit 1
-fi
-grep -q 'no generated LUT is available for unknown.bin' "$T/unknown-generated.log"
 
 "$FIXTURE" K "" 0600-T09.bin > "$T/missing-name.ras"
 if "$FILTER" 1 user test 1 '' "$T/missing-name.ras" > "$T/missing-name.prn" 2> "$T/missing-name.log"; then
@@ -411,11 +379,13 @@ done
 rm "$LUTDIR/0600-G09.bin"
 PPD="$T/ppds/br7055w.ppd" /usr/libexec/cups/filter/cgpdftoraster 1 user test 1 \
   'Resolution=600dpi PageSize=A4' "$T/gray.pdf" \
-  > "$T/generated-ppd.ras" 2> "$T/generated-ppd-raster.log"
-"$FILTER" 1 user test 1 '' "$T/generated-ppd.ras" \
-  > "$T/generated-ppd.prn" 2> "$T/generated-ppd-filter.log"
-grep -aq '@PJL EOJ' "$T/generated-ppd.prn"
-grep -q 'not found; using the generated approximation' "$T/generated-ppd-filter.log"
+  > "$T/missing-ppd.ras" 2> "$T/missing-ppd-raster.log"
+if "$FILTER" 1 user test 1 '' "$T/missing-ppd.ras" \
+    > "$T/missing-ppd.prn" 2> "$T/missing-ppd-filter.log"; then
+  echo "A missing LUT file was accepted for a PPD job" >&2
+  exit 1
+fi
+grep -q 'Cannot load LUT: .*0600-G09.bin does not exist' "$T/missing-ppd-filter.log"
 printf 'invalid' > "$LUTDIR/0600-T09.bin"
 if "$FILTER" 1 user test 1 '' "$T/text.ras" > "$T/malformed.prn" 2> "$T/malformed.log"; then
   echo "Malformed LUT was accepted" >&2

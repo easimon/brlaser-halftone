@@ -35,7 +35,6 @@
 #include "config.h"
 #include "job.h"
 #include "dither.h"
-#include "lut.h"
 #include "smooth.h"
 #include "debug.h"
 
@@ -534,33 +533,25 @@ int main(int argc, char *argv[]) {
                   job.pages() + 1, legacy_name ? "resolution/halftone" : mode == 0 ? "Graphics" : "Text");
           return 1;
         }
-        // Prefer the original LUT file; fall back to the generated
-        // approximation only when the file does not exist.
+        // The tables are Brother's own LUT files; a missing one is an error
+        // that points at the extraction script.
         if (!dither || filename != active_lut) {
           const std::string path = std::string(BRLASER_LUT_DIR) + "/" + filename;
           struct stat st;
           if (stat(path.c_str(), &st) != 0 && errno == ENOENT) {
-            std::unique_ptr<lut> generator = make_generated_lut(filename);
-            if (!generator) {
-              fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Cannot load LUT: "
-                              "%s does not exist and no generated LUT is "
-                              "available for %s. Extract Brother's tables "
-                              "with scripts/lut-extraction/extract-luts.sh "
-                              "and copy them to %s.\n", job.pages() + 1,
-                      path.c_str(), filename.c_str(), BRLASER_LUT_DIR);
-              return 1;
-            }
-            fprintf(stderr, "INFO: " PACKAGE ": %s not found; using the "
-                            "generated approximation.\n", path.c_str());
-            dither = ditherer::from_tile(generator->generate());
-          } else {
-            std::string error;
-            dither = ditherer::load(path, error);
-            if (!dither) {
-              fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Cannot load LUT: %s.\n",
-                      job.pages() + 1, error.c_str());
-              return 1;
-            }
+            fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Cannot load LUT: "
+                            "%s does not exist. Extract Brother's tables "
+                            "with scripts/lut-extraction/extract-luts.sh "
+                            "and copy them to %s.\n", job.pages() + 1,
+                    path.c_str(), BRLASER_LUT_DIR);
+            return 1;
+          }
+          std::string error;
+          dither = ditherer::load(path, error);
+          if (!dither) {
+            fprintf(stderr, "ERROR: " PACKAGE ": Page %d: Cannot load LUT: %s.\n",
+                    job.pages() + 1, error.c_str());
+            return 1;
           }
           active_lut = filename;
         }

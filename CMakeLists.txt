@@ -123,18 +123,17 @@ configure_file(
 
 include_directories("${PROJECT_BINARY_DIR}")
 
-add_executable(rastertobrlaser src/main.cc src/job.cc src/line.cc src/debug.cc src/dither.cc src/smooth.cc src/lut.cc)
+add_executable(rastertobrlaser src/main.cc src/job.cc src/line.cc src/debug.cc src/dither.cc src/smooth.cc)
 target_compile_options(rastertobrlaser PRIVATE ${CUPS_CFLAGS})
 target_link_libraries(rastertobrlaser ${CUPS_LIBS})
 target_link_libraries(rastertobrlaser ${CUPS_LDFLAGS})
 
 add_executable(brdecode EXCLUDE_FROM_ALL src/brdecode.cc)
-add_executable(brlaser-screen-generate src/generate_lut.cc src/lut.cc)
 add_executable(test_lest test/test_lest.cc)
 add_executable(test_line test/test_line.cc src/line.cc)
 add_executable(test_block test/test_block.cc)
 add_executable(test_job test/test_job.cc src/job.cc src/line.cc)
-add_executable(test_dither test/test_dither.cc src/dither.cc src/lut.cc)
+add_executable(test_dither test/test_dither.cc src/dither.cc)
 add_executable(test_smooth test/test_smooth.cc src/smooth.cc)
 
 enable_testing()
@@ -161,20 +160,19 @@ endif()
 if(APPLE AND EXISTS "/usr/libexec/cups/filter/cgpdftoraster")
   find_program(PPDC_EXECUTABLE ppdc)
   if(PPDC_EXECUTABLE)
-    add_executable(rastertobrlaser_test src/main.cc src/job.cc src/line.cc src/debug.cc src/dither.cc src/smooth.cc src/lut.cc)
+    add_executable(rastertobrlaser_test src/main.cc src/job.cc src/line.cc src/debug.cc src/dither.cc src/smooth.cc)
     target_compile_options(rastertobrlaser_test PRIVATE ${CUPS_CFLAGS})
     target_compile_definitions(rastertobrlaser_test PRIVATE "BRLASER_LUT_DIR=\"${PROJECT_BINARY_DIR}/test-luts\"")
     target_link_libraries(rastertobrlaser_test ${CUPS_LIBS} ${CUPS_LDFLAGS})
     add_executable(test_raster_fixture test/raster_fixture.cc)
     target_compile_options(test_raster_fixture PRIVATE ${CUPS_CFLAGS})
     target_link_libraries(test_raster_fixture ${CUPS_LIBS} ${CUPS_LDFLAGS})
-    add_dependencies(rastertobrlaser_test brdecode test_raster_fixture brlaser-screen-generate)
+    add_dependencies(rastertobrlaser_test brdecode test_raster_fixture)
     add_test(NAME test_dither_ppd COMMAND sh
       "${PROJECT_SOURCE_DIR}/test/test_dither_ppd.sh"
       "${PROJECT_BINARY_DIR}/brlaser.drv" "${PPDC_EXECUTABLE}"
       "$<TARGET_FILE:rastertobrlaser_test>" "${PROJECT_BINARY_DIR}/test-luts"
-      "$<TARGET_FILE:test_raster_fixture>" "$<TARGET_FILE:brdecode>"
-      "$<TARGET_FILE:brlaser-screen-generate>")
+      "$<TARGET_FILE:test_raster_fixture>" "$<TARGET_FILE:brdecode>")
   endif()
 endif()
 

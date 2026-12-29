@@ -29,7 +29,6 @@ class ditherer {
   // Load a 32x32 threshold tile; errors include the filename.
   static std::unique_ptr<ditherer> load(const std::string &path,
                                         std::string &error);
-  static std::unique_ptr<ditherer> from_tile(const std::array<uint8_t, 32 * 32> &tile);
 
   // Input is ink density (0 white, 255 black); output is packed MSB-first.
   // The tile starts at the first raster pixel, so padding added around the

@@ -330,8 +330,8 @@ Paper Curl, Improve Toner Fixing) and **Reduce Ghosting** (`BRImproveOutput`,
 `MEDIATYPE` values sent to the printer (for example `REGULAR`, `THICK2`).
 `TRANSPARENCY` is kept from upstream brlaser; the original PPD does not offer it.
 
-The filter looks for the original LUT files first. They are not included;
-supply these files separately to use them. The scripts in
+The filter needs the original LUT files. They are not included; you have to
+supply them yourself. The scripts in
 [scripts/lut-extraction/](scripts/lut-extraction/README.md) take them out of
 Brother's driver package on your own computer (the LUT files of every family
 and the built-in tables of the older filters):
@@ -345,36 +345,10 @@ and the built-in tables of the older filters):
 Place the files in `/Library/Printers/Gutenprint/share/brlaser/lut` on macOS, or
 `<CUPS data directory>/brlaser/lut` on other systems. The directory can be
 changed at build time with `-DBRLASER_LUT_DIR=/absolute/path`. Files must be
-readable by the CUPS filter. If a file does not exist, the filter logs an
-`INFO` line and generates the table of the same name in memory instead, so no
-LUT files are required. A file that exists but is unreadable or malformed
-causes a print error; the filter cannot fall back to 1-bit input after CUPS
-has produced an 8-bit raster.
-
-The generated screens are experimental and are not identical to Brother's
-tables. The HQ1200 approximations use staggered ramps rather than rounded
-clusters; Graphics uses uniform 2×2 threshold blocks. Their printed appearance
-has not been tested. Unknown table names without a file are errors.
-
-For the supplied DCP-7055W reference tables, comparing all 1,024 positions
-at all 256 input densities gives these average black/white pixel differences:
-
-| Resolution | Graphics | Text |
-| --- | ---: | ---: |
-| 300 dpi | 16.30% | 7.49% |
-| 600 dpi | 7.00% | 15.10% |
-| HQ1200 | 6.28% | 7.58% |
-
-These are aligned digital comparisons of uniformly filled tiles, not
-measurements of perceived quality or physical print output. The HQ1200
-approximations also have a mean signed threshold difference (generated minus
-original) of -9.6 for Graphics and +8.0 for Text on a 0–255 scale; tone
-coverage therefore still differs.
-
-The local build also provides a standalone converter-compatible generator,
-for example `build/brlaser-screen-generate 0600-G09.bin > /tmp/generated.bin`.
-It writes a complete BRML file to standard output; do not overwrite an
-original LUT. The printing path generates tables directly in memory.
+readable by the CUPS filter. If a file does not exist, the job fails with an
+error that names the file and the extraction script. A file that exists but is
+unreadable or malformed also causes a print error; the filter cannot fall back
+to 1-bit input after CUPS has produced an 8-bit raster.
 
 The PPD passes the Graphics and Text LUT basenames in `cupsString0` and
 `cupsString1`, respectively. To visualize a LUT, run
@@ -408,9 +382,8 @@ MFC-1906, MFC-1908, MFC-1910NW, MFC-1910W and MFC-1919NW models (rastertobrother
   MFC-1810 and HL-1110, 13 for the others, with margins of 12 pt).
 - **The original LUT files are required** (`0300-G12.bin`, `0300-T12.bin`,
   `0600-G12.bin`, `0600-T12.bin`, `0300x0600-G12.bin`, `0300x0600-T12.bin`,
-  `HQ1200-G12.bin` and `HQ1200-T12.bin`, whichever the model uses). Unlike the
-  first family, no tables are generated for this family (unsupported for
-  now); without the files the filter reports an error. They are
+  `HQ1200-G12.bin` and `HQ1200-T12.bin`, whichever the model uses). Without
+  the files the filter reports an error. They are
   looked up in the same directory as the others.
 - Not supported, as for the first family: Send Fax (`BROutput`, on the MFC-1810
   and all MFC-19xx models), skipping blank pages and custom page sizes.
@@ -436,8 +409,7 @@ stream format 1032, which the filter writes and `brdecode` reads.
   filters, as the original filters do.
 - **The original LUT files are required** (family 17 for the 2290, 13 for the
   2300, 15 for the 5000 and 11 for the 5450: `0300-`, `0600-`, `HQ1200-` and,
-  where offered, `1200-` followed by `G` or `T` and the family number); no
-  tables are generated for these filters (unsupported for now).
+  where offered, `1200-` followed by `G` or `T` and the family number).
 - Not supported, as for the other families: Send Fax (`BROutput`, 64 models),
   Sleep Time (`BRSleepTime`, 50 models), skipping blank pages and custom page
   sizes.
@@ -605,8 +577,8 @@ extraction script (`share/lut-extraction/`) under
 from the ordinary brlaser installation and does not change existing queues or
 remove other drivers. After installation, add a printer in Printers & Scanners
 and select the brlaser-screen PPD; update existing queues manually if desired.
-Brother's LUT files are not installed. Without them the DCP-7055W family uses
-the generated approximations and the other models cannot print. Run
+Brother's LUT files are not installed, so no model can print until they are
+extracted. Run
 `sudo /Library/Printers/brlaser-screen/share/lut-extraction/extract-luts.sh`
 with the two Brother driver packages (see the README in that folder): it
 writes the tables to `/Library/Printers/brlaser-screen/lut` with the right

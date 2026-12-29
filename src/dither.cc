@@ -20,12 +20,6 @@
 #include <stdio.h>
 #include <string.h>
 
-std::unique_ptr<ditherer> ditherer::from_tile(const std::array<uint8_t, 32 * 32> &tile) {
-  std::unique_ptr<ditherer> result(new ditherer);
-  result->tile_ = tile;
-  return result;
-}
-
 std::unique_ptr<ditherer> ditherer::load(const std::string &path,
                                          std::string &error) {
   FILE *file = fopen(path.c_str(), "rb");
