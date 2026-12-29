@@ -1,18 +1,7 @@
 #!/bin/sh
-# This file is part of the brlaser printer driver.
-#
-# brlaser is free software: you can redistribute it and/or modify
-# it under the terms of the GNU General Public License as published by
-# the Free Software Foundation, either version 2 of the License, or
-# (at your option) any later version.
-#
-# brlaser is distributed in the hope that it will be useful,
-# but WITHOUT ANY WARRANTY; without even the implied warranty of
-# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-# GNU General Public License for more details.
-#
-# You should have received a copy of the GNU General Public License
-# along with brlaser.  If not, see <http://www.gnu.org/licenses/>.
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright 2026 Markus Dobel
+# See COPYRIGHT.md.
 
 set -eu
 LC_ALL=C
@@ -60,9 +49,10 @@ install -m 644 "$ROOT/scripts/lut-extraction/lut-locations.txt" "$ROOT/scripts/l
 
 # Ship the exact corresponding source and license with the binary.
 cp "$ROOT/COPYING" "$OUT/share/COPYING"
+cp "$ROOT/COPYRIGHT.md" "$OUT/share/COPYRIGHT.md"
 cp "$ROOT/SUPPORTED-MODELS.md" "$OUT/share/SUPPORTED-MODELS.md"
 tar -czf "$OUT/share/brlaser-screen-source.tar.gz" -C "$ROOT" \
-  CMakeLists.txt config.h.in brlaser.drv.in brlaser-models COPYING README.md ChangeLog \
+  CMakeLists.txt config.h.in brlaser.drv.in brlaser-models COPYING COPYRIGHT.md README.md ChangeLog \
   SUPPORTED-MODELS.md supported-models.csv installer scripts src test tools
 
 echo "done -> $OUT (brlaser-screen)"

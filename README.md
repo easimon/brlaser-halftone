@@ -620,8 +620,8 @@ service.
 
 ## Copyright and license
 
-Copyright 2013 Peter De Wachter.
-
-brlaser is free software: you can redistribute it and/or modify it under the
-terms of the GNU General Public License, version 2 or later. See [COPYING](COPYING)
-for the license.
+brlaser-screen is a fork of brlaser by Peter De Wachter and the brlaser
+contributors, extended by Markus Dobel with the assistance of GitHub Copilot.
+It is free software under the GNU General Public License, version 2 or later
+(see [COPYING](COPYING)). See [COPYRIGHT.md](COPYRIGHT.md) for the authors, the
+third-party code and the notice about Brother.
