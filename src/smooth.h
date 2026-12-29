@@ -25,8 +25,7 @@
 //
 // The mode doubles every 300 dpi pixel to 2x2 pixels at 600 dpi and, at the
 // steps of vertical edges, additionally fills a half pixel. The rule was
-// found by comparing original filter output with synthetic edge pages; see
-// analysis/model-expansion/edge-smoothing-300x600.py in the workspace.
+// found by comparing original filter output with synthetic edge pages.
 //
 //   * Only pure white (0) and pure black (255) pixels take part; gray
 //     pixels are neither and are never filled. Horizontal edges are not

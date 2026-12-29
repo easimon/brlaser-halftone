@@ -26,9 +26,9 @@
 
 
 // Models of Brother's rastertobrother2290 filter (job style generated below).
-// This file is written by analysis/model-expansion/run-batch.py: one block per
+// This file is written by a generator script: one block per
 // group of models with the same PPD content, then the models of the group.
-// Do not edit by hand; see analysis/model-expansion/INSTRUCTIONS.md.
+// Do not edit by hand.
 
 // Group 25168808 of rastertobrother2290
 {

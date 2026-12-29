@@ -71,7 +71,7 @@ void job::end_job() {
 namespace {
 
 // What differs between the job headers of the older filters (captured from
-// the originals, see analysis/model-expansion/INSTRUCTIONS.md):
+// the originals):
 //   ras:        the RAS1200MODE line and its value at 1200 dpi (none for the
 //               5240 and 5340, which send RESOLUTION = 1200 and PAPERFEEDSPEED)
 //   resolution_at_1200: PJL RESOLUTION is also sent at 1200 dpi

@@ -31,9 +31,9 @@
 #define BR1200_5340 "<</HWResolution[1200 1200]/$BRLASER_RESOLUTION_MODE 5/$BRLASER_GRAPHICS_LUT (1200)/$BRLASER_PADDING (144,0,0,0)"
 
 // Models of Brother's rastertobrother5340 filter (job style 12).
-// This file is written by analysis/model-expansion/run-batch.py: one block per
+// This file is written by a generator script: one block per
 // group of models with the same PPD content, then the models of the group.
-// Do not edit by hand; see analysis/model-expansion/INSTRUCTIONS.md.
+// Do not edit by hand.
 
 // Group 14bb0cf8 of rastertobrother5340
 {
