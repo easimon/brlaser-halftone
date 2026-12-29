@@ -1,5 +1,6 @@
 brlaser-halftone (development)
     Code Changes:
+        Credit theshiver (MIT license) in COPYRIGHT.md and in the headers of the macOS build and packaging scripts that derive from apple-silicon-printer-drivers, and include the MIT notice
         Rename the project from brlaser-screen to brlaser-halftone: package identifier click.dobel.brlaser-halftone, install folder /Library/Printers/brlaser-halftone, PPD file names brlaser-halftone-*.ppd.gz, package file brlaser-halftone-<version>.pkg; queues made from the old package must be re-added
         Rewrite the README: heritage and additions, macOS focus, global limits, requirements, build, test and package instructions, signing and notarization; the model table and the per-family sections are replaced by SUPPORTED-MODELS.md
         Replace the long license block of every source file by a short SPDX header (GPL-2.0-or-later) with the copyright lines of the brlaser contributors and Markus Dobel and a pointer to the new COPYRIGHT.md, which lists the authors, the assistance of GitHub Copilot, third-party code and a note about Brother; it is installed in share/ and part of the source archive

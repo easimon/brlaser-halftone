@@ -1,6 +1,8 @@
 #!/bin/sh
-# SPDX-License-Identifier: GPL-2.0-or-later
+# SPDX-License-Identifier: GPL-2.0-or-later AND MIT
 # Copyright 2026 Markus Dobel
+# Copyright 2026 theshiver (derived from build/build-brlaser.sh of
+# apple-silicon-printer-drivers, MIT license)
 # See COPYRIGHT.md.
 
 set -eu
